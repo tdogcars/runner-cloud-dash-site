@@ -1,0 +1,1 @@
+import{j as s}from"./index-P7-CeN0A.js";function r({rows:l}){return s.jsx("dl",{className:"ledger",children:l.map(e=>s.jsxs("div",{className:e.strong?"ledger__strong":void 0,children:[s.jsx("dt",{children:e.label}),s.jsx("dd",{children:e.value})]},e.label))})}export{r as L};
