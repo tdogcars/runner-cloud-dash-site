@@ -2,9 +2,9 @@
   "name": "Runner POS web station",
   "live": true,
   "cloud": "same-origin",
-  "version": "1.28.165",
-  "versionCode": 233,
-  "posCommit": "5dc510153e4cd3979189c256b109dcb9ba050eba",
-  "posIndexSha256": "1666264368d128055010e4b07ed9921a8d18141dc241b83b916d236e2e5c7683",
-  "previewSha256": "2c3dbfb16cba0542c211ccacacef00aa66768202018a1007c54cf9a3a8b359e7"
+  "version": "1.28.166",
+  "versionCode": 234,
+  "posCommit": "23c20bf9ce73e05127c1d6b5716358a0a67f57d2",
+  "posIndexSha256": "80b22bdb982abcd53f2a5aa775bcb52b4bae1c26b642dfcc2a1957c06f37c131",
+  "previewSha256": "ca89431c00e02ce01b9523ddb042b3bd6bd5899967e5f55ce30080b730d07657"
 }

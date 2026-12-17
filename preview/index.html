@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.165 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.165">
-<meta name="runner-pos-version-code" content="233">
+<!-- web POS build of POS 1.28.166 (scripts/build-web-pos.mjs) -->
+<meta name="runner-pos-version" content="1.28.166">
+<meta name="runner-pos-version-code" content="234">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -4285,7 +4285,7 @@ window.RUNNER_STATION_WEB = true;
 window.RUNNER_WEB_POS = true;
 window.RUNNER_WEB_LIVE = true;
 var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.165", versionCode: 233, cloud: location.origin };
+window.RUNNER_STATION_META = { versionName: "1.28.166", versionCode: 234, cloud: location.origin };
 </script>
 <script src="runner-bridge-web.js"></script>
 <script src="live-gate.js"></script>
@@ -11397,6 +11397,94 @@ window.RUNNER_STATION_META = { versionName: "1.28.165", versionCode: 233, cloud:
   }
 
   return { VID, PIDS, NAME, isSunmi, is58, idOf, keyOf, same, findLive, migrate, live, receiptFilter, receiptPrefer, planAttach, planUndo };
+});
+</script>
+<script id="scanner-setup">
+/*
+ * scanner-setup.js: Device status > Set up > Set up scanner (Tyler, Dec 16-17 2026).
+ *
+ * Draws the Zebra configuration barcodes shown in Device status > Set up > Set up scanner as Code 128 SVGs.
+ * Pure logic, no DOM and no native calls, so Node tests require() it. inline.py inlines it as window.ScannerSetup.
+ *
+ * The data was checked against Zebra's Product Reference Guides (DS2208, DS4608, DS8178, DS9308, DS9908). Each
+ * programming barcode is Code 128, code set B, and starts with FNC3 (code value 96) right after Start B:
+ *   Keyboard mode   "USB HID Keyboard"                                   FNC3 + SXUAH20003
+ *   Factory reset   "Set Factory Defaults"                               FNC3 + 92
+ *   SNAPI mode      "Symbol Native API (SNAPI) with Imaging Interface"   FNC3 + SXUAH20009
+ * Without FNC3 a scanner could treat the barcode as ordinary data, so FNC3 is always encoded.
+ * ES2017.
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.ScannerSetup = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  // Code 128 symbol patterns, values 0..106: bar/space widths in modules.
+  var PATTERNS = ("212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 " +
+    "112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 " +
+    "321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 " +
+    "231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 " +
+    "311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 " +
+    "141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 " +
+    "121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 " +
+    "114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112").split(" ");
+  var START_B = 104, FNC3 = 96, STOP = 106;
+  var QUIET = 10;   // quiet zone, in modules, on each side
+
+  var CODES = {
+    hid: { id: "hid", data: "SXUAH20003", label: "USB HID Keyboard" },
+    factory: { id: "factory", data: "92", label: "Set Factory Defaults" },
+    snapi: { id: "snapi", data: "SXUAH20009", label: "Symbol Native API (SNAPI) with Imaging Interface" }
+  };
+
+  /** Code 128 code values for FNC3 + text, all in code set B, with the checksum and Stop. */
+  function codewords(text) {
+    var cw = [START_B, FNC3];
+    for (var i = 0; i < text.length; i++) {
+      var v = text.charCodeAt(i) - 32;
+      if (v < 0 || v > 95) throw new Error("scanner-setup: character out of code set B");
+      cw.push(v);
+    }
+    var sum = cw[0];
+    for (var k = 1; k < cw.length; k++) sum += k * cw[k];
+    cw.push(sum % 103);
+    cw.push(STOP);
+    return cw;
+  }
+
+  /** Module widths (bar, space, bar, ...) for the whole symbol, without quiet zones. */
+  function widths(text) {
+    var out = [];
+    codewords(text).forEach(function (v) { PATTERNS[v].split("").forEach(function (w) { out.push(+w); }); });
+    return out;
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /**
+   * An SVG of the programming barcode for one of CODES. Black bars on white, 10-module quiet zones, crisp edges.
+   * The bars stretch to the box (preserveAspectRatio none) but keep their relative widths.
+   */
+  function svg(id, cls) {
+    var c = CODES[id];
+    if (!c) return "";
+    var w = widths(c.data), total = w.reduce(function (a, b) { return a + b; }, 0) + 2 * QUIET, x = QUIET, d = "";
+    for (var i = 0; i < w.length; i++) {
+      if (i % 2 === 0) d += "M" + x + " 0h" + w[i] + "v100h-" + w[i] + "z";
+      x += w[i];
+    }
+    return '<svg class="' + esc(cls || "scn-bc") + '" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' 100" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="' + esc(c.label) + ' barcode" data-scanner-barcode="' + esc(id) + '"><rect width="' + total + '" height="100" fill="#fff"/><path fill="#000" d="' + d + '"/></svg>';
+  }
+
+  /** True when the station reports that USB SNAPI can be read (Zebra SDK present): sdk-ready or claimed. */
+  function snapiAvailable(status) {
+    if (!status) return false;
+    var s = status.snapi;
+    return s === "sdk-ready" || s === "claimed";
+  }
+
+  return { CODES: CODES, FNC3: FNC3, codewords: codewords, widths: widths, svg: svg, snapiAvailable: snapiAvailable };
 });
 </script>
 <script id="print-raster">
@@ -19579,9 +19667,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.165";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.166";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 233;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 234;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
@@ -21745,6 +21833,7 @@ A("scan", ({ code }) => {
 // Enter and Tab both commit. A slow typist is left alone. SNAPI / DataWedge calls RP_onScan with the same router.
 let WEDGE = { buf: "", t: 0 };
 function deliverScan(code, source) {
+  if (scannerSetupOpen()) { S.scannerTest = { code: String(code), source: source || "wedge", at: Date.now() }; render(); return; }   // Set up scanner > Test scan
   const ageOpen = !!(S.modal && S.modal.type === "rtAge");
   const route = (typeof Retail !== "undefined" ? Retail.routeScan(code, { ageOpen, receipt: c => { try { return checkCodeDecode(c); } catch (e) { return null; } } }) : { to: "item", code });
   if (route.to === "age") { run("rtAgeScan", { code }); render(); afterAction(false); return; }
@@ -28707,7 +28796,7 @@ function render() {
   // focus. Never call focus() on the element that already has it: on Android each focus() re-shows the keyboard, which was the
   // glitch after tapping the cart's tab name (every re-render of the text dialog focused it again).
   if (S.focus && (aeIn === S.focus || S.focus !== FOCUS_LAST)) { const el = app.querySelector(`[data-input="${S.focus}"]`); if (el && document.activeElement !== el) { el.focus({ preventScroll: true }); if (S.focus !== FOCUS_LAST) { const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) { /* not a text field */ } } } }
-  FOCUS_LAST = S.focus; setupFilter();
+  FOCUS_LAST = S.focus; setupFilter(); scannerSetupAfterRender();
   afterPaint118();
   if (S.screen === "kds") { try { kdsFlowApply(); void (ELS.app && ELS.app.offsetHeight); kdsFlowApply(); kdsGridSpanApply(); } catch (e) { /* next render */ } try { kdsClockAfter(); kdsFlowWarmSoon(); } catch (e2) { /* next tick */ } }
   } finally {
@@ -30390,6 +30479,7 @@ function setupIcon(t) {
     "Table kiosks": '<rect x="7" y="2" width="10" height="15" rx="1.5"/><path d="M12 17v4M8 21h8"/>',
     "Order screen": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     "Checkout": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    "Set up scanner": '<path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>',
     "Sync": '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M4 4v4h4"/><path d="M20 20v-4h-4"/>',
     "About": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     "Demo tools": '<path d="M9 3h6"/><path d="M10 3v6l-5.4 9.4A1.7 1.7 0 0 0 6.1 21h11.8a1.7 1.7 0 0 0 1.5-2.6L14 9V3"/>',
@@ -30424,7 +30514,7 @@ function setupCss() {   // flat, no shadows; neutral greys read on both Dark and
 function setupWire() {
   if (!window.__RP_SET_CSS) {          // page-wide, once (station and handheld share the page)
     window.__RP_SET_CSS = 1;
-    const st = document.createElement("style"); st.id = "rp-set-css"; st.textContent = setupCss(); document.head.appendChild(st);
+    const st = document.createElement("style"); st.id = "rp-set-css"; st.textContent = setupCss() + "\n" + scannerSetupCss(); document.head.appendChild(st);
   }
   if (ELS.root.__rpSetWired) return;   // per device, once
   ELS.root.__rpSetWired = 1;
@@ -30435,7 +30525,8 @@ function setupWire() {
   // Section nav: a tap (pointer moved < 10px) or a keyboard click scrolls to the section. Nothing else happens.
   let down = null, last = 0;
   const navOf = e => (e.target && e.target.closest ? e.target.closest("[data-setnav]") : null);
-  const go = b => { last = Date.now(); const sec = ELS.root.querySelector(`.set-frame [data-card="${b.dataset.setnav}"]`); if (sec) scrollBoxTo(sec, { behavior: "smooth", block: "start" }); if (isHH) setupNavReveal(b); };
+  const scnNav = b => { if (!scannerSetupOpen()) return false; if (b.dataset.setnav !== "set-set-up-scanner") { S.scnScrollTo = b.dataset.setnav; run("scannerSetupBack", {}); } return true; };
+  const go = b => { last = Date.now(); if (scnNav(b)) return; const sec = ELS.root.querySelector(`.set-frame [data-card="${b.dataset.setnav}"]`); if (sec) scrollBoxTo(sec, { behavior: "smooth", block: "start" }); if (isHH) setupNavReveal(b); };
   ELS.root.addEventListener("pointerdown", e => { const b = navOf(e); down = b ? { b, x: e.clientX, y: e.clientY } : null; });
   ELS.root.addEventListener("pointerup", e => { const b = navOf(e); if (b && down && down.b === b && Math.abs(e.clientX - down.x) < 10 && Math.abs(e.clientY - down.y) < 10) go(b); down = null; });
   ELS.root.addEventListener("click", e => { const b = navOf(e); if (b && Date.now() - last > 500) go(b); });
@@ -30492,7 +30583,98 @@ function setupFilter() {
   if (none) none.hidden = any;
   setupNavSpy();
 }
+
+/* Set up scanner (Tyler, Dec 16-17 2026): Device status > Set up > Set up scanner, between Checkout and Taxes.
+   Shows the Zebra configuration barcodes from window.ScannerSetup (web/link/scanner-setup.js): Keyboard mode (USB HID
+   Keyboard) and Factory reset (Set Factory Defaults), plus Zebra SNAPI mode (SNAPI with imaging) only when this station
+   reports that it can read USB SNAPI (RunnerNative.scannerStatus().snapi is "sdk-ready" or "claimed"). Otherwise the
+   SNAPI barcode is left out completely. Test scan shows the last barcode scanned while this screen is open. */
+function scannerNativeStatus() {
+  try { return window.RunnerNative && typeof window.RunnerNative.scannerStatus === "function" ? JSON.parse(window.RunnerNative.scannerStatus()) : null; } catch (e) { return null; }
+}
+function scannerSnapiShown() { return typeof ScannerSetup !== "undefined" && ScannerSetup.snapiAvailable(scannerNativeStatus()); }
+function scannerSetupRow(row) {
+  return row("Scanner setup", "Show the Zebra barcodes to switch a USB scanner to keyboard mode or reset it to factory defaults.", B("Open", "scannerSetupOpen", {}, "sm"));
+}
+function scannerSetupOpen() { return !!(S.modal && S.modal.type === "devStatus" && S.modal.tab === "setup" && S.modal.scannerSetup && !kdsDev()); }
+A("scannerSetupOpen", () => { if (S.modal && S.modal.type === "devStatus") { S.modal.scannerSetup = true; S.scannerTest = null; } });
+A("scannerSetupBack", () => { if (S.modal) S.modal.scannerSetup = false; S.scannerTest = null; });
+// Back from Set up scanner: scroll Set up to the section tapped in the left list.
+function scannerSetupAfterRender() { if (scannerSetupOpen()) { ELS.root.querySelectorAll('.scn-frame .set-nav-b[hidden]').forEach(b => { b.hidden = false; }); return; } const to = S.scnScrollTo; if (!to || scannerSetupOpen()) return; S.scnScrollTo = null; const sec = ELS.root.querySelector(`.set-frame [data-card="${to}"]`); if (sec) scrollBoxTo(sec, { block: "start" }); }
+A("scannerTestClear", () => { S.scannerTest = null; });
+function scannerSetupScreen() {
+  const SS = window.ScannerSetup, snapi = scannerSnapiShown(), st = scannerNativeStatus();
+  const s = S.settings, titles = ["This device", ...(!isHH && !kdsDev() ? ["Customer display", "Table kiosks"] : []), "Order screen", "Checkout", "Set up scanner", "Order screen and Home", "Taxes", ...(STATION_WEB ? ["This browser"] : []), "Sync", demoOn() ? "Demo tools" : "About"];
+  const step = (n, t) => '<div class="scn-step"><span class="scn-num">' + n + '</span><span>' + t + '</span></div>';
+  const steps = '<div class="scn-steps">'
+    + step(1, "Plug the Zebra USB scanner into this station.")
+    + step(2, "Turn the screen brightness up and hold the scanner 4 to 8 inches from the barcode.")
+    + step(3, "Scan <b>one</b> barcode below. The scanner beeps and restarts.")
+    + step(4, "Wait for the restart, then scan an item in Test scan.") + '</div>';
+  const card = (cls, title, tag, sub, id, extra) => '<div class="scn-card ' + cls + '" data-scn-card="' + id + '"><div class="scn-bt">' + title + '<span class="scn-tag">' + tag + '</span></div><div class="scn-bs">' + sub + '</div>'
+    + '<div class="scn-paper"><div class="scn-pw"><div class="scn-bars' + (id === "factory" ? " short" : "") + '">' + SS.svg(id) + '</div><div class="scn-zl">' + esc(SS.CODES[id].label) + '</div></div></div>' + extra + '</div>';
+  const cards = (snapi ? card("primary", "Zebra SNAPI mode", "SNAPI with imaging", "Switches the scanner to Zebra SNAPI. Use only when this station supports SNAPI.", "snapi", '<div class="scn-note">If the scanner stops typing after this, scan <b>Keyboard mode</b> to switch back.</div>') : "")
+    + card("", "Keyboard mode", "USB HID Keyboard", "The standard mode. The scanner types each barcode like a keyboard. This is the factory default.", "hid", '<div class="scn-note">' + (snapi ? "Scan this to go back to keyboard mode from SNAPI." : "Scan this if the scanner does not type into the POS.") + '</div>')
+    + card("warn", "Factory reset", "Set Factory Defaults", "Clears all settings saved on the scanner and restores Zebra's factory defaults.", "factory", '<div class="scn-warn" role="note"><span class="scn-warn-i" aria-hidden="true">&#9888;</span><span><b>Warning:</b> this erases every custom scanner setting, such as beep volume, enabled barcode types, and prefixes or suffixes. The scanner returns to keyboard mode. Scan it only to start over.</span></div>');
+  const detected = st && st.zebraUsb ? "Zebra USB scanner" : "None detected";
+  const t = S.scannerTest;
+  const result = t ? '<div class="scn-result" data-scn-result="1" role="status">&#10003; Scanned <b>' + esc(t.code) + '</b> &middot; ' + (t.source === "wedge" ? "keyboard scanner" : "scanner") + '</div>' : '<div class="scn-result muted" data-scn-result="0">No scan yet</div>';
+  const main = '<div class="scn-top"><button type="button" class="scn-back" data-act="scannerSetupBack">&#8249; Set up</button><span class="scn-title">Set up scanner</span>'
+    + '<span class="scn-status">Scanner detected: <span class="scn-chip">' + detected + '</span></span></div>'
+    + steps
+    + '<div class="scn-grid' + (snapi ? " three" : "") + '">' + cards + '</div>'
+    + '<div class="scn-test"><div class="h"><b>Test scan</b><span>Scan any item barcode.</span></div>' + result + B("Clear", "scannerTestClear", {}, "sm") + '</div>';
+  // Same frame as Set up: the left section list stays, with Set up scanner highlighted.
+  setupWire();
+  const nav = titles.map(t => `<button type="button" class="set-nav-b${t === "Set up scanner" ? " on" : ""}"${t === "Set up scanner" ? ' aria-current="true"' : ""} data-setnav="${setupSlug(t)}">${setupIcon(t)}<span>${t}</span></button>`).join("");
+  return '<div class="set-frame scn-frame' + (isHH ? " hh" : "") + '"><nav class="set-nav" aria-label="Settings sections">' + nav + '</nav><div class="set-main scn-main">' + main + '</div></div>';
+}
+function scannerSetupCss() {
+  return [
+    ".scn-main{gap:12px;overflow:auto}",
+    ".scn-top{display:flex;align-items:center;gap:16px;flex:none}",
+    ".scn-back{border:0;background:transparent;color:#8caef2;font:inherit;font-size:18px;cursor:pointer;padding:6px 4px}",
+    ".scn-title{font-size:26px}",
+    ".scn-status{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:16px;color:#c7c8cb}",
+    ".scn-chip{padding:5px 14px;border-radius:999px;background:#5b5d65;color:#fff;font-size:16px}",
+    ".scn-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex:none}",
+    ".scn-step{display:flex;gap:10px;align-items:flex-start;background:#51535b;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.35}",
+    ".scn-num{flex:none;width:26px;height:26px;border-radius:50%;background:#8caef2;color:#252525;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:15px}",
+    ".scn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;flex:1;min-height:260px}",
+    ".scn-grid.three{grid-template-columns:1.25fr 1fr 1fr}",
+    ".scn-card{display:flex;flex-direction:column;gap:8px;background:#51535b;border-radius:8px;padding:14px 16px;min-height:0}",
+    ".scn-card.primary{outline:2px solid #8caef2}",
+    ".scn-card.warn{outline:2px solid #f39c3c}",
+    ".scn-bt{display:flex;align-items:center;gap:8px;font-size:20px}",
+    ".scn-tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#5b5d65;color:#c7c8cb}",
+    ".scn-bs,.scn-note{font-size:14.5px;color:#c7c8cb;line-height:1.35}",
+    ".scn-paper{background:#fff;border-radius:6px;padding:14px 10px;display:flex;align-items:center;justify-content:center;flex:1;min-height:0}",
+    ".scn-pw{display:flex;flex-direction:column;align-items:center;width:100%}",
+    ".scn-bars{width:100%;height:150px}",
+    ".scn-bars.short{width:62%}",
+    ".scn-bars svg{width:100%;height:100%;display:block}",
+    ".scn-zl{font-size:13px;color:#555;text-align:center;margin-top:6px}",
+    ".scn-warn{display:flex;gap:8px;font-size:14.5px;line-height:1.35;color:#fff}",
+    ".scn-warn-i{color:#f39c3c;flex:none}",
+    ".scn-test{display:flex;align-items:center;gap:14px;background:#51535b;border-radius:8px;padding:10px 16px;flex:none}",
+    ".scn-test .h{flex:none;display:flex;flex-direction:column;gap:2px}",
+    ".scn-result{flex:1;min-height:46px;border-radius:6px;border:1px solid #5b5d65;background:#42444d;display:flex;align-items:center;padding:0 14px;font-size:16px}",
+    ".scn-result.muted{color:#a8a9ad}",
+    ".set-frame.hh .scn-steps,.set-frame.hh .scn-grid,.set-frame.hh .scn-grid.three{grid-template-columns:minmax(0,1fr)}",
+    "html body [data-theme=\"light\"] .ds .scn-back{color:#334fb1}",
+    "html body [data-theme=\"light\"] .ds .scn-status,html body [data-theme=\"light\"] .ds .scn-bs,html body [data-theme=\"light\"] .ds .scn-note{color:#5a5a5a}",
+    "html body [data-theme=\"light\"] .ds .scn-chip{background:#e8e8ea;color:#252525}",
+    "html body [data-theme=\"light\"] .ds .scn-step,html body [data-theme=\"light\"] .ds .scn-card,html body [data-theme=\"light\"] .ds .scn-test{background:#f3f3f3}",
+    "html body [data-theme=\"light\"] .ds .scn-num{background:#334fb1;color:#fff}",
+    "html body [data-theme=\"light\"] .ds .scn-card.primary{outline-color:#334fb1}",
+    "html body [data-theme=\"light\"] .ds .scn-tag{background:#e0e0e0;color:#4a4a4a}",
+    "html body [data-theme=\"light\"] .ds .scn-warn{color:#252525}",
+    "html body [data-theme=\"light\"] .ds .scn-result{background:#fff;border-color:#cfcfcf}",
+    "html body [data-theme=\"light\"] .ds .scn-result.muted{color:#8a8a8a}",
+  ].join("\n");
+}
 function settingsBody() {
+  if (S.modal && S.modal.type === "devStatus" && S.modal.scannerSetup && !kdsDev()) return scannerSetupScreen();
   const s = S.settings, sync = window.RP_SYNC ? window.RP_SYNC.info() : { mode: "off", status: "Not available", cloud: { paired: false, status: "" } }, fp = !!S.catalog.fastPay;
   const row = (l, h, ctl) => { const pk = ctl.includes("@@T@@"); ctl = ctl.split("@@T@@").join(esc(String(l).replace(/<[^>]*>/g, ""))); const k = setupKey(l, h); return pk ? `<div class="set-row set-pk" data-k="${k}">${ctl.replace('<span class="sp-h"></span>', `<span class="h"><b>${l}</b><span>${h}</span></span>`)}</div>` : `<div class="set-row" data-k="${k}"><div class="h"><b>${l}</b><span>${h}</span></div><div class="set-ctl">${ctl}</div></div>`; };
   const seg = (opts, cur, act, key) => { const c = opts.find(([v]) => String(v) === String(cur)); return B(`<span class="sp-h"></span><span class="sp-v">${esc(c ? c[1] : "Not set")}</span><span class="sp-c">›</span>`, "setPick", { act, k: key, cur: c ? c[0] : null, opts, t: "@@T@@" }, "set-pick"); };
@@ -30538,6 +30720,7 @@ function settingsBody() {
       + row("Card hold buffer for tips", "Extra held on the card for a tip added later (tip adjust, and keyed holds closed at close-out). Default 25%.", B(`${keyedHoldPct()}% · Change`, "keyedHoldPctSet", {}, "sm"))
       + row("Shift review", "Whether staff must review their shift before clocking out", seg([[true, "Required"], [false, "Optional"]], s.shiftRequired, "setting", "shiftRequired"))
       + row("Locked tiles", "Home tiles you can't use", seg([["approve", "Show"], ["hide", "Hide"]], s.gated, "setting", "gated")))}
+    ${!kdsDev() ? card("Set up scanner", scannerSetupRow(row)) : ""}
     ${card("Order screen and Home", row("Share seat", "Off: guests sit at Seat 1, Seat 2 and so on, and the first item you ring in goes to Seat 1. On: adds a Share spot on the seat bar for things the whole table splits, like appetizers or a bottle. Checks that already have shared items still show and pay either way. For every device at this location.", seg([[false, "Off"], [true, "On"]], shareOn(), "seatShare", "seatShare"))
       + [["drivethru", "Drive Thru tile on Home"], ["retail", "Retail tile on Home"], ["fuel", "Fuel tile on Home"]].map(([to, lbl]) => row(lbl, "Auto: shows once this store has used it. On: always shows. Off: hidden from Home. For every device at this location.", seg([["auto", "Auto"], ["on", "On"], ["off", "Off"]], homeModeSel(to), "homeMode_" + to, "homeMode_" + to))).join(""))}
     ${(() => {   // F1 (1.23.0): the store's tax rates and classes, the same setup as the back office's Taxes page
@@ -37061,7 +37244,7 @@ async function invSync(force) {
 }
 if (typeof window !== "undefined" && typeof TEST !== "undefined" && !TEST) setInterval(() => { invSync(false).catch(() => { }); }, 60000);
 A("deviceStatus", ({ tab }) => { S.mm = false; S.lockMenu = false; S.h.sheet = null; S.modal = { type: "devStatus", tab: tab || "status", open: {}, sel: [] }; });
-A("dsTab", ({ t }) => { if (S.modal && S.modal.type === "devStatus") S.modal.tab = t; else run("deviceStatus", { tab: t }); });
+A("dsTab", ({ t }) => { if (S.modal && S.modal.type === "devStatus") { S.modal.tab = t; S.modal.scannerSetup = false; } else run("deviceStatus", { tab: t }); });
 /* vc140 (Tyler): Device setup merged into Device status. Every old route to the "settings" screen (go, open, mmGo, deep links,
    the pairing hints) opens Device status on its Set up tab; the screen stays where it was underneath. */
 function openSetup(extra = {}) {
