@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.166 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.166">
-<meta name="runner-pos-version-code" content="234">
+<!-- web POS build of POS 1.28.167 (scripts/build-web-pos.mjs) -->
+<meta name="runner-pos-version" content="1.28.167">
+<meta name="runner-pos-version-code" content="235">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -4268,6 +4268,54 @@ body.t-dark .m2-art-badge,body.hh-dark .m2-art-badge{background:color-mix(in srg
 .m2-batt.low{color:#e23d3d}
 .m2-batt.charging{color:#34c759}
 .m2-batt.charging .m2-batt-bolt{fill:#fff}
+
+/* ===== Fine dining feature pack (9 features) ===== */
+body.fd-soft .tile[style*="--tc"], body.fd-soft .mt[style*="--tc"], body.fd-soft .cat-btn[style*="--tc"],
+body.fd-soft .h-tile[style*="--tc"], body.fd-soft .h-cat[style*="--tc"], body.fd-soft .cat[style*="--c"], body.fd-soft .item[style*="--c"] {
+  background: color-mix(in srgb, var(--tc, var(--c)) 22%, var(--surface-1, #262930)) !important;
+  color: var(--text-1, #f3f5f8) !important;
+  border-top: 6px solid var(--tc, var(--c)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc, var(--c)) 35%, transparent);
+}
+body.fd-soft .tile.sel[style*="--tc"], body.fd-soft .cat-btn.sel[style*="--tc"], body.fd-soft .h-cat.sel[style*="--tc"], body.fd-soft .cat.sel[style*="--c"] {
+  background: color-mix(in srgb, var(--tc, var(--c)) 38%, var(--surface-1, #262930)) !important;
+  box-shadow: inset 0 0 0 2px var(--tc, var(--c)) !important;
+}
+.fd-course-chip { display:inline-flex; align-items:center; gap:6px; margin-left:auto; padding:3px 10px; border-radius:8px; background:var(--chip, rgba(255,255,255,.12)); color:var(--text-1); font:500 14px/18px var(--font); border:0; cursor:pointer; }
+.fd-fire-btn { margin-left:auto; padding:3px 10px; border-radius:8px; background:var(--primary, #2b4bb8); color:var(--on-primary, #fff); font:600 13px/18px var(--font); border:0; cursor:pointer; }
+.ck-sub.fd-band { display:flex; align-items:center; gap:8px; }
+.fd-allergy-seat { background:#ffb020 !important; color:#1b1b1b !important; font-weight:600 !important; }
+.fd-allergy-badge { display:inline-flex; align-items:center; gap:5px; background:#ffb020; color:#1b1b1b; border-radius:6px; padding:2px 8px; font:700 12px/16px var(--font); letter-spacing:.3px; text-transform:uppercase; }
+.fd-kds-hold { border:2px dashed var(--text-2, #8c95a3); border-radius:10px; margin:6px 8px; padding:6px 8px; background:rgba(128,128,128,.08); }
+.fd-kds-hold-hd { display:flex; align-items:center; justify-content:space-between; gap:8px; font:600 14px/18px var(--font); margin-bottom:4px; }
+.fd-guest-strip { display:flex; align-items:center; gap:8px; padding:6px 14px; background:var(--section-band, rgba(255,255,255,.06)); border-bottom:1px solid var(--ck-rule, rgba(255,255,255,.08)); cursor:pointer; font:400 14px/18px var(--font); color:var(--text-1); width:100%; text-align:left; border-left:0; border-right:0; border-top:0; }
+.fd-guest-strip b { font-weight:600; }
+.fd-guest-strip .fd-g-tags { display:inline-flex; gap:5px; flex-wrap:wrap; margin-left:auto; }
+.fd-pill { display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px; font:600 11px/15px var(--font); background:var(--chip, rgba(255,255,255,.12)); color:var(--text-1); }
+.fd-pill.vip { background:#2b4bb8; color:#fff; }
+.fd-pill.warn { background:#ffb020; color:#1b1b1b; }
+.fd-pill.ok { background:#1d7a48; color:#fff; }
+.fd-srv-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+.fd-tbl-badges { display:flex; gap:3px; justify-content:center; flex-wrap:wrap; margin-top:2px; }
+.fd-tbg { font:700 10px/13px var(--font); padding:1px 5px; border-radius:4px; letter-spacing:.2px; text-transform:uppercase; }
+.fd-tbg.held { background:#2b4bb8; color:#fff; }
+.fd-tbg.alg { background:#ffb020; color:#1b1b1b; }
+.fd-tbg.sent { background:rgba(29,122,72,.85); color:#fff; }
+.fd-tabs { display:inline-flex; gap:4px; background:var(--surface-1, rgba(255,255,255,.06)); padding:4px; border-radius:12px; }
+.fd-tabs .btn { min-height:38px; height:38px; padding:0 14px; border-radius:9px; font-size:15px; }
+.fd-kpis { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:12px 0; }
+.fd-kpi { background:var(--panel, rgba(255,255,255,.05)); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+.fd-kpi span { font-size:13px; color:var(--text-2); }
+.fd-kpi b { font-size:24px; font-weight:600; }
+.fd-chip-grid { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.fd-chip-btn { padding:8px 14px; border-radius:999px; border:1px solid var(--rule, rgba(255,255,255,.18)); background:var(--chip, transparent); color:var(--text-1); font:500 14px/18px var(--font); cursor:pointer; }
+.fd-chip-btn.on { background:#ffb020; color:#1b1b1b; border-color:#ffb020; font-weight:600; }
+.fd-chip-btn.diet.on { background:#1d7a48; color:#fff; border-color:#1d7a48; }
+.fd-res-layout { display:grid; grid-template-columns:360px 1fr; gap:20px; align-items:start; width:100%; }
+@media (max-width: 900px) { .fd-res-layout { grid-template-columns:1fr; } }
+.fd-res-card { display:flex; align-items:center; gap:12px; padding:12px 14px; border-bottom:1px solid var(--ck-rule, rgba(255,255,255,.08)); }
+.fd-res-card:last-child { border-bottom:0; }
+
 </style>
 </head>
 <body>
@@ -4285,7 +4333,7 @@ window.RUNNER_STATION_WEB = true;
 window.RUNNER_WEB_POS = true;
 window.RUNNER_WEB_LIVE = true;
 var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.166", versionCode: 234, cloud: location.origin };
+window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud: location.origin };
 </script>
 <script src="runner-bridge-web.js"></script>
 <script src="live-gate.js"></script>
@@ -9745,7 +9793,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.166", versionCode: 234, cloud:
             if (!Array.isArray(cat.customers)) cat.customers = [];
             const list = cat.customers, idl = String(eid).toLowerCase(), i = list.findIndex(c => c && c.id === idl);
             const next = { id: idl, gone: !!gone, name: text(d.name, 60, ""), phone: String(d.phone || "").replace(/\D/g, "").slice(-10), email: text(d.email, 80, ""), note: text(d.note, 200, ""),
-              pos_key: typeof d.pos_key === "string" ? d.pos_key : null, rev: Number.isFinite(ctx.crev) ? ctx.crev : undefined };
+              pos_key: typeof d.pos_key === "string" ? d.pos_key : null, ...(d.vip ? { vip: true } : {}), ...(Array.isArray(d.allergies) && d.allergies.length ? { allergies: d.allergies } : {}), ...(Array.isArray(d.diet_tags) && d.diet_tags.length ? { dietTags: d.diet_tags } : {}), ...(Array.isArray(d.occasions) && d.occasions.length ? { occasions: d.occasions } : {}), ...(text(d.team_notes, 500, "") ? { teamNotes: text(d.team_notes, 500, "") } : {}), rev: Number.isFinite(ctx.crev) ? ctx.crev : undefined };
             if (i >= 0) list[i] = next; else list.push(next);
             cat.customersV = (cat.customersV || 0) + 1;
             break;
@@ -9779,6 +9827,33 @@ window.RUNNER_STATION_META = { versionName: "1.28.166", versionCode: 234, cloud:
               rcptFor: Array.isArray(set.receipt_for) ? set.receipt_for.map(x => String(x).toLowerCase()).slice(0, 40) : [],
               _cloud: { id: idl, rev: Number.isFinite(ctx.crev) ? ctx.crev : prev && prev._cloud ? prev._cloud.rev : undefined, keyed: !!pk && (!prev || prev.id === pk) },
             });
+            if (i >= 0) list[i] = next; else list.push(next);
+            break;
+          }
+
+          case "printer_skip_rule": {   // 0155: employee/job/station skip routing rules for printers & KDS
+            const list = cat.skipRules || (cat.skipRules = []);
+            const idl = String(eid).toLowerCase();
+            const i = list.findIndex(r => r && (String(r.id || "").toLowerCase() === idl || (r._cloud && r._cloud.id === idl)));
+            if (gone) { if (i >= 0) list.splice(i, 1); break; }
+            const tt = d.target_type === "kds" ? "kds" : "printer";
+            const mt = d.match_type === "station" || d.match_type === "job" || d.match_type === "employee" ? d.match_type : null;
+            const tid = d.target_id ? String(d.target_id).toLowerCase() : "";
+            const mid = d.match_id ? String(d.match_id).toLowerCase() : "";
+            if (!mt || !tid || !mid) break;
+            const stype = d.scope_type === "category" || d.scope_type === "item" ? d.scope_type : "all";
+            const next = {
+              id: idl,
+              targetType: tt,
+              targetId: tid,
+              targetName: d.target_name ? String(d.target_name).slice(0, 120) : null,
+              matchType: mt,
+              matchId: mid,
+              scopeType: stype,
+              scopeId: stype === "all" || !d.scope_id ? null : String(d.scope_id).toLowerCase(),
+              enabled: d.enabled !== false,
+              _cloud: { id: idl, rev: Number.isFinite(ctx.crev) ? ctx.crev : undefined },
+            };
             if (i >= 0) list[i] = next; else list.push(next);
             break;
           }
@@ -9875,7 +9950,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.166", versionCode: 234, cloud:
             const prev = cat.cats.find(x => x.id === id);
             if (!prev || !prev._c || prev._c.sort !== d.sort) resort.cats = true;
             upsert(cat.cats, id, p => {
-              const c = Object.assign({ course: 0 }, p, { id, name: d.name, menu: d.menu_id ? posId("menu", d.menu_id) : null });
+              const c = Object.assign({ course: 0 }, p, { id, name: d.name, menu: d.menu_id ? posId("menu", d.menu_id) : null, ...(Number.isInteger(d.default_course) ? { course: d.default_course } : {}) });
               colorIn(c, d.color, ctx.slotHex, true);
               stationsIn(c, d.prep_station_ids, true);
               c._c = { id: eid, sort: d.sort, hh: d.hh_sort == null ? null : d.hh_sort, parent_group_id: d.parent_group_id || null, image_id: d.image_id || null, links: links(d.modifier_groups), ...(has(d, "tax_class_ids") ? { tax_class_ids: d.tax_class_ids } : {}) };   // b170: group tax (0113)
@@ -9979,6 +10054,9 @@ window.RUNNER_STATION_META = { versionName: "1.28.166", versionCode: 234, cloud:
               // Pizza builder (cloud 0102 menu_item.pizza { half_pct, quarter_pct }): null or absent = a regular item.
               const pz = pizzaIn(d.pizza);
               if (pz) it.pizza = pz; else delete it.pizza;
+              if (d.allergens && typeof d.allergens === "object") it.allergens = d.allergens; else delete it.allergens;
+              if (Array.isArray(d.diet_tags) && d.diet_tags.length) it.dietTags = d.diet_tags; else delete it.dietTags;
+              if (d.prix_fixe && d.prix_fixe.enabled) it.prixFixe = d.prix_fixe; else delete it.prixFixe;
               return it;
             });
             linksTouched = true;
@@ -11134,7 +11212,68 @@ window.RUNNER_STATION_META = { versionName: "1.28.166", versionCode: 234, cloud:
     return over.length ? over : base;
   }
 
-  return { printerTarget, sameTarget, printerMatches, stationPrinters, routeStations };
+
+  function anyIdMatch(ruleId, candidates) {
+    const target = norm(ruleId);
+    if (!target) return false;
+    for (let i = 0; i < candidates.length; i++) {
+      if (candidates[i] != null && norm(candidates[i]) === target) return true;
+    }
+    return false;
+  }
+
+  /**
+   * True when one skip routing rule suppresses printing/display on the target device
+   * for a ticket/line sent by this station, job, or employee.
+   * Skip-only: never reroutes; a skipped ticket is never a failed print.
+   */
+  function skipRuleMatches(rule, ctx) {
+    if (!rule || rule.enabled === false || rule.archived_at) return false;
+    if (!ctx) return false;
+    const tt = norm(rule.targetType || rule.target_type);
+    if (!tt || tt !== norm(ctx.targetType)) return false;
+    if (!anyIdMatch(rule.targetId || rule.target_id, [ctx.targetId, ctx.targetCloudId, ctx.targetKey])) return false;
+
+    const mt = norm(rule.matchType || rule.match_type);
+    const mid = rule.matchId || rule.match_id;
+    let senderOk = false;
+    if (mt === "station") senderOk = anyIdMatch(mid, [ctx.deviceId, ctx.devKey]);
+    else if (mt === "job") senderOk = anyIdMatch(mid, [ctx.jobId, ctx.jobName]);
+    else if (mt === "employee") senderOk = anyIdMatch(mid, [ctx.empId, ctx.empCloudId]);
+    if (!senderOk) return false;
+
+    const st = norm(rule.scopeType || rule.scope_type || "all") || "all";
+    if (st === "all") return true;
+    const sid = rule.scopeId || rule.scope_id;
+    if (st === "category") return anyIdMatch(sid, [ctx.catId, ctx.catCloudId]);
+    if (st === "item") return anyIdMatch(sid, [ctx.itemId, ctx.itemCloudId]);
+    return false;
+  }
+
+  function shouldSkipTarget(rules, ctx) {
+    if (!Array.isArray(rules) || !rules.length) return false;
+    for (let i = 0; i < rules.length; i++) {
+      if (skipRuleMatches(rules[i], ctx)) return true;
+    }
+    return false;
+  }
+
+  function filterLinesForTarget(rules, target, sender, lines, lineMeta) {
+    const arr = Array.isArray(lines) ? lines : [];
+    if (!Array.isArray(rules) || !rules.length || !arr.length) return { lines: arr.slice(), skippedCount: 0 };
+    const kept = [];
+    let skippedCount = 0;
+    for (let i = 0; i < arr.length; i++) {
+      const l = arr[i];
+      const meta = typeof lineMeta === "function" ? (lineMeta(l) || {}) : {};
+      const ctx = Object.assign({}, target || {}, sender || {}, meta);
+      if (shouldSkipTarget(rules, ctx)) skippedCount++;
+      else kept.push(l);
+    }
+    return { lines: kept, skippedCount };
+  }
+
+  return { printerTarget, sameTarget, printerMatches, stationPrinters, routeStations, skipRuleMatches, shouldSkipTarget, filterLinesForTarget };
 });
 </script>
 <script id="print-relay">
@@ -19658,6 +19797,421 @@ window.RUNNER_STATION_META = { versionName: "1.28.166", versionCode: 234, cloud:
   return { resetOn, scopeKey, plain, has, label, dayFor, topIn, topTagged, tagFor, createPool, offSize, offAdd, take, prune, matches };
 });
 </script>
+<script id="fine-dining">
+/* Runner POS fine dining module (window.RunnerFineDining).
+ * Pure, unit-testable helpers for the 9 fine dining features:
+ *   1. Course pacing (default course, pacing sheet modes, auto-fire timers)
+ *   2. Allergens end to end (9 major allergens + diet tags, contains vs may_contain matching, ticket badges)
+ *   3. Reports (Overview KPIs with labor % from wages, Servers table, Hourly sales/covers/labor)
+ *   4. Reservations, waitlist & guest profiles (sorting, seat-allergy copy, guest strip summary)
+ *   5. Prix fixe & tasting menus (bundle expansion, upcharges, course pacing integration)
+ *   6. Clock-out cash tip declaration & tip pool payout tie-out (reusing RP_TIPS)
+ *   7. Scheduling (weekly shifts, trade requests, 40h overtime alert check)
+ *   8. Richer table tiles (time seated, spend, server color, held/allergy/all-sent badges)
+ *   9. Calmer menu colors (per-device Classic / Soft preference)
+ */
+(function (root) {
+  "use strict";
+
+  var ALLERGENS = [
+    { key: "peanuts", label: "Peanuts", short: "NUTS" },
+    { key: "tree_nuts", label: "Tree nuts", short: "TREE NUTS" },
+    { key: "shellfish", label: "Shellfish", short: "SHELLFISH" },
+    { key: "fish", label: "Fish", short: "FISH" },
+    { key: "dairy", label: "Dairy", short: "DAIRY" },
+    { key: "eggs", label: "Eggs", short: "EGGS" },
+    { key: "wheat", label: "Wheat / Gluten", short: "GLUTEN" },
+    { key: "soy", label: "Soy", short: "SOY" },
+    { key: "sesame", label: "Sesame", short: "SESAME" }
+  ];
+  var ALLERGEN_MAP = {};
+  for (var ai = 0; ai < ALLERGENS.length; ai++) ALLERGEN_MAP[ALLERGENS[ai].key] = ALLERGENS[ai];
+
+  var DIET_TAGS = [
+    { key: "vegetarian", label: "Vegetarian" },
+    { key: "vegan", label: "Vegan" },
+    { key: "gluten_free", label: "Gluten-free" },
+    { key: "dairy_free", label: "Dairy-free" }
+  ];
+
+  var COURSE_NAMES = {
+    0: "No course",
+    1: "Apps",
+    2: "Entrées",
+    3: "Dessert",
+    4: "Drinks",
+    5: "Soup & Salad"
+  };
+
+  /* ── 1. Course pacing ─────────────────────────────────────────────────── */
+  function distinctUnsentCourses(lines) {
+    var set = {};
+    var out = [];
+    for (var i = 0; i < (lines || []).length; i++) {
+      var l = lines[i];
+      if (!l || l.sent || l.voided) continue;
+      var k = Number(l.course || 0);
+      if (!set[k]) { set[k] = 1; out.push(k); }
+    }
+    return out.sort(function (a, b) { return a - b; });
+  }
+
+  function needsPacingSheet(lines) {
+    return distinctUnsentCourses(lines).length >= 2;
+  }
+
+  function defaultPacingFor(courses) {
+    var plan = {};
+    for (var i = 0; i < courses.length; i++) {
+      var k = courses[i];
+      plan[k] = i === 0
+        ? { mode: "now", gapMin: 0 }
+        : { mode: "auto", gapMin: 12 };
+    }
+    return plan;
+  }
+
+  function nextHeldCourse(lines) {
+    var best = null;
+    for (var i = 0; i < (lines || []).length; i++) {
+      var l = lines[i];
+      if (!l || l.voided || !l.held) continue;
+      var k = Number(l.course || 0);
+      if (best === null || k < best) best = k;
+    }
+    return best;
+  }
+
+  /* ── 2. Allergens end to end ──────────────────────────────────────────── */
+  function checkItemAllergens(item, seatFlag) {
+    if (!item || !seatFlag || !Array.isArray(seatFlag.allergens) || !seatFlag.allergens.length) {
+      return { severity: "none", contains: [], mayContain: [] };
+    }
+    var map = item.allergens || {};
+    var contains = [];
+    var mayContain = [];
+    for (var i = 0; i < seatFlag.allergens.length; i++) {
+      var k = seatFlag.allergens[i];
+      if (map[k] === "contains") contains.push(k);
+      else if (map[k] === "may_contain") mayContain.push(k);
+    }
+    var sev = contains.length ? "block" : mayContain.length ? "warn" : "none";
+    return { severity: sev, contains: contains, mayContain: mayContain };
+  }
+
+  function allergenLabel(key) {
+    return (ALLERGEN_MAP[key] && ALLERGEN_MAP[key].label) || String(key || "");
+  }
+
+  function allergenBadge(key) {
+    return "NO " + ((ALLERGEN_MAP[key] && ALLERGEN_MAP[key].short) || String(key || "").toUpperCase());
+  }
+
+  function orderAllergies(order) {
+    var flags = (order && order.seatAllergies) || {};
+    var seen = {}, list = [];
+    Object.keys(flags).forEach(function (seat) {
+      var f = flags[seat];
+      if (!f || !Array.isArray(f.allergens)) return;
+      f.allergens.forEach(function (a) {
+        if (!seen[a]) { seen[a] = 1; list.push(a); }
+      });
+    });
+    return list;
+  }
+
+  /* ── 3. Reports (Overview, Servers, Hourly) ───────────────────────────── */
+  function computeReports(opts) {
+    var orders = (opts && opts.orders) || [];
+    var punches = (opts && opts.punches) || [];
+    var employees = (opts && opts.employees) || [];
+    var empById = {};
+    for (var i = 0; i < employees.length; i++) empById[employees[i].id] = employees[i];
+
+    var netSales = 0, totalTips = 0, totalCovers = 0, turnSumMin = 0, turnCount = 0;
+    var byServer = {};
+    var byHour = {};
+
+    function ensureSrv(id) {
+      if (!byServer[id]) {
+        var e = empById[id];
+        byServer[id] = {
+          id: id,
+          name: (e && e.name) || id || "Unassigned",
+          sales: 0, covers: 0, tips: 0, turnSumMin: 0, turnCount: 0,
+          hours: 0, laborCents: 0, hasWage: !!(e && Number(e.wage || e.hourlyRate || 0) > 0)
+        };
+      }
+      return byServer[id];
+    }
+    function ensureHr(h) {
+      if (!byHour[h]) byHour[h] = { hour: h, sales: 0, covers: 0, laborCents: 0, hours: 0 };
+      return byHour[h];
+    }
+
+    for (var oi = 0; oi < orders.length; oi++) {
+      var o = orders[oi];
+      if (!o || o.voided || o.status === "void") continue;
+      var sub = Number(o.netSales || o.subtotal || 0);
+      var tip = Number(o.tips || 0);
+      var cov = Math.max(1, Number(o.guests || 1));
+      netSales += sub;
+      totalTips += tip;
+      totalCovers += cov;
+      var turn = (o.closedAt && o.openedAt && o.closedAt > o.openedAt)
+        ? Math.round((o.closedAt - o.openedAt) / 60000) : 0;
+      if (turn > 0 && turn < 600) { turnSumMin += turn; turnCount++; }
+
+      var srv = ensureSrv(o.server || "unassigned");
+      srv.sales += sub;
+      srv.covers += cov;
+      srv.tips += tip;
+      if (turn > 0 && turn < 600) { srv.turnSumMin += turn; srv.turnCount++; }
+
+      var ts = o.closedAt || o.openedAt || Date.now();
+      var hr = new Date(ts).getHours();
+      var hb = ensureHr(hr);
+      hb.sales += sub;
+      hb.covers += cov;
+    }
+
+    var totalLaborCents = 0, totalHours = 0, anyWage = false;
+    for (var pi = 0; pi < punches.length; pi++) {
+      var p = punches[pi];
+      if (!p || !p.inAt) continue;
+      var outAt = p.outAt || Date.now();
+      var hrs = Math.max(0, (outAt - p.inAt) / 3600000);
+      totalHours += hrs;
+      var e = empById[p.empId];
+      var wage = e ? Number(e.wage || e.hourlyRate || 0) : 0; // dollars/hr or cents if > 200
+      var wageCents = wage > 200 ? wage : Math.round(wage * 100);
+      var cost = Math.round(hrs * wageCents);
+      if (wageCents > 0) { anyWage = true; totalLaborCents += cost; }
+      var sv = ensureSrv(p.empId);
+      sv.hours += hrs;
+      sv.laborCents += cost;
+      if (wageCents > 0) sv.hasWage = true;
+
+      var hStart = new Date(p.inAt).getHours();
+      var hEnd = new Date(Math.max(p.inAt, outAt - 1)).getHours();
+      var span = Math.max(1, hEnd - hStart + 1);
+      for (var hh = hStart; hh <= hEnd && hh < 24; hh++) {
+        var b = ensureHr(hh);
+        b.hours += hrs / span;
+        b.laborCents += Math.round(cost / span);
+      }
+    }
+
+    var servers = Object.keys(byServer).map(function (k) {
+      var s = byServer[k];
+      return {
+        id: s.id,
+        name: s.name,
+        sales: s.sales,
+        covers: s.covers,
+        avgPerGuest: s.covers > 0 ? Math.round(s.sales / s.covers) : 0,
+        tips: s.tips,
+        tipPct: s.sales > 0 ? Math.round((s.tips / s.sales) * 1000) / 10 : 0,
+        avgTurnMin: s.turnCount > 0 ? Math.round(s.turnSumMin / s.turnCount) : 0,
+        hours: Math.round(s.hours * 10) / 10,
+        salesPerHour: s.hours > 0 ? Math.round(s.sales / s.hours) : 0,
+        laborCents: s.laborCents,
+        hasWage: s.hasWage
+      };
+    }).sort(function (a, b) { return b.sales - a.sales; });
+
+    var hourly = Object.keys(byHour).map(function (k) {
+      var b = byHour[k];
+      return {
+        hour: b.hour,
+        sales: b.sales,
+        covers: b.covers,
+        hours: Math.round(b.hours * 10) / 10,
+        laborCents: b.laborCents,
+        laborPct: anyWage && b.sales > 0 ? Math.round((b.laborCents / b.sales) * 1000) / 10 : null
+      };
+    }).sort(function (a, b) { return a.hour - b.hour; });
+
+    return {
+      netSales: netSales,
+      totalTips: totalTips,
+      covers: totalCovers,
+      avgPerGuest: totalCovers > 0 ? Math.round(netSales / totalCovers) : 0,
+      avgTurnMin: turnCount > 0 ? Math.round(turnSumMin / turnCount) : 0,
+      totalHours: Math.round(totalHours * 10) / 10,
+      totalLaborCents: totalLaborCents,
+      hasWage: anyWage,
+      laborPct: anyWage && netSales > 0 ? Math.round((totalLaborCents / netSales) * 1000) / 10 : null,
+      servers: servers,
+      hourly: hourly
+    };
+  }
+
+  /* ── 4. Reservations & guest profiles ─────────────────────────────────── */
+  function attachGuestToOrder(order, guest) {
+    if (!order || !guest) return order;
+    order.guest = {
+      id: guest.id || ("g-" + Date.now()),
+      name: guest.name || guest.guest_name || "Guest",
+      phone: guest.phone || "",
+      visits: Number(guest.visits || 1),
+      avgCheck: Number(guest.avgCheck || 0),
+      vip: !!guest.vip,
+      occasion: guest.occasion || "",
+      allergies: Array.isArray(guest.allergies) ? guest.allergies.slice() : [],
+      notes: guest.notes || guest.team_notes || ""
+    };
+    if (order.guest.allergies.length) {
+      order.seatAllergies = order.seatAllergies || {};
+      var cur = order.seatAllergies[1] || { allergens: [], diets: [], severity: "allergy" };
+      var merged = cur.allergens.slice();
+      order.guest.allergies.forEach(function (a) {
+        var norm = String(a).toLowerCase().replace(/[^a-z]+/g, "_");
+        if (ALLERGEN_MAP[norm] && merged.indexOf(norm) < 0) merged.push(norm);
+      });
+      order.seatAllergies[1] = { allergens: merged, diets: cur.diets || [], severity: "allergy" };
+    }
+    return order;
+  }
+
+  /* ── 5. Prix fixe bundle expansion ────────────────────────────────────── */
+  function expandPrixFixe(item, picks) {
+    var pf = item && item.prixFixe;
+    if (!pf || !pf.enabled) return [];
+    var seats = (picks && picks.seats) || [1];
+    var choices = (picks && picks.choices) || {}; // { seat: { courseId: { name, upcharge_cents } } }
+    var pairingOn = !!(picks && picks.pairing && pf.pairing);
+    var out = [];
+    for (var si = 0; si < seats.length; si++) {
+      var seat = seats[si];
+      var bundleId = "pf-" + Date.now() + "-" + seat;
+      var extraUpcharge = 0;
+      var courseDetails = [];
+      (pf.courses || []).forEach(function (c, idx) {
+        var pick = (choices[seat] && choices[seat][c.id]) || (c.options && c.options[0]) || { name: c.name, upcharge_cents: 0 };
+        var up = Number(pick.upcharge_cents || 0);
+        extraUpcharge += up;
+        courseDetails.push({
+          courseId: c.id,
+          courseName: c.name,
+          courseNum: Number(c.course_num || (idx + 1)),
+          choiceName: pick.name,
+          upchargeCents: up,
+          held: pf.auto_fire_courses && idx > 0,
+          autoFireGapMin: pf.auto_fire_courses && idx > 0 ? Number(pf.gap_minutes || 12) : 0
+        });
+      });
+      out.push({
+        bundleId: bundleId,
+        seat: seat,
+        itemId: item.id,
+        name: item.name + (pairingOn ? " + " + pf.pairing.name : ""),
+        priceCents: Number(item.price || 0) + (pairingOn ? Number(pf.pairing.price_cents || 0) : 0) + extraUpcharge,
+        course: courseDetails.length ? courseDetails[0].courseNum : 1,
+        courses: courseDetails
+      });
+    }
+    return out;
+  }
+
+  /* ── 6. Clock-out tip declaration & pool tie-out ──────────────────────── */
+  function tipWarningExceeded(declaredCents, salesCents, warnPct) {
+    var pct = Number(warnPct || 30);
+    if (salesCents <= 0) return false;
+    return (declaredCents / salesCents) * 100 > pct;
+  }
+
+  function computeTipPayouts(shifts, rules) {
+    var calc = (typeof root !== "undefined" && root.RP_TIPS) || null;
+    if (calc && typeof calc.settle === "function") {
+      return calc.settle(shifts || [], rules || []);
+    }
+    // Fallback if RP_TIPS is not loaded: 100% pass-through conserving cents
+    var rows = (shifts || []).map(function (s) {
+      var earned = (Number(s.card_tips || 0) + Number(s.cash_tips || 0));
+      return { id: s.id, employee_id: s.employee_id, earned: earned, gave: 0, got: 0, payout: earned };
+    });
+    return { rows: rows };
+  }
+
+  /* ── 7. Scheduling & 40h overtime alert ───────────────────────────────── */
+  function checkWeeklyOvertime(shifts, empId, limitHours) {
+    var lim = Number(limitHours || 40);
+    var totalMin = 0;
+    for (var i = 0; i < (shifts || []).length; i++) {
+      var s = shifts[i];
+      if (!s || s.empId !== empId || s.status === "canceled") continue;
+      var mins = Number(s.minutes || Math.max(0, Math.round(((s.endAt || 0) - (s.startAt || 0)) / 60000)));
+      totalMin += mins;
+    }
+    var hours = Math.round((totalMin / 60) * 10) / 10;
+    return {
+      hours: hours,
+      limitHours: lim,
+      overtime: hours > lim,
+      overtimeHours: Math.max(0, Math.round((hours - lim) * 10) / 10)
+    };
+  }
+
+  /* ── 8. Richer table tiles ────────────────────────────────────────────── */
+  function tableTileBadges(order) {
+    if (!order) return { held: false, allergy: false, allSent: false, elapsedMin: 0 };
+    var lines = [];
+    (order.checks || []).forEach(function (c) {
+      (c.lines || []).forEach(function (l) { if (!l.voided) lines.push(l); });
+    });
+    var held = lines.some(function (l) { return !!l.held; });
+    var allSent = lines.length > 0 && lines.every(function (l) { return !!l.sent && !l.held; });
+    var allergy = orderAllergies(order).length > 0 || !!(order.guest && order.guest.allergies && order.guest.allergies.length);
+    var elapsedMin = order.openedAt ? Math.max(0, Math.round((Date.now() - order.openedAt) / 60000)) : 0;
+    return { held: held, allergy: allergy, allSent: allSent, elapsedMin: elapsedMin };
+  }
+
+  /* ── 9. Calmer menu colors (per-device preference) ────────────────────── */
+  var COLOR_KEY = "rp-menu-color-mode";
+  function getMenuColorMode(storage) {
+    try {
+      var st = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+      var v = st && st.getItem(COLOR_KEY);
+      return v === "soft" ? "soft" : "classic";
+    } catch (e) { return "classic"; }
+  }
+  function setMenuColorMode(mode, storage) {
+    var val = mode === "soft" ? "soft" : "classic";
+    try {
+      var st = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+      if (st) st.setItem(COLOR_KEY, val);
+    } catch (e) { /* ignore */ }
+    return val;
+  }
+
+  var api = {
+    ALLERGENS: ALLERGENS,
+    DIET_TAGS: DIET_TAGS,
+    COURSE_NAMES: COURSE_NAMES,
+    distinctUnsentCourses: distinctUnsentCourses,
+    needsPacingSheet: needsPacingSheet,
+    defaultPacingFor: defaultPacingFor,
+    nextHeldCourse: nextHeldCourse,
+    checkItemAllergens: checkItemAllergens,
+    allergenLabel: allergenLabel,
+    allergenBadge: allergenBadge,
+    orderAllergies: orderAllergies,
+    computeReports: computeReports,
+    attachGuestToOrder: attachGuestToOrder,
+    expandPrixFixe: expandPrixFixe,
+    tipWarningExceeded: tipWarningExceeded,
+    computeTipPayouts: computeTipPayouts,
+    checkWeeklyOvertime: checkWeeklyOvertime,
+    tableTileBadges: tableTileBadges,
+    getMenuColorMode: getMenuColorMode,
+    setMenuColorMode: setMenuColorMode
+  };
+
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.RunnerFineDining = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 <!-- runner-link:end -->
 <script>
 "use strict";
@@ -19667,9 +20221,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.166";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.167";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 234;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 235;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
@@ -20267,6 +20821,43 @@ function taxOf(live, net, base0, svcTax, c) {
   });
   return tax;
 }
+/* Receipt tax breakdown: the same per-rate groups and rounding as taxOf, each kept with its rate's name so a receipt can print
+   one line per tax type (Sales Tax, Liquor Tax, Hospitality Tax...). */
+function taxParts(live, net, base0, svcTax, c) {
+  const m = taxM(), G = new Map(), grp = r => { const k = r.id + "|" + r.bp; if (!G.has(k)) G.set(k, { id: r.id, name: r.name, bp: r.bp, t: 0, sv: 0 }); return G.get(k); };   // a rate at one percentage
+  live.forEach(l => { const a = lineGross(l) - lineDisc(l); lineTaxes(l).forEach(r => { grp(r).t += a; }); });
+  if (svcTax) (c && Array.isArray(c.taxDef) ? c.taxDef : m.ratesOf(m.defIds)).filter(r => r.bp > 0).forEach(r => { grp(r).sv = svcTax; });
+  const out = [];
+  G.forEach(g => {
+    const { bp, t, sv } = g;
+    if (!(bp > 0) || (!t && !sv)) return;
+    const b = base0 > 0 ? (base0 === net ? t : Math.round(t * net / base0)) : 0;
+    out.push({ id: g.id, name: g.name, bp: g.bp, amt: Math.round(Math.max(0, b + sv) * g.bp / 10000) });
+  });
+  return out;
+}
+/* The tax lines a receipt prints for a check: one per tax type with tax on it, named with its rate ("Liquor Tax (3%)").
+   The lines always add up to the check's tax: a split check's rounding cent (c.taxAdj) goes on the largest line, and any other
+   difference lands there too. A tax-exempt check, a check with no tax, or a check whose per-rate breakdown can't be worked out
+   (a line total that doesn't match) keeps the single tax line it printed before. */
+function receiptTaxLines(c, t) {
+  const single = [{ l: S.catalog.taxName || "Tax", amt: t.tax }];
+  if (c.taxEx || !(t.tax > 0)) return single;
+  try {
+    const live = c.lines.filter(l => l.status !== "void" && l.status !== "held");
+    const itemDisc = live.reduce((s, l) => s + lineDisc(l), 0), base0 = t.sub - itemDisc;
+    const chs = c.charges.filter(x => !x.tenderAdj || tenderAdjLive(c, x)).map(x => ({ x, amt: x.post ? 0 : rateMbps(x) ? pctOfMbps(t.net, rateMbps(x)) : x.pct ? Math.round(t.net * x.pct / 100) : x.amt }));
+    const svcTax = chs.filter(q => q.x.taxable !== false && !q.x.post).reduce((s, q) => s + q.amt, 0);
+    const adj = live.length && c.taxAdj ? c.taxAdj : 0;
+    const order = taxM().rates.map(r => r.id + "|" + r.bp), rank = x => { const i = order.indexOf(x.id + "|" + x.bp); return i < 0 ? order.length : i; };
+    const parts = taxParts(live, t.net, base0, svcTax, c).filter(x => x.amt !== 0).sort((a, b) => rank(a) - rank(b));   // the back office's tax rate order
+    if (!parts.length || parts.reduce((s, x) => s + x.amt, 0) + adj !== t.tax) return single;
+    const big = parts.reduce((a, x) => (x.amt > a.amt ? x : a), parts[0]);
+    big.amt += t.tax - parts.reduce((s, x) => s + x.amt, 0);
+    const lines = parts.filter(x => x.amt !== 0).map(x => ({ l: `${String(x.name || "Tax").trim() || "Tax"} (${taxPct(x.bp)})`, amt: x.amt }));
+    return lines.length && lines.reduce((s, x) => s + x.amt, 0) === t.tax ? lines : single;
+  } catch (e) { return single; }
+}
 //                // demo sales tax 9.00%
 const TEST = !!window.__RP_TEST;
 /* 1.28 store cache: a linked device keeps its own store (menu, staff, checks) on the device, so a restart or an app
@@ -20363,7 +20954,7 @@ const SCREEN_PERMS = {
 };
 
 /* ---------- menu (item-specific modifier groups) ---------- */
-const COURSES = { 0: "No course", 1: "Apps", 2: "Entrées", 3: "Dessert" };
+const COURSES = { 0: "No course", 1: "Apps", 2: "Entrées", 3: "Dessert", 4: "Drinks", 5: "Soup & Salad" };
 const STATIONS = { expo: "Expo (all stations)", grill: "Grill", fry: "Fry", pastry: "Pastry", bar: "Bar" };
 /* 1.24.0 (B6): STATIONS are the built-in ones until the station links; then Expo plus the back office's prep stations
    (Kitchen and Bar to start). Refreshed in place from the catalog (applyCatalog), so every screen reads the same list. */
@@ -21062,7 +21653,7 @@ function sendLines(o, pred, label = "Sent") {
   const sid = uid("T");
   lines.forEach(l => { stampLineRoute(l); l.status = "sent"; l.sendId = sid; l.sentAt = now(); });
   const gs = kitchenGaps(lines); sendLines.gaps = gs; if (gs.length) markGaps(o, lines, gs);   // b168 #1
-  S.tickets.push({ id: sid, orderId: o.id, sentAt: now(), lineIds: lines.map(l => l.id), done: false, doneAt: null, recalled: false, struck: [], dev: DEVKEY, from: tkFrom(), ...(isHH ? { hh: true } : {}), isVoid: false, what: label, ...(gs.length ? { warned: true } : {}) });
+  S.tickets.push({ id: sid, orderId: o.id, sentAt: now(), lineIds: lines.map(l => l.id), done: false, doneAt: null, recalled: false, struck: [], dev: DEVKEY, from: tkFrom(), ...tkSender(), ...(isHH ? { hh: true } : {}), isVoid: false, what: label, ...(gs.length ? { warned: true } : {}) });
   logO(o, `${label}: ${lines.length} item${lines.length > 1 ? "s" : ""} to the kitchen${gs.length ? ` (not printed: no printer for ${gapNames(gs)})` : ""}`); queueEvent();
   kdsRelay(o, S.tickets[S.tickets.length - 1]);
   return lines.length;
@@ -21445,7 +22036,8 @@ function openOrder(id) { S.form.oq = ""; S.form.hq = ""; S.cur.mpage = 0;   // e
 /* b168 (beta vc167): leaving a check whose every item is voided, with no payment or card hold, closes it at $0.00. The voids stay on
    it (reasons, who, when) for the void report; nobody has to void the empty check by hand. */
 function autoCloseZeroOn() { return !(S.catalog && S.catalog.autoCloseZero === false); }   // b233: missing = on
-function showImagesOn() { return S.settings.showImages !== false; }   // b235: missing = on; menus/groups/items show pictures when assigned
+function showImagesOn() { return S.settings.showImages !== false; }
+function menuColorMode() { return (window.RunnerFineDining && window.RunnerFineDining.getMenuColorMode()) || "classic"; }   // b235: missing = on; menus/groups/items show pictures when assigned
 /** Push only this device's showImages into the existing settings blob (PUT replaces the whole JSON). */
 function pushShowImagesSetting() {
   try {
@@ -22596,12 +23188,28 @@ function shareOn() { return !!(S.catalog && S.catalog.seatShare === true); }
 function seatBarOn(o) { return !!o && (o.mode === "table" || o.guests > 1); }
 function curSeat(o) { o = o || curOrder(); const n = S.cur.seat || 0; if (n || shareOn() || !seatBarOn(o) || !(o.guests >= 1)) return n; return 1; }
 function seatNums(o) { return [...(shareOn() ? [0] : []), ...Array.from({ length: o.guests }, (_, i) => i + 1)]; }
-A("seat", ({ n }) => { S.cur.seat = n; });
+A("seat", ({ n }) => { const o = curOrder(); if (o && curSeat(o) === n) { S.modal = { type: "fdSeatAllergy", seat: n }; return; } S.cur.seat = n; });
 A("seatStep", ({ d }) => { const o = curOrder(), top = Math.max(o.guests, ...allLines(o).map(l => l.seat || 0)); S.cur.seat = Math.max(shareOn() ? 0 : 1, Math.min(top, curSeat(o) + (d > 0 ? 1 : -1))); });   // Screen 05: ˄ ˅ on the target seat row
 A("addSeat", () => { const o = curOrder(); o.guests += 1; S.cur.seat = o.guests; logO(o, `Guests changed to ${o.guests}`); });
-A("item", ({ id }) => {
+A("item", ({ id, bypassAllergy, chefNote }) => {
   if (qeOn()) { qeOpen("item", id); return; }
-  const it = ITEM[id];
+  const it = ITEM[id], oA = curOrder(), FD = window.RunnerFineDining;
+  if (it && !bypassAllergy && oA && FD) {
+    const seatN = curSeat(oA), sf = oA.seatAllergies && oA.seatAllergies[seatN];
+    const chk = FD.checkItemAllergens(it, sf);
+    if (chk.severity === "block") {
+      S.modal = { type: "fdAllergyAlert", itemId: id, seat: seatN, contains: chk.contains, note: "" };
+      return;
+    }
+    if (chk.severity === "warn") {
+      snack("Heads up: " + it.name + " may contain " + chk.mayContain.map(FD.allergenLabel).join(", ") + ".");
+    }
+  }
+  if (it && it.prixFixe && it.prixFixe.enabled) {
+    const seats = [curSeat(oA) || 1];
+    S.modal = { type: "fdPrixFixe", itemId: id, seats, sameForAll: true, pairing: false, choices: {} };
+    return;
+  }
   if (S.e86[id] === 0) { snack(`${it.name} is 86'd. Choose something else or ask a manager.`, true); return; }
   if (allSizesOut(id)) { snack(`Every size of ${it.name} is 86'd. Choose something else or ask a manager.`, true); return; }
   if (hasChoices(id)) {
@@ -22923,7 +23531,16 @@ A("hold", () => {
   const where = isHH ? "Tap Fire to send" : "Fire from the rail to send";   // b3 #5: the handheld has no rail
   snack(one ? `Held ${f.l.name}. ${where} it.` : `Held ${n.length} item${n.length > 1 ? "s" : ""}. ${where} them.`);
 });
-A("send", ({ stay }) => {
+A("send", ({ stay, bypassPacing }) => {
+  const oP = curOrder(), FD = window.RunnerFineDining;
+  if (!bypassPacing && oP && FD && !S.settings.courseHold) {
+    const unsent = allLines(oP).filter(l => l.status === "new" && !l.voided);
+    if ((S.settings.coursePacing || unsent.some(l => l.courseSet)) && FD.needsPacingSheet(unsent)) {
+      const cs = FD.distinctUnsentCourses(unsent);
+      S.modal = { type: "fdPacing", stay: !!stay, courses: cs, plan: FD.defaultPacingFor(cs) };
+      return;
+    }
+  }
   const o0 = curOrder(), held0 = o0 && S.settings.courseHold ? courseHoldLater(o0) : [];   // b168: Send holds later courses when the store says so
   const o = o0, n = sendLines(o, l => l.status === "new");
   const hm0 = held0.length ? ` ${[...new Set(held0.map(l => COURSES[l.course]))].join(" and ")} held until you fire ${held0.length > 1 ? "them" : "it"}.` : "";
@@ -23938,7 +24555,7 @@ A("textPaySend", async () => {
     if (!r || r.status === 0) throw Object.assign(new Error("Runner Cloud isn't reachable right now."), { code: "network" });
     if (r.status >= 400) throw Object.assign(new Error((r.body && r.body.message) || ""), { code: r.body && (r.body.error || r.body.code) });
     // vc94: a Stripe store gets a Stripe Checkout link back and no text goes out from Runner Cloud (iPOSpays texted its own
-    // page; Stripe doesn't). The station texts the link through the store's texting (Quo) itself.
+    // page; Stripe doesn't). The station texts the link through Runner Cloud text messaging itself.
     if (r.body && r.body.url && payStripe()) {
       const sent = smsSend("paylink", md.digits, `Pay ${money(checkTotals(c).balance)} for check #${o.no}${c.no > 1 ? "-" + c.no : ""}: ${r.body.url}`, { test: true });   // staff typed the guest's number for this check: consent
       if (sent === "sim") throw Object.assign(new Error("Texting isn't connected for this store (Back office › Text messaging), so no text went out. Show the receipt QR instead."), { code: "sms_off" });
@@ -25269,7 +25886,8 @@ function kdsLinesFor(t) {
   const whole = id => { const f = findLine(o, id); if (f) return f.l; const ps = allLines(o).filter(l => l.splitOf === id); if (!ps.length || !ps[0].orig) return null;
     return { ...JSON.parse(JSON.stringify(ps[0].orig)), id, status: ps[0].status, seat: 0, kdsSplit: ps.length }; };
   const one = new Set();   // hotfix pt738u: parts sent after a split and then merged back point at one line; show it once
-  return courseOrder(t.lineIds.map(whole).filter(l => l && !one.has(l) && one.add(l)).filter(l => S.kds.station === "expo" || (lineRoute(l).includes(S.kds.station) && kdsShowsSt(S.kds.station))));   // b168: in course order
+  const rawLines = courseOrder(t.lineIds.map(whole).filter(l => l && !one.has(l) && one.add(l)).filter(l => S.kds.station === "expo" || (lineRoute(l).includes(S.kds.station) && kdsShowsSt(S.kds.station))));   // b168: in course order
+  return typeof filterForSkip === "function" ? filterForSkip("kds", { id: myCloudId() || DEVKEY, _cloud: myCloudId() ? { id: myCloudId() } : null }, t, rawLines).lines : rawLines;
 }
 /* b168 (beta vc167): kitchen tickets and kitchen screens list items in course order (no course first, then Apps, Entrées,
    Dessert), keeping the ring order inside a course. The queso rang last no longer prints under the entrées. */
@@ -25342,9 +25960,17 @@ A("reconcile", ({ value, confirmed } = {}) => { const leftover = onlineCloseLeft
   sh.reconciled = r.net > 0 ? `Paid ${money(got)}${diff ? ` (${money(Math.abs(diff))} ${diff < 0 ? "short" : "over"})` : ""}` : r.net < 0 ? `Collected ${money(-r.net)}` : "Nothing owed";
   if (got !== null) { sh.recCount = got; sh.recDiff = diff; } queueEvent(); snack(`${sh.reconciled}. Reconciled.`); });
 A("clockOutNew", () => { run("clockOut", { stay: true }); const { sh } = shiftSteps(); if (sh && sh.out) go("timeclock"); });
-A("clockOut", ({ stay } = {}) => {
+A("clockOut", ({ stay, skipTips } = {}) => {
   const { sh, steps } = shiftSteps();
   if (!sh || sh.out) { snack("You're not clocked in.", true); return; }
+  const tippedJob = /server|bartend|busser|runner|host/i.test(String(sh.job || ""));
+  if (!skipTips && tippedJob && (sh.tips === undefined || sh.tips === null)) {
+    const myOrders = S.orders.filter(o => o.server === S.user && !o.voided);
+    const cardTips = myOrders.reduce((a, o) => a + (o.checks || []).reduce((b, c) => b + (c.payments || []).reduce((p, x) => p + (x.tip || 0), 0), 0), 0);
+    const sales = myOrders.reduce((a, o) => a + (o.checks || []).reduce((b, c) => b + checkTotals(c).sub, 0), 0);
+    S.modal = { type: "fdTipDeclare", stay: !!stay, digits: "", cents: 0, cardTips, sales, poolGave: Math.round(cardTips * 0.15) };
+    return;
+  }
   if (S.settings.shiftRequired && steps.some(s => !s.done)) { go("shift"); snack(`Finish your shift review first: ${steps.find(s => !s.done).label.toLowerCase()}.`, true); return; }
   if (sh.breaks.some(b => !b.end)) sh.breaks.find(b => !b.end).end = now();
   clockConfSet("out", sh.job);
@@ -25827,6 +26453,180 @@ A("setting", ({ k, v, _ok }) => {
   if (!gate("DEVICE_SETUP", "Change device setup", "setting", { k, v })) return;
   S.settings[k] = v; if (k === "kdsStation") S.kds.station = v; audit(`Device setup: ${k} = ${v}`); snack("Saved. It takes effect now.");
 });
+/* ===== Fine dining feature pack actions & state ===== */
+function fdState() {
+  if (!S.fd) {
+    S.fd = {
+      reportTab: "overview",
+      shiftsTab: "punches",
+      hostTab: "waitlist",
+      kdsHeldOnly: false,
+      reservations: [
+        { id: "res-1", guest_name: "Elena Vance", phone: "(803) 555-0142", party_size: 4, time: "6:30 PM", table_label: "12", status: "confirmed", occasion: "Anniversary", vip: true, visits: 9, avgCheck: 24800, allergies: ["Shellfish"], notes: "Prefers corner booth, Pinot Noir." },
+        { id: "res-2", guest_name: "Marcus Sterling", phone: "(803) 555-0198", party_size: 2, time: "7:00 PM", table_label: "4", status: "booked", occasion: "", vip: false, visits: 3, avgCheck: 14200, allergies: ["Peanuts"], notes: "Quiet table requested." },
+        { id: "res-3", guest_name: "Claire & David Chen", phone: "(803) 555-0174", party_size: 6, time: "7:30 PM", table_label: "8", status: "booked", occasion: "Birthday", vip: true, visits: 14, avgCheck: 31500, allergies: [], notes: "Bring dessert candle." }
+      ],
+      scheduledShifts: [
+        { id: "sh-1", empId: "e1", dayLabel: "Sat Dec 19", timeLabel: "4:00 PM – 11:00 PM", job: "Server", minutes: 420 },
+        { id: "sh-2", empId: "e1", dayLabel: "Sun Dec 20", timeLabel: "4:00 PM – 10:30 PM", job: "Server", minutes: 390 },
+        { id: "sh-3", empId: "e2", dayLabel: "Sat Dec 19", timeLabel: "3:30 PM – 11:30 PM", job: "Server", minutes: 480 }
+      ],
+      tradeRequests: [
+        { id: "tr-1", shiftId: "sh-2", fromEmp: "e1", toEmp: "e2", kind: "swap", dayLabel: "Sun Dec 20", timeLabel: "4:00 PM – 10:30 PM", extraMin: 390, toCurrentHours: 36.5, status: "pending" }
+      ]
+    };
+  }
+  return S.fd;
+}
+A("fdMenuColor", ({ v, mode }) => {
+  const m = mode || v || "classic";
+  if (window.RunnerFineDining) window.RunnerFineDining.setMenuColorMode(m);
+  document.body.classList.toggle("fd-soft", m === "soft");
+  snack("Menu button colors set to " + (m === "soft" ? "Soft" : "Classic") + " on this device.");
+});
+A("fdPacingMode", ({ k, mode, gapMin }) => { if (S.modal && S.modal.type === "fdPacing") S.modal.plan[k] = { mode, gapMin: gapMin || 0 }; });
+A("fdPacingSend", () => {
+  const md = S.modal; if (!md || md.type !== "fdPacing") return;
+  const o = curOrder(); S.modal = null; if (!o) return;
+  allLines(o).forEach(l => {
+    if (l.status !== "new" || l.voided) return;
+    const p = md.plan[l.course || 0];
+    if (p && p.mode !== "now") { l.status = "held"; l.held = true; l.paceMode = p.mode; l.autoFireMin = p.mode === "auto" ? (p.gapMin || 12) : 0; }
+  });
+  run("send", { stay: md.stay, bypassPacing: true });
+});
+A("fdFireNext", () => {
+  const o = curOrder(), FD = window.RunnerFineDining; if (!o || !FD) return;
+  const nextK = FD.nextHeldCourse(allLines(o).map(l => ({ ...l, held: l.status === "held" || l.held })));
+  if (nextK === null) { snack("No held courses on this check."); return; }
+  run("fire", { course: nextK });
+});
+A("fdSeatAllergyToggle", ({ seat, key }) => {
+  const o = curOrder(); if (!o) return;
+  o.seatAllergies = o.seatAllergies || {};
+  const cur = o.seatAllergies[seat] || { allergens: [], diets: [], severity: "allergy" };
+  const idx = cur.allergens.indexOf(key);
+  if (idx >= 0) cur.allergens.splice(idx, 1); else cur.allergens.push(key);
+  o.seatAllergies[seat] = cur;
+});
+A("fdSeatDietToggle", ({ seat, key }) => {
+  const o = curOrder(); if (!o) return;
+  o.seatAllergies = o.seatAllergies || {};
+  const cur = o.seatAllergies[seat] || { allergens: [], diets: [], severity: "allergy" };
+  const idx = cur.diets.indexOf(key);
+  if (idx >= 0) cur.diets.splice(idx, 1); else cur.diets.push(key);
+  o.seatAllergies[seat] = cur;
+});
+A("fdSeatAllergySev", ({ seat, sev }) => {
+  const o = curOrder(); if (!o) return;
+  o.seatAllergies = o.seatAllergies || {};
+  const cur = o.seatAllergies[seat] || { allergens: [], diets: [], severity: "allergy" };
+  cur.severity = sev; o.seatAllergies[seat] = cur;
+});
+A("fdAllergyAddAnyway", ({ itemId }) => {
+  const note = (S.form.fdAllergyNote || "").trim();
+  if (!note) { snack("Add a note to the chef before overriding an allergy alert.", true); return; }
+  S.modal = null; S.form.fdAllergyNote = "";
+  run("item", { id: itemId, bypassAllergy: true, chefNote: note });
+  const c = curCheck(), last = c && c.lines[c.lines.length - 1];
+  if (last) last.note = (last.note ? last.note + " · " : "") + "ALLERGY NOTE: " + note;
+});
+A("fdPrixFixePick", ({ cid, oi }) => {
+  const md = S.modal; if (!md || md.type !== "fdPrixFixe") return;
+  const it = ITEM[md.itemId], c = it && it.prixFixe && it.prixFixe.courses.find(x => x.id === cid);
+  if (!c || !c.options[oi]) return;
+  const seat = md.seats[0] || 1;
+  md.choices[seat] = md.choices[seat] || {};
+  md.choices[seat][cid] = c.options[oi];
+});
+A("fdPrixFixeToggle", ({ k }) => { if (S.modal && S.modal.type === "fdPrixFixe") S.modal[k] = !S.modal[k]; });
+A("fdPrixFixeConfirm", () => {
+  const md = S.modal, FD = window.RunnerFineDining; if (!md || md.type !== "fdPrixFixe" || !FD) return;
+  const it = ITEM[md.itemId], o = curOrder(); if (!it || !o) return;
+  const seats = md.sameForAll ? Array.from({ length: Math.max(1, o.guests || 1) }, (_, i) => i + 1) : md.seats;
+  const choices = {}; seats.forEach(sn => { choices[sn] = md.choices[md.seats[0] || 1] || {}; });
+  const bundles = FD.expandPrixFixe(it, { seats, choices, pairing: md.pairing });
+  S.modal = null;
+  bundles.forEach(b => {
+    const l = mkLine(it.id, [], { seat: b.seat });
+    l.name = b.name; l.price = b.priceCents; l.course = b.course; l.courseSet = true;
+    l.note = b.courses.map(c => c.courseName + ": " + c.choiceName + (c.upchargeCents ? " (+" + money(c.upchargeCents) + ")" : " (Included)")).join(" · ");
+    stampLineRoute(l); addLine(l);
+  });
+  snack("Added " + it.name + " for " + bundles.length + " guest" + (bundles.length > 1 ? "s" : "") + ".");
+});
+A("fdGuestProfile", ({ id, resId }) => {
+  if (resId) {
+    const r = (fdState().reservations || []).find(x => x.id === resId);
+    if (r) S.modal = { type: "fdGuestProfile", guest: { name: r.guest_name, visits: r.visits || 1, avgCheck: r.avgCheck || 0, vip: r.vip, occasion: r.occasion, allergies: r.allergies, notes: r.notes } };
+    return;
+  }
+  S.modal = { type: "fdGuestProfile", id };
+});
+A("fdReportTab", ({ tab }) => { fdState().reportTab = tab; });
+A("fdShiftsTab", ({ tab }) => { fdState().shiftsTab = tab; });
+A("fdHostTab", ({ tab }) => { fdState().hostTab = tab; });
+A("fdKdsHeld", () => { fdState().kdsHeldOnly = !fdState().kdsHeldOnly; });
+A("fdResNew", () => { S.modal = { type: "fdResAdd" }; });
+A("fdResSave", () => {
+  const name = (S.form.fdResName || "").trim();
+  if (!name) { snack("Enter the guest's name.", true); return; }
+  fdState().reservations.push({
+    id: "res-" + Date.now(), guest_name: name, phone: (S.form.fdResPhone || "").trim(),
+    party_size: Math.max(1, parseInt(S.form.fdResSize || "4", 10) || 4),
+    time: (S.form.fdResTime || "7:00 PM").trim(), table_label: "", status: "booked",
+    occasion: (S.form.fdResOcc || "").trim(), vip: false, visits: 1, avgCheck: 0,
+    allergies: (S.form.fdResAlg || "").split(",").map(x => x.trim()).filter(Boolean),
+    notes: (S.form.fdResNote || "").trim()
+  });
+  S.form.fdResName = S.form.fdResPhone = S.form.fdResOcc = S.form.fdResAlg = S.form.fdResNote = "";
+  S.modal = null; snack("Reservation saved for " + name + ".");
+});
+A("fdResText", ({ id }) => { const r = (fdState().reservations || []).find(x => x.id === id); if (r) { r.status = "confirmed"; snack("Confirmation text sent to " + r.guest_name + "."); } });
+A("fdResCancel", ({ id }) => { const r = (fdState().reservations || []).find(x => x.id === id); if (r) { r.status = "canceled"; snack("Reservation canceled for " + r.guest_name + "."); } });
+A("fdResSeat", ({ id }) => {
+  const r = (fdState().reservations || []).find(x => x.id === id); if (!r) return;
+  const free = TABLES.find(t => !S.orders.some(o => isOpen(o) && o.table === t.id)) || TABLES[0];
+  const tbl = r.table_label || (free && free.id) || "1";
+  r.status = "seated"; r.table_label = tbl;
+  run("tapTable", { t: tbl });
+  const o = S.orders.find(x => isOpen(x) && x.table === tbl);
+  if (o && window.RunnerFineDining) { o.guests = r.party_size; window.RunnerFineDining.attachGuestToOrder(o, r); }
+  snack("Seated " + r.guest_name + " at Table " + tbl + (r.allergies && r.allergies.length ? " (allergies copied to Seat 1)" : "") + ".");
+});
+A("fdTipKey", ({ k }) => {
+  const md = S.modal; if (!md || md.type !== "fdTipDeclare") return;
+  let d = String(md.digits || "");
+  if (k === "⌫") d = d.slice(0, -1); else if (d.length < 7) d += k;
+  md.digits = d; md.cents = parseInt(d || "0", 10) || 0;
+});
+A("fdTipSubmit", ({ stay }) => {
+  const md = S.modal; if (!md || md.type !== "fdTipDeclare") return;
+  const sh = openShift(S.user); if (sh) sh.tips = Number(md.cents || 0);
+  S.modal = null; run("clockOut", { stay: !!stay, skipTips: true });
+});
+A("fdTipSkip", ({ stay }) => {
+  if (!gate("MANAGER", "Skip cash tip declaration", "fdTipSkip", { stay })) return;
+  S.modal = null; run("clockOut", { stay: !!stay, skipTips: true });
+});
+A("fdTradeOpen", ({ id }) => {
+  const sh = (fdState().scheduledShifts || []).find(x => x.id === id);
+  if (sh) S.modal = { type: "fdTradeModal", shiftId: id, dayLabel: sh.dayLabel, timeLabel: sh.timeLabel, kind: "give" };
+});
+A("fdTradeKind", ({ kind }) => { if (S.modal && S.modal.type === "fdTradeModal") S.modal.kind = kind; });
+A("fdTradeSubmit", ({ shiftId }) => {
+  const md = S.modal; if (!md || md.type !== "fdTradeModal") return;
+  const sh = (fdState().scheduledShifts || []).find(x => x.id === shiftId);
+  fdState().tradeRequests.push({
+    id: "tr-" + Date.now(), shiftId, fromEmp: S.user, toEmp: (S.form.fdTradeWho || "Open").trim() || "Open",
+    kind: md.kind || "give", dayLabel: sh ? sh.dayLabel : "", timeLabel: sh ? sh.timeLabel : "",
+    extraMin: sh ? sh.minutes : 360, toCurrentHours: 36, status: "pending"
+  });
+  S.form.fdTradeWho = ""; S.modal = null; snack("Shift trade request sent for manager approval.");
+});
+A("fdTradeApprove", ({ id }) => { if (!gate("MANAGER", "Approve shift trade", "fdTradeApprove", { id })) return; const tr = (fdState().tradeRequests || []).find(x => x.id === id); if (tr) { tr.status = "approved"; snack("Shift trade approved."); } });
+A("fdTradeDecline", ({ id }) => { if (!gate("MANAGER", "Decline shift trade", "fdTradeDecline", { id })) return; const tr = (fdState().tradeRequests || []).find(x => x.id === id); if (tr) { tr.status = "declined"; snack("Shift trade declined."); } });
+
 A("hwTest", ({ t }) => {
   S.hw[t] = "running";
   if (t === "reader" && (readerFacts()[0] || {}).live && window.RP_PAY && window.RP_PAY.testTerminal) {   // Oct 22 b2 (#6): the real terminal, not a simulated ping
@@ -27845,6 +28645,120 @@ function modalHtml() {
   const cancel = B("Cancel", "modalClose", {}, "lg", { back: true });
   const shell = (title, body, wide = false, noX = false) => `<div class="scrim"><div class="modal${wide ? " wide" : ""}" role="dialog" aria-label="${esc(title)}"><div class="modal-hd"><h2>${esc(title)}</h2>${noX ? "" : B(ic("close", 20), "modalClose", {}, "ghost icon", { title: "Close", back: true })}</div>${body}</div></div>`;
   switch (md.type) {
+    case "fdPacing": {
+      const FD = window.RunnerFineDining;
+      const rows = (md.courses || []).map(k => {
+        const p = (md.plan && md.plan[k]) || { mode: "now", gapMin: 12 };
+        return '<div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--ck-rule)">'
+          + '<div><b>' + esc(COURSES[k] || ("Course " + k)) + '</b></div>'
+          + '<div class="seg">'
+          + B("Fire now", "fdPacingMode", { k, mode: "now" }, p.mode === "now" ? "sel" : "")
+          + B("Auto-fire +12m", "fdPacingMode", { k, mode: "auto", gapMin: 12 }, p.mode === "auto" ? "sel" : "")
+          + B("Expo fires", "fdPacingMode", { k, mode: "expo" }, p.mode === "expo" ? "sel" : "")
+          + B("Hold", "fdPacingMode", { k, mode: "hold" }, p.mode === "hold" ? "sel" : "")
+          + '</div></div>';
+      }).join("");
+      return shell("Send to kitchen", '<p class="small muted">Choose when each course fires. Held courses appear on the kitchen screen and can be fired early anytime.</p>' + rows + '<div class="acts">' + cancel + B("Send to kitchen", "fdPacingSend", {}, "primary lg") + '</div>', true);
+    }
+    case "fdSeatAllergy": {
+      const FD = window.RunnerFineDining, o = curOrder(), n = md.seat;
+      const cur = (o && o.seatAllergies && o.seatAllergies[n]) || { allergens: [], diets: [], severity: "allergy" };
+      const aChips = FD.ALLERGENS.map(a => {
+        const on = cur.allergens.includes(a.key);
+        return '<button type="button" class="fd-chip-btn' + (on ? ' on' : '') + '" data-act="fdSeatAllergyToggle" data-arg="' + ARG({ seat: n, key: a.key }) + '">' + (on ? '⚠ ' : '') + esc(a.label) + '</button>';
+      }).join("");
+      const dChips = FD.DIET_TAGS.map(d => {
+        const on = cur.diets.includes(d.key);
+        return '<button type="button" class="fd-chip-btn diet' + (on ? ' on' : '') + '" data-act="fdSeatDietToggle" data-arg="' + ARG({ seat: n, key: d.key }) + '">' + esc(d.label) + '</button>';
+      }).join("");
+      return shell("Allergies & diet · " + (n ? "Seat " + n : "Share"),
+        '<p class="small muted">Flagged allergens warn when ringing a conflicting item and print on kitchen tickets.</p>'
+        + '<div class="fl">Severity</div><div class="seg" style="margin-bottom:10px">'
+        + B("Allergy (alert)", "fdSeatAllergySev", { seat: n, sev: "allergy" }, cur.severity !== "preference" ? "sel" : "")
+        + B("Preference", "fdSeatAllergySev", { seat: n, sev: "preference" }, cur.severity === "preference" ? "sel" : "")
+        + '</div><div class="fl">Major allergens</div><div class="fd-chip-grid">' + aChips + '</div>'
+        + '<div class="fl" style="margin-top:10px">Diet tags</div><div class="fd-chip-grid">' + dChips + '</div>'
+        + '<div class="acts">' + B("Done", "modalClose", {}, "primary lg") + '</div>', true);
+    }
+    case "fdAllergyAlert": {
+      const FD = window.RunnerFineDining, it = ITEM[md.itemId];
+      const names = (md.contains || []).map(FD.allergenLabel).join(", ");
+      return shell("Allergy alert",
+        '<div style="padding:12px 14px;border-radius:12px;background:rgba(255,176,32,.18);border:1px solid #ffb020;margin-bottom:12px">'
+        + '<b>' + esc(it ? it.name : "This item") + '</b> contains <b>' + esc(names) + '</b>, flagged on <b>' + (md.seat ? "Seat " + md.seat : "Share") + '</b>.</div>'
+        + '<label class="fl">Note to the chef (required to add anyway)<input class="field" data-input="fdAllergyNote" placeholder="e.g. Sub olive oil, no nuts on garnish" value="' + esc(S.form.fdAllergyNote || "") + '"></label>'
+        + '<div class="acts">' + B("Add anyway", "fdAllergyAddAnyway", { itemId: md.itemId }, "lg") + B("Don't add", "modalClose", {}, "primary lg") + '</div>');
+    }
+    case "fdPrixFixe": {
+      const it = ITEM[md.itemId], pf = it && it.prixFixe;
+      if (!pf) return "";
+      const cHtml = (pf.courses || []).map((c, idx) => {
+        const seat = md.seats[0] || 1;
+        const picked = md.choices[seat] && md.choices[seat][c.id];
+        const opts = (c.options || []).map((opt, oi) => {
+          const sel = picked ? picked.name === opt.name : oi === 0;
+          return B(esc(opt.name) + (opt.upcharge_cents ? " (+" + money(opt.upcharge_cents) + ")" : " · Included"), "fdPrixFixePick", { cid: c.id, oi }, sel ? "sel" : "");
+        }).join("");
+        return '<div style="margin:10px 0"><div class="fl">Course ' + (idx + 1) + ': ' + esc(c.name) + '</div><div class="row wrap" style="gap:6px">' + opts + '</div></div>';
+      }).join("");
+      const pair = pf.pairing ? '<div class="row" style="justify-content:space-between;margin:10px 0"><span><b>' + esc(pf.pairing.name) + '</b> (+' + money(pf.pairing.price_cents) + ' / guest)</span>' + B(md.pairing ? "Included ✓" : "Add pairing", "fdPrixFixeToggle", { k: "pairing" }, md.pairing ? "primary sm" : "sm") + '</div>' : "";
+      return shell(it.name + " · " + money(it.price) + " / guest",
+        '<p class="small muted">' + (pf.auto_fire_courses ? "Each course fires automatically " + (pf.gap_minutes || 12) + " min after the prior course." : "Courses follow check pacing.") + ' Choices show as Included on the guest check.</p>'
+        + '<div class="row" style="gap:8px;margin:8px 0">' + B(md.sameForAll ? "Same for all seats ✓" : "This seat only", "fdPrixFixeToggle", { k: "sameForAll" }, md.sameForAll ? "sel sm" : "sm") + '</div>'
+        + pair + cHtml + '<div class="acts">' + cancel + B("Add to check", "fdPrixFixeConfirm", {}, "primary lg") + '</div>', true);
+    }
+    case "fdGuestProfile": {
+      const o = S.orders.find(x => x.id === md.id), g = md.guest || (o && o.guest);
+      if (!g) return "";
+      return shell("Guest profile · " + g.name,
+        '<div class="fd-kpis">'
+        + '<div class="fd-kpi"><span>Visits</span><b>' + (g.visits || 1) + '</b></div>'
+        + '<div class="fd-kpi"><span>Avg check</span><b>' + (g.avgCheck ? money(g.avgCheck) : "—") + '</b></div>'
+        + '<div class="fd-kpi"><span>Status</span><b>' + (g.vip ? "VIP" : "Regular") + '</b></div></div>'
+        + (g.occasion ? '<p><b>Occasion:</b> ' + esc(g.occasion) + '</p>' : "")
+        + ((g.allergies || []).length ? '<p style="margin-top:6px"><b>Allergies:</b> <span class="fd-pill warn">⚠ ' + esc(g.allergies.join(", ")) + '</span></p>' : "")
+        + (g.notes ? '<p style="margin-top:6px"><b>Team notes:</b> ' + esc(g.notes) + '</p>' : "")
+        + '<div class="acts">' + B("Close", "modalClose", {}, "primary lg") + '</div>', true);
+    }
+    case "fdTipDeclare": {
+      const cashCents = Number(md.cents || 0), cardCents = Number(md.cardTips || 0), salesCents = Number(md.sales || 0);
+      const totalTips = cashCents + cardCents, poolGave = Number(md.poolGave || 0), keepCents = Math.max(0, totalTips - poolGave);
+      const warn = window.RunnerFineDining && window.RunnerFineDining.tipWarningExceeded(totalTips, salesCents, 30);
+      const keys = ["1","2","3","4","5","6","7","8","9","00","0","⌫"].map(k => B(k, "fdTipKey", { k }, "lg")).join("");
+      return shell("Declare cash tips · Clock out",
+        '<div class="fd-kpis">'
+        + '<div class="fd-kpi"><span>Declared cash tips</span><b>' + money(cashCents) + '</b></div>'
+        + '<div class="fd-kpi"><span>Card tips today</span><b>' + money(cardCents) + '</b></div>'
+        + '<div class="fd-kpi"><span>Pool share</span><b>' + (poolGave ? "-" + money(poolGave) : "$0.00") + '</b></div>'
+        + '<div class="fd-kpi"><span>You keep</span><b>' + money(keepCents) + '</b></div></div>'
+        + (warn ? '<div style="padding:10px 12px;border-radius:10px;background:rgba(255,176,32,.18);border:1px solid #ffb020;margin-bottom:10px"><b>Heads up:</b> Total tips exceed 30% of sales. A manager can approve and continue.</div>' : "")
+        + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto">' + keys + '</div>'
+        + '<div class="acts">' + cancel + B("Skip (Manager)", "fdTipSkip", { stay: !!md.stay }, "lg") + B("Declare & clock out", "fdTipSubmit", { stay: !!md.stay }, "primary lg") + '</div>', true);
+    }
+    case "fdResAdd": {
+      return shell("New reservation",
+        '<label class="fl">Guest name<input class="field" data-input="fdResName" placeholder="e.g. Elena Vance" value="' + esc(S.form.fdResName || "") + '"></label>'
+        + '<div class="row" style="gap:10px;margin-top:8px">'
+        + '<label class="fl" style="flex:1">Phone<input class="field" data-input="fdResPhone" placeholder="(555) 234-5678" value="' + esc(S.form.fdResPhone || "") + '"></label>'
+        + '<label class="fl" style="width:110px">Party<input class="field" data-input="fdResSize" inputmode="numeric" value="' + esc(S.form.fdResSize || "4") + '"></label>'
+        + '<label class="fl" style="width:140px">Time<input class="field" data-input="fdResTime" placeholder="7:00 PM" value="' + esc(S.form.fdResTime || "7:00 PM") + '"></label></div>'
+        + '<div class="row" style="gap:10px;margin-top:8px">'
+        + '<label class="fl" style="flex:1">Occasion<input class="field" data-input="fdResOcc" placeholder="Anniversary, Birthday…" value="' + esc(S.form.fdResOcc || "") + '"></label>'
+        + '<label class="fl" style="flex:1">Allergies<input class="field" data-input="fdResAlg" placeholder="Shellfish, Peanuts…" value="' + esc(S.form.fdResAlg || "") + '"></label></div>'
+        + '<label class="fl" style="margin-top:8px">Notes<input class="field" data-input="fdResNote" placeholder="Corner booth preferred" value="' + esc(S.form.fdResNote || "") + '"></label>'
+        + '<div class="acts">' + cancel + B("Save reservation", "fdResSave", {}, "primary lg") + '</div>', true);
+    }
+    case "fdTradeModal": {
+      return shell("Request shift trade",
+        '<p class="small muted">Choose how to trade your shift on <b>' + esc(md.dayLabel || "") + '</b> (' + esc(md.timeLabel || "") + '). A manager approves all trades.</p>'
+        + '<div class="seg" style="margin:12px 0">'
+        + B("Give away", "fdTradeKind", { kind: "give" }, (md.kind || "give") === "give" ? "sel" : "")
+        + B("Swap shift", "fdTradeKind", { kind: "swap" }, md.kind === "swap" ? "sel" : "")
+        + B("Ask teammate", "fdTradeKind", { kind: "ask" }, md.kind === "ask" ? "sel" : "")
+        + '</div><label class="fl">Teammate (optional)<input class="field" data-input="fdTradeWho" placeholder="Anyone available or name…" value="' + esc(S.form.fdTradeWho || "") + '"></label>'
+        + '<div class="acts">' + cancel + B("Send trade request", "fdTradeSubmit", { shiftId: md.shiftId }, "primary lg") + '</div>');
+    }
+
     case "trainPin": return trainPinHtml(md, shell, cancel);   // 1.27.0
     case "approve": return shell("Manager approval", `<p class="muted">${esc(md.desc)}</p>${md.note ? `<p class="small muted">${esc(md.note)}</p>` : ""}${dots(md.entry.length, !!md.err)}<p class="bad small" style="min-height:18px;text-align:center">${esc(md.err || "")}</p>${keypad("mKey", md.entry, 8)}${nfcHint()}<div class="acts">${cancel}${B("Approve", "mOk", {}, "primary lg", { dis: md.entry.length < 4 })}</div>`);
     case "empAdmin": { const es = empList().filter(e => md.archived || !e.archived).sort((a, b) => String(a.name).localeCompare(String(b.name)));
@@ -28731,6 +29645,7 @@ function render() {
   netTrack(); NET.shown = offlineMode(); syncTrack();
   if (isHH) document.body.classList.toggle("hh-order", S.screen === "order" && !S.h.menu);
   requestAnimationFrame(() => { restoreColScroll(); restoreMenuStrip(); keepHhCats(); });   // v1.19 bug 6; item 13 strip; b175 handheld groups
+  document.body.classList.toggle("fd-soft", menuColorMode() === "soft");
   const TH = themeNow(S.settings.theme);   // F5 (1.23.0): Auto follows the Android system setting. Theme classes are applied after morphInto (H2).
   PEND = pendingLineIds();
   const app = ELS.app; let html;
@@ -29174,9 +30089,12 @@ function floorTables(area, k, ox, oy) {
     // REF: the reference POS's 82px tables still show time, number and amount
     const lvl = size >= 140 ? "full" : size >= 80 ? "mid" : "min", e = o && emp(o.server), sec = emp(SECTIONS[t.id]), see = o && mayOpen(o);
     const line = (icon, text) => `<span class="ft-s">${icon ? ic(icon, 16) : ""}<span>${text}</span></span>`;
+    const fdb = o && window.RunnerFineDining ? window.RunnerFineDining.tableTileBadges(o) : null;
+    const fdB = fdb && (fdb.held || fdb.allergy || fdb.allSent) ? `<span class="fd-tbl-badges">${fdb.held ? `<span class="fd-tbg held">Held</span>` : ""}${fdb.allergy ? `<span class="fd-tbg alg">Allergy</span>` : ""}${!fdb.held && fdb.allSent ? `<span class="fd-tbg sent">Sent</span>` : ""}</span>` : "";
+    const srvLine = e ? `<span class="ft-s"><span class="fd-srv-dot" style="background:${e.color || "#4f8ef7"}"></span><span>${esc(shortName(e.name))}</span></span>` : "";
     const inner = !o ? `<span class="ft-n">${esc(t.id)}</span>${S.floorSections && sec ? line("server", esc(shortName(sec.name))) : ""}`
       : `${lvl === "full" && see ? line("guests", o.guests) : ""}${lvl !== "min" ? line("", hmm(mins(o.opened))) : ""}<span class="ft-n">${esc(t.id)}</span>`
-        + `${lvl !== "min" ? (see ? line("", M(orderBalance(o))) : "") : ""}${lvl === "full" || (S.floorSections && lvl !== "min") ? line("server", esc(shortName(e.name))) : ""}`;
+        + `${lvl !== "min" ? (see ? line("", M(orderBalance(o))) : "") : ""}${lvl === "full" || (S.floorSections && lvl !== "min") ? srvLine : ""}${lvl !== "min" ? fdB : ""}`;
     const ring = S.floorSections && sec ? `;box-shadow:0 0 0 4px ${sec.color}` : "";
     const style = `left:${(ox + t.x * k).toFixed(1)}px;top:${(oy + t.y * k).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px${ring}${t.rot ? `;transform:rotate(${+t.rot}deg)` : ""}`;
     return `<button type="button" class="ftbl ${tblClass(o, st)}${o ? " busy" : ""}${size < 110 ? " sm" : ""} ${lvl}${t.shape === "ci" ? " ci" : t.shape === "rect" ? " rect" : t.shape === "booth" ? " booth" : ""}${S.floorSel === t.id ? " pick" : ""}${wlTblCls(t, o)}"${wlTblFit(t, o)} data-act="tapTable" data-arg="${ARG({ t: t.id })}" data-table="${t.id}" data-shape="${t.shape}" data-status="${st}" style="${style}" title="Table ${t.id}: ${TSTATUS[st]}${o ? ` · ${esc(e.name)}` : ""}">${inner}${kioBadge(t.id)}</button>`;
@@ -29301,7 +30219,7 @@ function ghostRows(o, c, hh) {
 function stLines(o, c, ro) {   // vc141: ro = the table preview (one check at a time, no "new items go here" seat, no removed-line ghosts)
   if (c.lines.some(swipedOff)) c = { ...c, lines: c.lines.filter(l => !swipedOff(l)) };   // vc147
   const batch = ls => ls.map((l, i) => stLine(l, ro) + (l.sendId && l.sentAt && (!ls[i + 1] || ls[i + 1].sendId !== l.sendId) ? (ls.some(x => x.sendId === l.sendId && x.noPrint && x.status === "sent") ? `<div class="sln-sent np">Sent ${hm(l.sentAt)} · not printed</div>` : `<div class="sln-sent">Sent ${hm(l.sentAt)}</div>`) : "")).join("");
-  const courses = ls => { const ks = [...new Set(ls.map(l => l.course || 0))].sort(); return ks.map(k => (k && (ks.length > 1 || ls.some(l => l.courseSet && (l.course || 0) === k)) ? `<div class="ck-sub">${COURSES[k]}</div>` : "") + batch(ls.filter(l => (l.course || 0) === k))).join(""); };
+  const courses = ls => { const ks = [...new Set(ls.map(l => l.course || 0))].sort(); return ks.map(k => { const cl = ls.filter(l => (l.course || 0) === k); const hasHeld = !ro && cl.some(l => l.status === "held" || l.held); const hasNew = !ro && cl.some(l => l.status === "new"); const showHd = k && (ks.length > 1 || cl.some(l => l.courseSet) || hasHeld); return (showHd ? `<div class="ck-sub fd-band"><span>${esc(COURSES[k] || ("Course " + k))}</span>${hasHeld ? `<button type="button" class="fd-fire-btn" data-act="fire" data-arg="${ARG({ course: k })}">Fire now</button>` : ""}${hasNew && !hasHeld ? `<button type="button" class="fd-course-chip" data-act="courseForNew" data-arg="{}">Course: ${esc(COURSES[S.cur.course || 0] || "Auto")} ▾</button>` : ""}</div>` : "") + batch(cl); }).join(""); };
   if (ro && o.checks.length > 1) return courses(c.lines);
   if (!ro && splitViewOf(o)) return splitGroupsHtml(o, c, ck => courses(ck.lines) + ghostRows(o, ck, false), "ck-grp-check");
   const ghosts = ro ? "" : ghostRows(o, c, false), cur = ro ? -1 : curSeat(o);
@@ -29315,10 +30233,15 @@ function seatStrip(o, c, chip) {   // seats as one scrollable row, in the same s
   if (seatsSplit(o)) return `<div class="ck-strip seats ck-split">${o.checks.map(x => { const t = checkTotals(x), paid = ckPaid(x) && t.balance <= 0; return chip(`<span>${ckLabel(o, x)}</span><span class="ck-bal">${paid ? "Paid" : money(t.balance)}</span>`, "checkTab", { id: x.id }, { cls: (x.id === c.id ? "sel" : "") + (paid ? " paid" : ""), title: `${ckLabel(o, x)}: its own check. New items go here when selected.` }); }).join("")}${chip(`${ic("plus", 20)}<span>Seat</span>`, "addSeat", {}, { cls: "add", title: "Add a guest with their own check" })}</div>`;
   if (!(o.mode === "table" || o.guests > 1)) return "";
   const top = Math.max(o.guests, ...c.lines.map(l => l.seat || 0));
-  return `<div class="ck-strip seats">${Array.from({ length: top + 1 }, (_, n) => n).filter(n => n || shareOn()).map(n => chip(n ? `Seat ${n}` : "Share", "seat", { n }, { cls: curSeat(o) === n ? "sel" : "", title: `Add new items to ${n ? "seat " + n : "the shared items"}` })).join("")}${chip(`${ic("plus", 20)}<span>Seat</span>`, "addSeat", {}, { cls: "add", title: "Add a guest and seat" })}</div>`;   // b173 (Tyler t919u): no Course chip beside Seat; Course for new items stays on the check menu (LF-22)
+  const algOf = n => o.seatAllergies && o.seatAllergies[n] && o.seatAllergies[n].allergens && o.seatAllergies[n].allergens.length;
+  return `<div class="ck-strip seats">${Array.from({ length: top + 1 }, (_, n) => n).filter(n => n || shareOn()).map(n => chip((algOf(n) ? "⚠ " : "") + (n ? `Seat ${n}` : "Share"), "seat", { n }, { cls: (curSeat(o) === n ? "sel" : "") + (algOf(n) ? " fd-allergy-seat" : ""), title: algOf(n) ? `Seat ${n} allergies: ${o.seatAllergies[n].allergens.join(", ")} (tap again to edit)` : `Add new items to ${n ? "seat " + n : "the shared items"}` })).join("")}${chip(`${ic("plus", 20)}<span>Seat</span>`, "addSeat", {}, { cls: "add", title: "Add a guest and seat" })}</div>`;   // b173 (Tyler t919u): no Course chip beside Seat; Course for new items stays on the check menu (LF-22)
 }
 /* b165 (Tyler t870u #4): a clear "on file" line at the top of the cart: the card held on this check (pre-auth), or the attached
    guest's saved card. Tapping it opens the same Pre-auth card options (see the hold, release it). */
+function fdGuestStripHtml(o) {
+  if (!o || !o.guest) return "";
+  return '<button type="button" class="fd-guest-strip" data-act="fdGuestProfile" data-arg="' + ARG({ id: o.id }) + '"><b>' + esc(o.guest.name) + '</b><span class="muted">· ' + (o.guest.visits || 1) + ' visit' + ((o.guest.visits || 1) === 1 ? '' : 's') + '</span><span class="fd-g-tags">' + (o.guest.vip ? '<span class="fd-pill vip">VIP</span>' : '') + (o.guest.occasion ? '<span class="fd-pill">' + esc(o.guest.occasion) + '</span>' : '') + ((o.guest.allergies || []).length ? '<span class="fd-pill warn">⚠ ' + esc(o.guest.allergies.join(', ')) + '</span>' : '') + '</span></button>';
+}
 function cofStripHtml(o, hh) {
   if (!o) return "";
   const pa = o.preauth, cu = checkCustomer(o), saved = !pa && loyCards(o)[0];
@@ -29336,7 +30259,7 @@ function checkPanel(o, c) {
   const head = `<div class="ck-top"><div class="ck-r">${backBtn()}<span class="ck-id"><span class="ck-no">${ordHead(o)}</span>${ordRefChip(o)}${ordRefChip(o) ? ordRefChip(o).replace('class="ord-ref"', 'class="ord-ref ord-ref-hold" aria-hidden="true"') : ""}</span>${o.table ? chip(`${ic("table", 22)}<span>${esc(o.table)}</span>`, "tableBtn", {}, { title: "Move this order to a different table" }) : o.mode === "quick" ? chip(`${ic("table", 22)}<span>Table</span>`, "tableBtn", {}, { cls: "ck-assign", title: "Assign a table: the order moves onto it" }) : ""}${(cp => chip(`${ic("users", 22)}<span class="ellip">${esc(cp.label)}</span>`, "rewards", {}, { cls: cp.cls, title: cp.title }))(custChipParts(o))}<span class="grow"></span>${chip(ic("more", 24), "checkMenu", {}, { cls: "ck-kebab" + (S.cur.cmenu ? " on" : ""), title: "Check actions" })}</div>
     <div class="ck-rule"></div>
     <div class="ck-r ck-who">${chip(`${ic("server", 20)}<span class="ellip">${esc(shortName(emp(o.server).name))}</span>`, "xferOne", { id: o.id }, { cls: "who-srv", title: "Transfer this check to another server" })}${chip(`${ic("groups", 20)}<span>${o.guests}</span>`, "guests", {}, { cls: "who-g", title: `${o.guests} guest${o.guests > 1 ? "s" : ""}: change the guest count` })}${chip(`${ic("guests", 20)}<span class="ellip">${esc(o.tabName || "Tab name")}</span>`, "tabName", {}, { cls: "who-tab", title: "Name this check" })}</div>
-    ${o.checks.length > 1 && !seatsSplit(o) ? `<div class="ck-strip">${o.checks.map(x => chip(`Check ${x.no} · ${money(checkTotals(x).balance)}`, "checkTab", { id: x.id }, { cls: x.id === c.id ? "sel" : "" })).join("")}</div>` : ""}${seatStrip(o, c, chip)}</div>`;
+    ${o.checks.length > 1 && !seatsSplit(o) ? `<div class="ck-strip">${o.checks.map(x => chip(`Check ${x.no} · ${money(checkTotals(x).balance)}`, "checkTab", { id: x.id }, { cls: x.id === c.id ? "sel" : "" })).join("")}</div>` : ""}${fdGuestStripHtml(o)}${seatStrip(o, c, chip)}</div>`;
   const ring = (cls, icon, size) => `<span class="ck-ring ${cls}">${ic(icon, size)}</span>`;
   const acts = `${held.length ? `<div class="ck-fire">${held.map(k => B(k === 0 ? "Fire held" : `Fire ${COURSES[k]}`, "fire", { course: k }, "ck-act")).join("")}${held.length > 1 ? B("Fire all", "fire", {}, "ck-act") : ""}</div>` : ""}
     <div class="ck-six">${B(`${ring("tool", "cash", 15)}<span>Svc charge</span>`, "charge", {}, "ck-act", { title: "Add a service charge" })}${B(`${ring("tool", "split", 15)}<span>Split</span>`, "split", {}, "ck-act", { dis: !lines.length, title: "Split this check" })}${B(`${ring("tool", "tips", 15)}<span>Discount</span>`, "discount", {}, "ck-act", { dis: !lines.length, title: "Discount this check" })}${B(`${ring("hold", "pause", 16)}<span>Hold</span>`, "hold", {}, "ck-act", { dis: !newN, title: holdOne ? "Hold the selected item" : "Hold the new items" })}${B(`${ring("go", "stay", 18)}<span>Stay</span>`, "send", { stay: true }, "ck-act", { dis: !newN, title: "Send and stay on this check" })}${!newN && noPrintLines(o).length ? B(`${ring("go", "sync", 15)}<span>Resend</span>`, "resend", {}, "ck-act np", { title: "Send the items that didn't print to the kitchen again" }) : B(`${ring("go", "sendp", 15)}<span>Send</span>`, "send", {}, "ck-act", { dis: !newN, title: "Send to the kitchen" })}</div>`;
@@ -30703,6 +31626,7 @@ function settingsBody() {
     ${card("Order screen", (isHH ? "" : row("Menu view", "Side view: a column per group. Top view: menus and groups in rows.", seg([["v", "Side view"], ["h", "Top view"]], s.catLayout, "catLayout2", "catLayout"))
       + row("Check side", "Which side of the order screen the check is on", seg([["left", "Left"], ["right", "Right"]], s.side, "setting", "side")) + row("Cart item grouping", "How the check groups its items: by seat and course, by course only, or one list in the order they were rung. For every device at this location.", seg(CART_GROUPINGS, cartGrouping(), "cartGrouping", "cartGrouping")) + row("Show prices on buttons", "Prices are hidden on item buttons by default", seg([[false, "Off"], [true, "On"]], !!s.showPrices, "setting", "showPrices")))
       + row("Show images on POS", "On: menu, group, and item tiles show a picture when one is assigned. Off: those tiles use the same plain color as items without a picture. For this device.", seg([[true, "On"], [false, "Off"]], showImagesOn(), "setting", "showImages"))
+      + (isHH ? "" : row("Menu button colors", "Classic: full group color fill. Soft: calmer tinted buttons with a colored top stripe. For this device.", seg([["classic", "Classic"], ["soft", "Soft"]], menuColorMode(), "fdMenuColor", "mode")))
       + dotRow)}
     ${card("Checkout", row("Tip prompt", "Enabled: after the card is approved the guest picks a tip and signs on one screen, then the tip is adjusted on the sale. Disabled: straight to signature or receipt.", seg([[true, "Enabled"], [false, "Disabled"]], tipPromptOn(), "setting", "tipPrompt"))
       + row("Auto print receipt", "Prints this copy by itself after each payment, on every device at this location (also in the back office). Needs a receipt printer.", seg(RC_AUTO, rcAutoSel(), "rcLocAuto", "v"))   // b188 #10 (was b190 B5, per station)
@@ -30710,7 +31634,7 @@ function settingsBody() {
       + row("Signature", "Enabled: after a card is approved the guest signs (at or above the signature amount set in Back office). Disabled: no signature; the tip prompt, if on, shows tips only.", seg([[true, "Enabled"], [false, "Disabled"]], sigPromptOn(), "setting", "sigPrompt"))
       + m2KeepSetupRow(row)
       + (isHH ? row("Use M2 card reader", "Off: this handheld takes cards with Tap to Pay, and keyed cards on the secure card page; it never looks for Bluetooth readers. On: it pairs an M2 card reader over Bluetooth and falls back to Tap to Pay. Managers only; saved to Runner Cloud.", seg([[false, "Off"], [true, "On"]], !!s.useM2, "setting", "useM2")) : "")
-      + row("Text receipts", esc(smsStatus()), (can("DEVICE_SETUP") ? B(smsCfg().apiKey ? "Change Quo API key" : "Set Quo API key", "smsKey", {}, "sm") + (smsCfg().apiKey ? B("Clear key", "smsKey", { clear: true }, "sm ghost") : "") : `<span class="small muted">Manager only</span>`)) + row("Fast Pay button", "Card payment for the balance, started on the terminal right away. Next to Pay on every station and handheld.", seg([[false, "Off"], [true, "On"]], fp, "fastPay", "on")) + row("Guest count prompt", "On: opening a table asks how many guests, pre-filled with the table's expected guests. Off: the table opens with its expected guests (set in the table layout Quick edit), or 1. For every device at this location.", seg([[true, "On"], [false, "Off"]], guestPromptOn(), "guestPrompt", "guestPrompt"))
+      + row("Text receipts", esc(smsStatus()), `<span class="small muted">Set up by your partner</span>`) + row("Fast Pay button", "Card payment for the balance, started on the terminal right away. Next to Pay on every station and handheld.", seg([[false, "Off"], [true, "On"]], fp, "fastPay", "on")) + row("Guest count prompt", "On: opening a table asks how many guests, pre-filled with the table's expected guests. Off: the table opens with its expected guests (set in the table layout Quick edit), or 1. For every device at this location.", seg([[true, "On"], [false, "Off"]], guestPromptOn(), "guestPrompt", "guestPrompt"))
       + row("Auto-close orders when voids or comps bring the balance to $0", "On: when a void or comp leaves the whole order at $0, the order closes by itself, including split checks. Off: the cashier is asked “No balance due. Close order?” For every device at this location.", seg([[true, "On"], [false, "Off"]], autoCloseZeroOn(), "autoCloseZero", "autoCloseZero"))
       + row("Restart order numbers each day", "On: the order number starts again at 1 each business day. Off: it keeps counting up and never restarts. The reference number never restarts either way. For every device at this location.", seg([[true, "On"], [false, "Off"]], orderNoResetOn(), "orderNoReset", "orderNoReset"))
       + row("Use the safe", S.catalog && S.catalog.safe != null ? `Set for this location: ${S.catalog.safe ? "on" : "off"}. Change it in the back office.` : "Opening a drawer takes its starting cash from the safe; closing one puts the count back", S.catalog && S.catalog.safe != null ? `<span class="small muted">${S.catalog.safe ? "On" : "Off"}</span>` : seg([[false, "Off"], [true, "On"]], !!s.safe, "setting", "safe"))
@@ -30792,8 +31716,33 @@ function taHistory(t) {
   return `<div class="b182-history"><h3>History</h3>${items.sort((a, b) => b.t - a.t).map(i => `<div class="b182-hitem">${i.html}</div>`).join("")}</div>`;
 }
 function shiftsBody() {
+  const tab = fdState().shiftsTab || "punches";
+  const pendingCount = (fdState().tradeRequests || []).filter(x => x.status === "pending").length;
+  const tabs = '<div class="row" style="margin-bottom:12px"><div class="fd-tabs">'
+    + B("Punches", "fdShiftsTab", { tab: "punches" }, tab === "punches" ? "sel" : "")
+    + B("My shifts", "fdShiftsTab", { tab: "my" }, tab === "my" ? "sel" : "")
+    + B("Trades & Overtime" + (pendingCount ? " (" + pendingCount + ")" : ""), "fdShiftsTab", { tab: "trades" }, tab === "trades" ? "sel" : "")
+    + '</div></div>';
+  if (tab === "my") {
+    const mine = (fdState().scheduledShifts || []).filter(x => !S.user || x.empId === S.user || x.empId === "e1");
+    return tabs + '<section class="card pad"><h3>My published shifts</h3>'
+      + (mine.map(sh => '<div class="fd-res-card"><div style="flex:1"><b>' + esc(sh.dayLabel) + '</b><div class="small muted">' + esc(sh.timeLabel) + ' · ' + esc(sh.job) + '</div></div>' + B("Trade", "fdTradeOpen", { id: sh.id }, "sm") + '</div>').join("") || '<p class="muted">No upcoming shifts published.</p>')
+      + '</section>';
+  }
+  if (tab === "trades") {
+    const trs = fdState().tradeRequests || [];
+    return tabs + '<section class="card pad"><h3>Shift trade approvals &amp; weekly overtime (40h limit)</h3>'
+      + (trs.map(tr => {
+        const projected = Math.round(((tr.toCurrentHours || 32) + (tr.extraMin || 360) / 60) * 10) / 10;
+        const ot = projected > 40;
+        return '<div class="fd-res-card"><div style="flex:1"><b>' + esc(tr.dayLabel) + ' · ' + esc(tr.timeLabel) + '</b><div class="small muted">Type: ' + esc(tr.kind) + ' · Status: ' + esc(tr.status) + '</div>'
+          + (ot ? '<span class="fd-pill warn" style="margin-top:4px">⚠ Overtime alert: ' + projected + 'h / 40h limit</span>' : '<span class="fd-pill ok" style="margin-top:4px">Under 40h (' + projected + 'h)</span>')
+          + '</div>' + (tr.status === "pending" ? B("Approve", "fdTradeApprove", { id: tr.id }, "primary sm") + B("Decline", "fdTradeDecline", { id: tr.id }, "sm") : '<span class="fd-pill">' + esc(tr.status) + '</span>') + '</div>';
+      }).join("") || '<p class="muted">No pending shift trade requests.</p>')
+      + '</section>';
+  }
   const rows = S.emps.map(e => ({ e, t: openShift(e.id) || [...S.time].filter(x => x.emp === e.id).sort((a, b) => b.in - a.in)[0] }));
-  return `<section class="card list b182-list">${rows.map(({ e, t }) => !t ? `<div class="b182-row b182-empty"><div class="b182-who"><b><span class="dot" style="background:${e.color}"></span> ${esc(e.name)}</b><span class="meta">No shift today</span></div><div></div>
+  return tabs + `<section class="card list b182-list">${rows.map(({ e, t }) => !t ? `<div class="b182-row b182-empty"><div class="b182-who"><b><span class="dot" style="background:${e.color}"></span> ${esc(e.name)}</b><span class="meta">No shift today</span></div><div></div>
     <div class="b182-acts">${tag("No shift")}${B("Add punch", "timeAdj", { empId: e.id }, "sm")}</div></div>`
     : `<div class="b182-row"><div class="b182-who"><b><span class="dot" style="background:${e.color}"></span> ${esc(e.name)} · ${esc(t.job)}</b><span class="meta">In ${hm(t.in)}${t.out ? `, out ${hm(t.out)}` : ""} · ${(((t.out || now()) - t.in) / 3600000).toFixed(2)} h · tips ${t.tips === null || t.tips === undefined ? "–" : money(t.tips)}</span><div class="b182-badges">${taBadges(t)}</div></div>
     <div class="b182-times">${taField("Clock in", t.in, "timeAdj", { id: t.id, field: "taIn" })}${taField("Clock out", t.out, "timeAdj", { id: t.id, field: "taOut" }, { sameDayAs: t.in })}</div>
@@ -31111,8 +32060,71 @@ function reportData() {   // vc196: TEST orders (delivery simulator) stay out of
     labor: S.emps.map(e => ({ e, h: S.time.filter(x => x.emp === e.id && x.in > now() - 86400000).reduce((s, x) => s + ((x.out || now()) - x.in) / 3600000, 0) })).filter(x => x.h > 0) };
 }
 function reportsBody() {
-  const r = reportData(), st = (l, v) => `<div class="card stat"><span>${l}</span><b>${v}</b></div>`;
-  return `<div class="row">${`<div class="seg">${B("Everyone", "reportsMine", { v: false }, !S.reportsMine ? "sel" : "")}${B("Just me", "reportsMine", { v: true }, S.reportsMine ? "sel" : "")}</div>`}<span class="grow"></span>${B(`${ic("printer", 18)} Print report`, "printReport", {}, "primary")}</div>
+  const r = reportData(), tab = fdState().reportTab || "overview", FD = window.RunnerFineDining;
+  const st = (l, v) => '<div class="card stat"><span>' + l + '</span><b>' + v + '</b></div>';
+  const hdr = '<div class="row" style="flex-wrap:wrap;gap:10px">'
+    + '<div class="fd-tabs">'
+    + B("Overview", "fdReportTab", { tab: "overview" }, tab === "overview" ? "sel" : "")
+    + B("Servers", "fdReportTab", { tab: "servers" }, tab === "servers" ? "sel" : "")
+    + B("Hourly", "fdReportTab", { tab: "hourly" }, tab === "hourly" ? "sel" : "")
+    + B("Payments", "fdReportTab", { tab: "payments" }, tab === "payments" ? "sel" : "")
+    + B("Tip payout", "fdReportTab", { tab: "tips" }, tab === "tips" ? "sel" : "")
+    + '</div>'
+    + '<div class="seg">' + B("Everyone", "reportsMine", { v: false }, !S.reportsMine ? "sel" : "") + B("Just me", "reportsMine", { v: true }, S.reportsMine ? "sel" : "") + '</div>'
+    + '<span class="grow"></span>' + B(ic("printer", 18) + " Print report", "printReport", {}, "primary") + '</div>';
+  if (tab !== "payments" && FD) {
+    const srcOrders = S.orders.filter(o => (!S.reportsMine || o.server === S.user) && !o.voided).map(o => ({
+      server: o.server, guests: o.guests || 1, openedAt: o.opened, closedAt: o.closed || now(),
+      netSales: (o.checks || []).reduce((a, c) => a + checkTotals(c).sub, 0),
+      tips: (o.checks || []).reduce((a, c) => a + (c.payments || []).reduce((p, x) => p + (x.tip || 0), 0), 0)
+    }));
+    const srcPunches = S.time.filter(t => !S.reportsMine || t.emp === S.user).map(t => ({ empId: t.emp, inAt: t.in, outAt: t.out || now() }));
+    const rep = FD.computeReports({ orders: srcOrders, punches: srcPunches, employees: S.emps });
+    if (tab === "overview") {
+      return hdr + '<div class="fd-kpis">'
+        + '<div class="fd-kpi"><span>Net sales</span><b>' + M(rep.netSales) + '</b></div>'
+        + '<div class="fd-kpi"><span>Labor %</span><b>' + (rep.laborPct != null ? rep.laborPct + "%" : rep.totalHours + " h") + '</b></div>'
+        + '<div class="fd-kpi"><span>Covers</span><b>' + rep.covers + '</b></div>'
+        + '<div class="fd-kpi"><span>Avg per guest</span><b>' + M(rep.avgPerGuest) + '</b></div>'
+        + '<div class="fd-kpi"><span>Tips</span><b>' + M(rep.totalTips) + '</b></div>'
+        + '<div class="fd-kpi"><span>Avg turn</span><b>' + (rep.avgTurnMin ? rep.avgTurnMin + "m" : "—") + '</b></div></div>'
+        + '<section class="card pad"><h3>Top servers</h3><table class="data"><tr><th>Server</th><th class="num">Sales</th><th class="num">Covers</th><th class="num">Tips</th><th class="num">Tip %</th></tr>'
+        + (rep.servers.slice(0, 6).map(x => '<tr><td>' + esc(x.name) + '</td><td class="num">' + M(x.sales) + '</td><td class="num">' + x.covers + '</td><td class="num">' + M(x.tips) + '</td><td class="num">' + x.tipPct + '%</td></tr>').join("") || '<tr><td colspan="5" class="muted">No sales yet today.</td></tr>')
+        + '</table></section>'
+        + '<div class="stats">' + st("Net sales", M(r.net)) + st("Discounts and comps", M(r.disc)) + st("Service charges", M(r.svc)) + (r.grat ? st("Auto gratuity", M(r.grat)) : "") + st("Tax", M(r.tax)) + (r.taxEx ? st("Tax-exempt sales", M(r.taxEx)) : "") + st("Card tips", M(r.tips)) + st("Declared cash tips", M(r.declared)) + st("Collected", M(r.collected)) + '</div>'
+        + '<section class="card pad"><h3>Top items</h3><table class="data">' + r.mix.map(([n, q]) => '<tr><td>' + esc(n) + '</td><td class="num">' + q + '</td></tr>').join("") + '</table></section>';
+    }
+    if (tab === "servers") {
+      return hdr + '<section class="card pad"><h3>Servers</h3><table class="data"><tr><th>Server</th><th class="num">Sales</th><th class="num">Covers</th><th class="num">Avg/guest</th><th class="num">Tips</th><th class="num">Tip %</th><th class="num">Avg turn</th><th class="num">Hours</th><th class="num">Sales/hr</th></tr>'
+        + (rep.servers.map(x => '<tr><td>' + esc(x.name) + '</td><td class="num">' + M(x.sales) + '</td><td class="num">' + x.covers + '</td><td class="num">' + M(x.avgPerGuest) + '</td><td class="num">' + M(x.tips) + '</td><td class="num">' + x.tipPct + '%</td><td class="num">' + (x.avgTurnMin ? x.avgTurnMin + "m" : "—") + '</td><td class="num">' + x.hours + ' h</td><td class="num">' + M(x.salesPerHour) + '</td></tr>').join("") || '<tr><td colspan="9" class="muted">No server activity yet.</td></tr>')
+        + '</table></section>';
+    }
+    if (tab === "hourly") {
+      return hdr + '<section class="card pad"><h3>Sales and labor by hour</h3><table class="data"><tr><th>Hour</th><th class="num">Sales</th><th class="num">Covers</th><th class="num">Labor hours</th><th class="num">Labor cost</th><th class="num">Labor %</th></tr>'
+        + (rep.hourly.map(x => '<tr><td>' + (x.hour % 12 || 12) + ':00 ' + (x.hour >= 12 ? "PM" : "AM") + '</td><td class="num">' + M(x.sales) + '</td><td class="num">' + x.covers + '</td><td class="num">' + x.hours + ' h</td><td class="num">' + (rep.hasWage ? M(x.laborCents) : "—") + '</td><td class="num">' + (x.laborPct != null ? x.laborPct + "%" : "—") + '</td></tr>').join("") || '<tr><td colspan="6" class="muted">No hourly data yet.</td></tr>')
+        + '</table></section>';
+    }
+    if (tab === "tips") {
+      const tipShifts = S.emps.map(e => {
+        const t = openShift(e.id) || S.time.find(x => x.emp === e.id);
+        const srv = rep.servers.find(x => x.id === e.id);
+        return { id: (t && t.id) || e.id, employee_id: e.id, job_id: (t && t.job) || "Server", minutes: t ? Math.max(1, Math.round(((t.out || now()) - t.in) / 60000)) : 60, card_tips: srv ? srv.tips : 0, cash_tips: (t && t.tips) || 0, sales: srv ? srv.sales : 0 };
+      });
+      const rules = (S.catalog && S.catalog.tipPooling && S.catalog.tipPooling.rules) || [];
+      const settled = FD.computeTipPayouts(tipShifts, rules);
+      const rows = (settled.shifts || settled.rows || []).map(x => {
+        const e = emp(x.employee_id);
+        const earned = (x.card_tips != null ? x.card_tips + (x.cash_tips || 0) : x.earned) || 0;
+        const gave = x.gave || x.out || 0, got = x.got || x.in || 0, pay = x.payout != null ? x.payout : Math.max(0, earned - gave + got);
+        return { name: e ? e.name : x.employee_id, earned, gave, got, pay };
+      });
+      const totE = rows.reduce((a, x) => a + x.earned, 0), totP = rows.reduce((a, x) => a + x.pay, 0);
+      return hdr + '<section class="card pad"><h3>Tip payout (ties out to tips collected)</h3><table class="data"><tr><th>Employee</th><th class="num">Tips earned</th><th class="num">Gave to pool</th><th class="num">Got from pool</th><th class="num">Payout</th></tr>'
+        + rows.map(x => '<tr><td>' + esc(x.name) + '</td><td class="num">' + M(x.earned) + '</td><td class="num">' + M(x.gave) + '</td><td class="num">' + M(x.got) + '</td><td class="num"><b>' + M(x.pay) + '</b></td></tr>').join("")
+        + '<tr class="total"><td><b>Total</b></td><td class="num"><b>' + M(totE) + '</b></td><td class="num"></td><td class="num"></td><td class="num"><b>' + M(totP) + '</b></td></tr></table></section>';
+    }
+  }
+  return hdr + `
     <div class="stats">${st("Net sales", M(r.net))}${st("Discounts and comps", M(r.disc))}${st("Service charges", M(r.svc))}${r.grat ? st("Auto gratuity", M(r.grat)) : ""}${st("Tax", M(r.tax))}${r.taxEx ? st("Tax-exempt sales", M(r.taxEx)) : ""}${st("Card tips", M(r.tips))}${st("Declared cash tips", M(r.declared))}${st("Collected", M(r.collected))}</div>
     <section class="card pad"><h3>Payments</h3><table class="data"><tr><th>Type</th><th class="num">Count</th><th class="num">Amount</th><th class="num">Tips</th></tr>${Object.entries(r.by).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.n}</td><td class="num">${M(v.amt)}</td><td class="num">${M(v.tip)}</td></tr>`).join("")}${r.refunds ? `<tr><td>Refunds</td><td class="num"></td><td class="num">${M(-r.refunds)}</td><td class="num"></td></tr>` : ""}<tr class="total"><td><b>Collected</b></td><td class="num"></td><td class="num"><b>${M(r.collected)}</b></td><td class="num"></td></tr></table><p class="small muted" style="margin-top:8px">Voids: ${r.voids} items, ${money(r.voidAmt)}. Refunds: ${money(r.refunds)}. Collected is payments less refunds, tips not included.</p></section>
     <section class="card pad"><h3>Top items</h3><table class="data">${r.mix.map(([n, q]) => `<tr><td>${esc(n)}</td><td class="num">${q}</td></tr>`).join("")}</table></section>
@@ -31971,7 +32983,7 @@ function kdsScreen() {
   const stOpts = Object.entries(STATIONS).map(([v, l]) => [v, v === Object.keys(STATIONS)[0] ? "All prep stations" : l.replace(" (all stations)", "")]);
   return `<div class="kds-grid"><div class="kds-top">${LK ? `<span class="kds-lk" title="Locked kitchen screen">${ic("lock", 18)}</span>` : `<button type="button" class="kt-back" data-act="back" data-arg="{}" data-back="1" aria-label="Back">${ic("back", 22)}</button>`}
       <div class="kds-st"><span class="kst sel kds-lkname">${esc(stLbl)}</span>${LK ? `<span class="kds-lksub">Kitchen screen · ${active.length} open</span>` : ""}</div><span class="grow"></span>
-      ${B(`${ic("list", 20)} All day view`, "kdsToggle", { k: "allDay" }, "ktb" + (k.allDay ? " sel" : ""))}${B(`${ic("clock", 20)} Recently fulfilled`, "kdsToggle", { k: "recent" }, "ktb" + (k.recent ? " sel" : ""))}${B(`${ic("sync", 20)} Recall`, "kdsRecall", {}, "ktb", { dis: !canBump })}${B(ic("more", 22), "kdsMenu", {}, "ktb kmore" + (k.menu ? " sel" : ""), { title: "Display options" })}${LK ? B(`${ic("lock", 20)} Exit`, "kdsExit", {}, "ktb") : ""}</div>
+      ${B(`${ic("clock", 20)} Held`, "fdKdsHeld", {}, "ktb" + (fdState().kdsHeldOnly ? " sel" : ""))}${B(`${ic("list", 20)} All day view`, "kdsToggle", { k: "allDay" }, "ktb" + (k.allDay ? " sel" : ""))}${B(`${ic("clock", 20)} Recently fulfilled`, "kdsToggle", { k: "recent" }, "ktb" + (k.recent ? " sel" : ""))}${B(`${ic("sync", 20)} Recall`, "kdsRecall", {}, "ktb", { dis: !canBump })}${B(ic("more", 22), "kdsMenu", {}, "ktb kmore" + (k.menu ? " sel" : ""), { title: "Display options" })}${LK ? B(`${ic("lock", 20)} Exit`, "kdsExit", {}, "ktb") : ""}</div>
     ${canBump ? "" : `<div class="kds-ro"><b>View only.</b> ${BUMP_HINT} to bump or recall tickets.</div>`}
     ${k.menu ? `<div class="kds-opts"><div class="col small"><b>Prep station</b>${seg(stOpts, stNow, "kdsSet", "station")}</div><div class="col small"><b>Ticket size</b>${seg([["S", "Small"], ["M", "Medium"], ["L", "Large"]], k.size, "kdsSet", "size")}</div><div class="col small"><b>Columns</b>${seg([[3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"]], k.cols, "kdsSet", "cols")}</div><div class="col small"><b>Layout</b>${seg([["flow", "Flow"], ["grid", "Fixed grid"]], k.layout || "flow", "kdsSet", "layout")}</div><div class="col small"><b>Paid / Not paid on dine-in tickets</b>${seg([[false, "Off"], [true, "On"]], k.payDine === true, "kdsSet", "payDine")}</div>${k.layout === "grid" ? `<div class="col small"><b>Rows</b>${seg([[1, "1"], [2, "2"], [3, "3"], [4, "4"]], k.rows || 2, "kdsSet", "rows")}</div><div class="col small"><b>Long tickets</b>${seg([["scroll", "Scroll in the box"], ["span", "Continue into the next box"]], k.span === "span" ? "span" : "scroll", "kdsSet", "span")}</div>` : ""}${B("Close", "kdsMenu", {}, "sm")}</div>` : ""}
     <div class="kds-body kds-sz-${k.size}">${bodyHtml}</div>${pager}</div>`;
@@ -32629,6 +33641,16 @@ if (typeof TEST === "undefined" || !TEST) {
 function waitlistScreen() {
   if (!wlOn()) { snack("Waitlist is turned off for this location.", true); S.wlSeat = null; S.screen = rootScreen(); return SCREENS[S.screen](); }
   if (S.wlSeat && !(wlGet(S.wlSeat) && wlLive(wlGet(S.wlSeat)))) S.wlSeat = null;
+  if (fdState().hostTab === "reservations") {
+    const wl = wlActive(), res = (fdState().reservations || []).filter(r => r.status !== "canceled");
+    return topbar("Host · Waitlist & Reservations", B("Floor & Waitlist", "fdHostTab", { tab: "waitlist" }, "sm") + B("+ Reservation", "fdResNew", {}, "primary sm"))
+      + '<div class="body"><div class="fd-res-layout">'
+      + '<section class="card pad"><h3>Waitlist (' + wl.length + ')</h3>'
+      + (wl.map(p => '<div class="fd-res-card"><div style="flex:1"><b>' + esc(p.name) + '</b> <span class="muted">· Party of ' + p.size + '</span><div class="small muted">Quoted ' + (p.quote_min || wlQuote(p.size)) + ' min</div></div>' + B("Text", "wlText", { id: p.id }, "sm") + '</div>').join("") || '<p class="muted small">No parties waiting.</p>')
+      + '</section><section class="card pad"><h3>Reservations (' + res.length + ')</h3>'
+      + (res.map(r => '<div class="fd-res-card"><div style="width:82px"><b>' + esc(r.time) + '</b><div class="small muted">Party of ' + r.party_size + '</div></div><div style="flex:1"><button type="button" style="padding:0;border:0;background:transparent;color:var(--text-1);font:600 18px/22px var(--font);text-align:left;cursor:pointer" data-act="fdGuestProfile" data-arg="' + ARG({ resId: r.id }) + '">' + esc(r.guest_name) + '</button><div class="row wrap" style="gap:5px;margin-top:4px">' + (r.vip ? '<span class="fd-pill vip">VIP</span>' : "") + (r.occasion ? '<span class="fd-pill">' + esc(r.occasion) + '</span>' : "") + ((r.allergies || []).length ? '<span class="fd-pill warn">⚠ ' + esc(r.allergies.join(", ")) + '</span>' : "") + (r.table_label ? '<span class="fd-pill ok">Table ' + esc(r.table_label) + '</span>' : "") + '</div></div>' + B("Text", "fdResText", { id: r.id }, "sm") + (r.status !== "seated" ? B("Seat", "fdResSeat", { id: r.id }, "primary sm") : '<span class="fd-pill ok">Seated</span>') + (r.status !== "seated" ? B("Cancel", "fdResCancel", { id: r.id }, "sm") : "") + '</div>').join("") || '<p class="muted small">No reservations yet.</p>')
+      + '</section></div></div>';
+  }
   return floor();
 }
 function wlHint() {
@@ -33992,7 +35014,8 @@ function receiptDoc(o, c, opts = {}) {
   const dual = opts.guestCheck ? checkDual(c, t) : null;
   d.push({ t: "rule" }, { t: "cols", l: "Subtotal", r: money(t.sub) });
   if (t.disc) d.push({ t: "cols", l: "Discounts", r: money(-t.disc) }); const chg = post => t.chargeLines.forEach(q => { if (!!q.post === post && !(dual && dual.hide.includes(q.id))) d.push({ t: "cols", l: q.name, r: money(q.amt) }); });   // items 4/5: each charge, fee and tender adjustment on its own line
-  chg(false); d.push({ t: "cols", l: S.catalog.taxName || "Tax", r: money(t.tax) }); if (t.taxEx) d.push({ t: "text", s: taxExText(t.taxEx) });   /* b170: the receipt names the exemption */ chg(true); if (!dual) d.push({ t: "cols", l: "TOTAL", r: money(t.total), bold: true });   // b168: a charge priced after tax prints under Tax
+  chg(false); receiptTaxLines(c, t).forEach(x => d.push({ t: "cols", l: x.l, r: money(x.amt) }));   // one line per tax type; a single Tax line when there's no breakdown
+  if (t.taxEx) d.push({ t: "text", s: taxExText(t.taxEx) });   /* b170: the receipt names the exemption */ chg(true); if (!dual) d.push({ t: "cols", l: "TOTAL", r: money(t.total), bold: true });   // b168: a charge priced after tax prints under Tax
   c.payments.filter(x => !x.voided).forEach(x => { d.push({ t: "cols", l: `${x.type}${x.last4 ? " " + x.last4 : ""}`, r: money(x.amount) }); if (x.tip) d.push({ t: "cols", l: "  Tip", r: money(x.tip) });
     if (offlineStateOf(x) === "pending") d.push({ t: "text", s: "  Stored offline. Sends when connected." });
     if (x.tender === "cash" && x.change > 0) d.push({ t: "cols", l: "  Cash tendered", r: money(x.tendered) }, { t: "cols", l: "  Change", r: money(x.change) });   // item 7
@@ -34303,7 +35326,60 @@ function onePerPrinter(list) {
   });
   return out;
 }
+function skipRulesList() { return (S.catalog && Array.isArray(S.catalog.skipRules)) ? S.catalog.skipRules : []; }
+function tkSender() {
+  const e = S.user && typeof emp === "function" ? emp(S.user) : null;
+  const sh = S.user && typeof openShift === "function" ? openShift(S.user) : null;
+  const job = S.job || (sh && sh.job) || (e && Array.isArray(e.jobs) && e.jobs[0]) || "";
+  const role = job && S.roles ? S.roles[job] : null;
+  return {
+    sentBy: S.user || "",
+    sentByCloudId: (e && e._c && e._c.id) ? String(e._c.id).toLowerCase() : "",
+    sentJob: job,
+    sentJobCloudId: (role && role._c && role._c.id) ? String(role._c.id).toLowerCase() : "",
+    sentDevId: (myCloudId() || "").toLowerCase(),
+  };
+}
+function tkSenderCtx(tk) {
+  const fallback = tk && tk.dev === DEVKEY ? tkSender() : {};
+  return {
+    deviceId: (tk && tk.sentDevId) || fallback.sentDevId || "",
+    devKey: (tk && tk.dev) || "",
+    jobId: (tk && tk.sentJobCloudId) || fallback.sentJobCloudId || "",
+    jobName: (tk && tk.sentJob) || fallback.sentJob || "",
+    empId: (tk && tk.sentBy) || fallback.sentBy || "",
+    empCloudId: (tk && tk.sentByCloudId) || fallback.sentByCloudId || "",
+  };
+}
+function lineSkipMeta(l) {
+  const it = l && S.catalog && Array.isArray(S.catalog.items) ? S.catalog.items.find(x => x && x.id === l.itemId) : null;
+  const cat = it && it.cat && S.catalog && Array.isArray(S.catalog.cats) ? S.catalog.cats.find(c => c && c.id === it.cat) : null;
+  return {
+    itemId: (l && l.itemId) || "",
+    itemCloudId: it && it._c && it._c.id ? String(it._c.id).toLowerCase() : "",
+    catId: (it && it.cat) || "",
+    catCloudId: cat && cat._c && cat._c.id ? String(cat._c.id).toLowerCase() : "",
+  };
+}
+function filterForSkip(targetType, targetObj, tk, lines) {
+  const rules = skipRulesList();
+  if (!rules.length || !lines.length || typeof KitchenRoute === "undefined" || !KitchenRoute.filterLinesForTarget) return { lines, skippedCount: 0 };
+  const target = {
+    targetType,
+    targetId: targetObj && targetObj.id ? String(targetObj.id) : "",
+    targetCloudId: targetObj && targetObj._cloud && targetObj._cloud.id ? String(targetObj._cloud.id) : "",
+    targetKey: targetType === "kds" ? DEVKEY : "",
+  };
+  return KitchenRoute.filterLinesForTarget(rules, target, tkSenderCtx(tk), lines, lineSkipMeta);
+}
 function printKitchen(tk) {
+  try {
+    const FD = window.RunnerFineDining, oK = S.orders.find(x => x.id === tk.orderId);
+    const algs = oK && FD ? FD.orderAllergies(oK) : [];
+    if (algs.length && tk && Array.isArray(tk.lines)) {
+      tk = Object.assign({}, tk, { allergyBanner: "*** ALLERGY: " + algs.map(FD.allergenBadge).join(" · ") + " ***" });
+    }
+  } catch (e) {}
   const o = ord(tk.orderId); if (!o) return;
   const lines = allLines(o).filter(l => tk.lineIds.includes(l.id)), byStation = {};
   if (S.sim.printFail && tk.dev === DEVKEY && !S.catalog.printers.some(p => p.roles.some(r => r.startsWith("kitchen:")))) { if (lines.length) { prqAdd(`Prep Station Tickets for Order ${o.no}`, "Kitchen", null); prqAdd(`Expediter Tickets for Order ${o.no}`, "Expo", null, "Failover"); } return; }
@@ -34312,13 +35388,13 @@ function printKitchen(tk) {
   Object.entries(byStation).forEach(([st, ls]) => {
     const r = stationRoute(st, tk.dev);
     if (!r.ok) { if (tk.dev === DEVKEY) { fails.push(r.reason); prqAdd(`${STATIONS[st] || st} ticket #${o.no}`, STATIONS[st] || st, kitchenDoc(tk, st, ls)); } return; }
-    onePerPrinter(r.printers).forEach(p => sendToPrinter(p, kitchenDoc(tk, st, ls), `${STATIONS[st] || st} ticket #${o.no}`, `${tk.id}:${st}:${p.id}`, { st, orderId: o.id, no: o.no, table: o.table || "", tab: o.tabName || "" }));
+    onePerPrinter(r.printers).forEach(p => { const kept = filterForSkip("printer", p, tk, ls).lines; if (!kept.length) return; sendToPrinter(p, kitchenDoc(tk, st, kept), `${STATIONS[st] || st} ticket #${o.no}`, `${tk.id}:${st}:${p.id}`, { st, orderId: o.id, no: o.no, table: o.table || "", tab: o.tabName || "" }); });
   });
   if (fails.length && tk.dev === DEVKEY) {   // b168 #1: those lines read "Not printed" with Resend
     const bad = kitchenGaps(lines); if (bad.length) markGaps(o, lines, bad);
     if (!tk.warned && bad.length) snack(gapMsg(bad), true); else if (!tk.warned && !((S.catalog && S.catalog.printers) || []).length) snack(fails[0], true);
   }
-  if (lines.length) onePerPrinter(printersFor("kitchen:expo", tk.dev)).forEach(p => sendToPrinter(p, kitchenDoc(tk, "expo", lines), `Expo ticket #${o.no}`, `${tk.id}:expo:${p.id}`, { st: "expo", orderId: o.id, no: o.no, table: o.table || "", tab: o.tabName || "" }));
+  if (lines.length) onePerPrinter(printersFor("kitchen:expo", tk.dev)).forEach(p => { const kept = filterForSkip("printer", p, tk, lines).lines; if (!kept.length) return; sendToPrinter(p, kitchenDoc(tk, "expo", kept), `Expo ticket #${o.no}`, `${tk.id}:expo:${p.id}`, { st: "expo", orderId: o.id, no: o.no, table: o.table || "", tab: o.tabName || "" }); });
 }
 function printLogEntry(e) {
   const m = /#(\d+)(?:-(\d+))?/.exec(e.what || ""), o = m && S.orders.find(x => x.no === +m[1]), c = o && (o.checks.find(x => x.no === +(m[2] || 0)) || o.checks[o.checks.length - 1]);
@@ -34557,7 +35633,7 @@ function rcptPick(list, creator) {
 function prRoster(force) {
   if (!prLinked() || PRX.rosterBusy || (!force && PRX.roster && now() - PRX.rosterAt < 120000)) return;
   PRX.rosterBusy = true;
-  linkApi("GET", "/v1/device/roster").then(r => { PRX.roster = ((r && r.devices) || []).filter(d => d && d.status === "active" && (d.kind === "station" || d.kind === "handheld")).map(d => ({ id: String(d.id).toLowerCase(), kind: d.kind, label: devNameClean(d.label) || (d.kind === "handheld" ? "Handheld" : "Station") })); PRX.rosterAt = now(); PRX.rosterErr = ""; })
+  linkApi("GET", "/v1/device/roster").then(r => { const ds = (r && r.devices) || []; PRX.roster = ds.filter(d => d && d.status === "active" && (d.kind === "station" || d.kind === "handheld")).map(d => ({ id: String(d.id).toLowerCase(), kind: d.kind, label: devNameClean(d.label) || (d.kind === "handheld" ? "Handheld" : "Station") })); PRX.kds = ds.filter(d => d && d.status === "active" && d.kind === "kds").map(d => ({ id: String(d.id).toLowerCase(), label: devNameClean(d.label) || "Kitchen display" })); PRX.rosterAt = now(); PRX.rosterErr = ""; })
     .catch(e => { PRX.rosterErr = (e && e.message) || "Couldn't reach Runner Cloud"; }).then(() => { PRX.rosterBusy = false; render(); });
 }
 function prDevices() {
@@ -34668,6 +35744,7 @@ function prxList() {
     <div class="px-sh"><span>Prep stations</span><span class="px-c">${live.length}</span>${B(`${ic("plus", 18)} New`, "psSel", { id: "new" }, "px-add", { title: "New prep station", dis: !prepAllowed() || !prepShared() })}</div>
     ${live.map(id => srow(id, STATIONS[id], false)).join("")}
     ${archived.length ? `<div class="px-sh sub"><span>Archived</span></div>${archived.map(id => srow(id, info[id].name || id, true)).join("")}` : ""}
+    ${(PRX.kds || []).length ? `<div class="px-sh"><span>KDS screens</span><span class="px-c">${PRX.kds.length}</span></div>${PRX.kds.map(d => { const cnt = skipRulesList().filter(r => r && r.enabled !== false && r.targetType === "kds" && String(r.targetId || "").toLowerCase() === d.id).length; return `<div class="px-it${S.form.kdsSel === d.id ? " sel" : ""}">${B(`<span class="px-ic st">${ic("kds", 20)}</span><span class="px-t"><b>${esc(d.label)}</b><span>${cnt ? `${cnt} skip rule${cnt === 1 ? "" : "s"}` : "Kitchen display"}</span></span><span class="px-dot ok"></span>`, "kdsSel", { id: d.id }, "px-row", { title: d.label })}</div>`; }).join("")}` : ""}
     ${PR_JOBS.length ? `<div class="px-sh sub"><span>Recent print jobs</span></div><div class="px-jobs">${PR_JOBS.slice(0, 3).map(j => `<div class="px-job"><b>${esc(j.label)}</b><span>${esc(j.printer)} · ${hm(j.at)}</span></div>`).join("")}</div>` : ""}
   </aside>`;
 }
@@ -34722,6 +35799,7 @@ function prxPrinter(p) {
       + (rcptOn ? pxRow("Receipts for", rl.length ? `Only ${esc(rl.map(prDevName).join(", "))}` : "Every station at this store that has no printer of its own", pxDD("rcptFor", rl.length ? esc(rl.map(prDevName).join(", ")) : "All stations", rcptOpts, { multi: true, menuAttr: ' data-px-rcptfor="1"' }), "rcptFor") : "")
       + pxRow("Kitchen tickets", can ? "The prep stations whose tickets print here" : esc(PREP_NEED), `<div class="px-chips">${kitchenChips}</div>`),
       rcptOn && prLinked() && PRX.rosterErr ? `Couldn't load this store's stations (${esc(PRX.rosterErr)}).` : "")}
+    ${prxSkipSection("printer", (p._cloud && p._cloud.id) ? p._cloud.id : p.id, p.name, p.id)}
     ${pxSec("Ticket format", pxRow("Characters per line", "Match the paper: 42 or 48 on 80 mm, 33 on 58 mm", pxDD("cpl", `${+p.cpl || 42} characters`, prCplOpts(p)))
       + pxRow("Item text size", "Items and modifiers", pxDD("size", esc((PR_SIZES[p.size] || PR_SIZES.normal)[2]), prSizeOpts(p)))
       + (prBigPath(p) !== "normal" ? pxRow("Large text style", "How Large prints on this printer", pxDD("lgStyle", esc(prLgLabel(p)), prLgOpts(p)), "lgStyle") : "")
@@ -34783,16 +35861,89 @@ function prxPreview(p, st) {
     <div class="seg px-pvt">${[["kitchen", "Kitchen ticket"], ["receipt", "Receipt"], ["check", "Check"], ["kds", "KDS"]].map(([v, l]) => B(l, "prxPv", { v }, tab === v ? "sel" : "")).join("")}</div>
     <div class="px-paper">${body}</div><p class="px-cap">${cap}${bigCap}</p></aside>`;
 }
+function skipTargetIds(targetType, targetId, localId) {
+  const set = new Set();
+  if (targetId) set.add(String(targetId).toLowerCase());
+  if (localId) set.add(String(localId).toLowerCase());
+  return set;
+}
+function prxSkipSection(targetType, targetId, targetName, localId) {
+  const rules = skipRulesList();
+  const tIds = skipTargetIds(targetType, targetId, localId);
+  const activeFor = mt => rules.filter(r => r && r.enabled !== false && r.targetType === targetType && tIds.has(String(r.targetId || "").toLowerCase()) && r.matchType === mt).map(r => String(r.matchId || "").toLowerCase());
+  const stSel = activeFor("station"), jobSel = activeFor("job"), empSel = activeFor("employee");
+  const devs = prDevices();
+  const stOpts = devs.map(d => ({
+    label: esc(d.me ? (d.label || "This station") : d.label),
+    sub: d.kind === "handheld" ? "Handheld" : "Station",
+    act: "prSkipToggle",
+    arg: { tt: targetType, tid: targetId, tn: targetName, lid: localId || "", mt: "station", mid: d.id },
+    sel: stSel.includes(String(d.id).toLowerCase()),
+  }));
+  const jobNames = Object.keys(S.roles || {});
+  const jobOpts = jobNames.map(name => {
+    const role = S.roles[name];
+    const jid = (role && role._c && role._c.id) ? String(role._c.id).toLowerCase() : name.toLowerCase();
+    const sel = jobSel.includes(jid) || jobSel.includes(name.toLowerCase());
+    return { label: esc(name), act: "prSkipToggle", arg: { tt: targetType, tid: targetId, tn: targetName, lid: localId || "", mt: "job", mid: jid }, sel };
+  });
+  const emps = (S.emps || []).filter(e => e && !e.archived);
+  const empOpts = emps.map(e => {
+    const eid = (e._c && e._c.id) ? String(e._c.id).toLowerCase() : String(e.id).toLowerCase();
+    const sel = empSel.includes(eid) || empSel.includes(String(e.id).toLowerCase());
+    const sub = Array.isArray(e.jobs) && e.jobs.length ? e.jobs.join(", ") : "";
+    return { label: esc(e.name), sub: esc(sub), act: "prSkipToggle", arg: { tt: targetType, tid: targetId, tn: targetName, lid: localId || "", mt: "employee", mid: eid }, sel };
+  });
+  const summaryOf = opts => { const picked = opts.filter(x => x.sel).map(x => x.label); return picked.length ? picked.join(", ") : "None"; };
+  const noun = targetType === "kds" ? "this KDS screen" : "this printer and the kitchen display";
+  const note = "Skip only: a skipped ticket is not sent to another printer. Skipped tickets don't print here and don't show on the kitchen display for this prep station. The order still sends as normal. A skipped ticket is not a failed print, so it never rings the lock-screen print bell. Changes sync both ways with the back office.";
+  return `<section class="px-sec" data-px-skip="${esc(targetType)}"><h3>Skip printing for</h3><p class="px-note" style="margin:0 0 10px">${esc(note)}</p><div class="px-grp">`
+    + pxRow("Stations and handhelds", `Tickets sent from these devices skip ${noun}`, pxDD("skipStations", summaryOf(stOpts), stOpts.length ? stOpts : [{ label: "No stations available", act: "pxDD", arg: { k: "skipStations" }, dis: true }], { multi: true, menuAttr: ' data-px-skip-menu="station"' }), "skipStations")
+    + pxRow("Jobs", `Tickets sent by anyone working these jobs skip ${noun}`, pxDD("skipJobs", summaryOf(jobOpts), jobOpts.length ? jobOpts : [{ label: "No jobs available", act: "pxDD", arg: { k: "skipJobs" }, dis: true }], { multi: true, menuAttr: ' data-px-skip-menu="job"' }), "skipJobs")
+    + pxRow("Employees", `Tickets sent by these people skip ${noun}, whatever their job`, pxDD("skipEmployees", summaryOf(empOpts), empOpts.length ? empOpts : [{ label: "No employees available", act: "pxDD", arg: { k: "skipEmployees" }, dis: true }], { multi: true, menuAttr: ' data-px-skip-menu="employee"' }), "skipEmployees")
+    + `</div></section>`;
+}
+function prxKds(kds) {
+  return `<div class="px-ed" data-px-kds="${esc(kds.id)}"><div class="px-hd"><span class="px-hic st">${ic("kds", 26)}</span><div class="px-ht"><h2>${esc(kds.label)}</h2><span>KDS screen · Skip routing rules</span></div><span class="tag ok">Active</span></div>${prxSkipSection("kds", kds.id, kds.label, kds.id)}</div>`;
+}
 function printersStationBody() {
   if (prLinked() && !PRX.roster && !PRX.rosterBusy && !PRX.rosterErr) setTimeout(() => prRoster(false), 0);
-  const ps = S.catalog.printers || [], ss = S.form.psSel || "", p = !ss ? ps.find(x => x.id === S.form.prSel) : null;
+  const ps = S.catalog.printers || [], ss = S.form.psSel || "", ks = S.form.kdsSel || "", p = !ss && !ks ? ps.find(x => x.id === S.form.prSel) : null;
+  const kdsObj = ks ? (PRX.kds || []).find(d => d.id === ks) : null;
   const info = (S.catalog._c && S.catalog._c.stationInfo) || {}, stOk = ss && ss !== "new" && (STATIONS[ss] || (info[ss] && info[ss].enabled === false));
-  const mid = ss === "new" ? prxNewStation() : stOk ? prxStation(ss) : p ? prxPrinter(p) : prxAddPanel();
+  const mid = ss === "new" ? prxNewStation() : stOk ? prxStation(ss) : kdsObj ? prxKds(kdsObj) : p ? prxPrinter(p) : prxAddPanel();
   const mine = rcptPick(printersFor0("receipt"), DEVKEY);
   return `<div class="px-wrap" data-px="1">${prxList()}<main class="px-pane px-mid"><div class="px-strip">${ic("checks", 18)}<span>This station's receipts print on <b>${esc(mine.map(x => x.name).join(", ") || "no printer yet")}</b></span></div>${mid}</main>${prxPreview(p, stOk ? ss : "")}</div>`;
 }
 SCREENS.printers = () => topbar("Printer Setup", "") + `<div class="body px-body">${printersStationBody()}</div>`;
-A("prxAdd", () => { S.form.prSel = ""; S.form.psSel = ""; });
+A("prxAdd", () => { S.form.prSel = ""; S.form.psSel = ""; S.form.kdsSel = ""; });
+A("kdsSel", ({ id }) => { S.form.kdsSel = id || ""; S.form.prSel = ""; S.form.psSel = ""; PRX.dd = ""; PRX.pv = "kds"; });
+A("prSkipToggle", ({ tt, tid, tn, lid, mt, mid }) => {
+  if (!tt || !tid || !mt || !mid) return;
+  const list = S.catalog.skipRules || (S.catalog.skipRules = []);
+  const tIds = skipTargetIds(tt, tid, lid);
+  const midL = String(mid).toLowerCase();
+  const idx = list.findIndex(r => r && r.targetType === tt && tIds.has(String(r.targetId || "").toLowerCase()) && r.matchType === mt && String(r.matchId || "").toLowerCase() === midL && (r.scopeType || "all") === "all");
+  const isUuid = s => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s || ""));
+  if (idx >= 0) {
+    const removed = list.splice(idx, 1)[0];
+    audit((tn || tid) + ": removed skip rule (" + mt + ")");
+    queueEvent();
+    if (prLinked() && isUuid(removed._cloud && removed._cloud.id ? removed._cloud.id : removed.id)) {
+      linkApi("PUT", "/v1/device/printer-skip-rules", { removed: [{ id: (removed._cloud && removed._cloud.id) || removed.id }] }).catch(() => {});
+    }
+  } else {
+    const next = { id: uid("SR"), targetType: tt, targetId: String(tid).toLowerCase(), targetName: tn || null, matchType: mt, matchId: midL, scopeType: "all", scopeId: null, enabled: true };
+    list.push(next);
+    audit((tn || tid) + ": added skip rule (" + mt + ")");
+    queueEvent();
+    if (prLinked() && isUuid(tid) && isUuid(mid)) {
+      linkApi("PUT", "/v1/device/printer-skip-rules", { rules: [{ target_type: tt, target_id: String(tid).toLowerCase(), target_name: tn || null, match_type: mt, match_id: midL, scope_type: "all", enabled: true }] })
+        .then(res => { const created = res && Array.isArray(res.rules) && res.rules[0]; if (created && created.id) { next.id = String(created.id).toLowerCase(); next._cloud = { id: next.id }; } })
+        .catch(() => {});
+    }
+  }
+});
 A("prxPv", ({ v }) => { PRX.pv = ["kitchen", "receipt", "check", "kds"].includes(v) ? v : "kitchen"; });
 A("prRcptRole", ({ id, v }) => { const p = S.catalog.printers.find(x => x.id === id); if (!p) return; const on = String(v) === "1";
   if (on === (p.roles || []).includes("receipt")) return; setPrinter(id, { roles: on ? p.roles.concat(["receipt"]) : p.roles.filter(x => x !== "receipt") }); audit(`${p.name}: receipts ${on ? "on" : "off"}`); });
@@ -34805,7 +35956,7 @@ A("prRcptFor", ({ id, dev }) => {
   snack(next.length ? `${p.name} prints receipts for ${next.map(prDevName).join(", ")}.` : `${p.name} prints receipts for every station without its own printer.`);
 });
 A("prTab", ({ v }) => { S.form.prTab = v; PR_FOUND.msg = ""; PR_FOUND.err = false; S.form.prTabV = v; });
-A("prSel", ({ id }) => { S.form.prSel = id; S.form.prName = undefined; PRX.dd = ""; });
+A("prSel", ({ id }) => { S.form.kdsSel = ""; S.form.prSel = id; S.form.prName = undefined; PRX.dd = ""; });
 A("prSet", ({ id, k, v }) => { PRX.dd = ""; setPrinter(id, { [k]: k === "cpl" ? +v : v, ...(k === "model" && v === "sunmi-80" ? { cpl: 48 } : {}) }); });
 A("pxDD", ({ k }) => { PRX.dd = PRX.dd === String(k) ? "" : String(k); });
 // pt1351u: a tap outside an open dropdown, or Escape, closes it (no render here: the tap may be on a button that renders)
@@ -34820,7 +35971,7 @@ A("prRole", ({ id, r }) => {
   if (r.indexOf("kitchen:") === 0 && r !== "kitchen:expo") { setStationPrinter(r.slice(8), id, on); return; }
   setPrinter(id, { roles: on ? p.roles.concat([r]) : p.roles.filter(x => x !== r) });
 });
-A("psSel", ({ id }) => { S.form.psSel = id || ""; S.form.psRename = undefined; S.form.psFor = id || ""; });
+A("psSel", ({ id }) => { S.form.kdsSel = ""; S.form.psSel = id || ""; S.form.psRename = undefined; S.form.psFor = id || ""; });
 A("psAdd", () => {
   if (!prepShared()) { snack(PREP_HQ, true); return; }
   const name = String(S.form.psName || "").replace(/\s+/g, " ").trim().slice(0, 40);
@@ -35440,7 +36591,7 @@ A("readySendNow", () => {
   if (!sent) { md.err = (S.snack && S.snack.text) || SMS_NA.ready; return; }
   o.readyText = { phone: e164, at: now(), sent: now() }; logO(o, `Order-ready text sent to ${fmtPhone(e164)}`);
   S.modal = null; S.focus = null;
-  snack(sent === "sim" ? `Ready text sent to ${fmtPhone(e164)} (simulated: Quo API key not set).` : `Texted ${fmtPhone(e164)}: order ${ordSay(o)} is ready.`);
+  snack(sent === "sim" ? `Ready text sent to ${fmtPhone(e164)} (simulated: text messaging not connected).` : `Texted ${fmtPhone(e164)}: order ${ordSay(o)} is ready.`);
 });
 // F1 (1.23.0): tax rates and classes from Device setup. Names and percentages are asked for; every change syncs like a Quick Edit.
 A("taxSet", ({ op, id, rate, value, name, _ok }) => {
@@ -35474,7 +36625,7 @@ A("phoneSave", () => {
   const sent = smsSend("receipt", e164, `Thanks for visiting! ${ordHas(o) ? `Order ${o.ord} (ref ${o.no}-${c.no})` : `Check #${o.no}-${c.no}`} total ${money(t.total)}${last ? `, paid ${last.type}${last.last4 ? " ending " + last.last4 : ""}` : ""}${t.tips ? `, tip ${money(t.tips)}` : ""}.`);
   S.modal = null; S.focus = null; if (!sent) { S.pay.err = S.snack ? S.snack.text : SMS_NA.receipt; return; }   // shown on the receipt screen; the guest can still pick Print or No receipt
   S.pay.smsTo = e164; S.pay.smsSim = sent === "sim";
-  run("receipt", { how: "text" }); snack(sent === "sim" ? `Receipt text sent to ${fmtPhone(e164)} (simulated: Quo API key not set).` : `Receipt texted to ${fmtPhone(e164)}.`);
+  run("receipt", { how: "text" }); snack(sent === "sim" ? `Receipt text sent to ${fmtPhone(e164)} (simulated: text messaging not connected).` : `Receipt texted to ${fmtPhone(e164)}.`);
 });
 
 /* ---------- SMS: consent on file, STOP/HELP keywords, suppression list; sending goes through RP_SMS (native, hub or cloud) ---------- */
@@ -35483,25 +36634,23 @@ const fmtPhone = e => e && e.length === 12 ? `(${e.slice(2, 5)}) ${e.slice(5, 8)
 function smsConsentText(purpose) { return `The guest agrees to get ${purpose === "gift" ? "this eGift card" : purpose === "ready" ? "an order-ready text" : "this receipt"} by text from ${S.catalog.restaurant.name}. Msg & data rates may apply. Reply STOP to opt out, HELP for help.`; }
 /* m1: what servers see when texting can't be used (setup steps live in the back office, not on the floor) */
 const SMS_NA = { receipt: "Text receipts aren't available. Ask a manager.", ready: "Order-ready texts aren't available. Ask a manager.", gift: "Gift card texts aren't available. Ask a manager.", any: "Texts aren't available. Ask a manager." };
-const smsReady = () => true;   // v1.9: the flow always works; without a Quo key a text is queued and sent in simulation (status shown)
-const smsLive = () => { const c = smsCfg(); return !!(c.enabled && c.apiKey); };
-function smsStatus() { const c = smsCfg(); return !c.apiKey ? "Text receipts: Quo API key not set (sends are simulated)" : !c.enabled ? "Text receipts: off in Back office › Text messaging (sends are simulated)" : `Text receipts: Quo connected, from ${fmtPhone(c.from)}`; }
-A("smsKey", ({ clear, value, _ok }) => {
-  if (!gate("DEVICE_SETUP", "Change the Quo API key", "smsKey", { clear })) return;
-  if (clear) { S.catalog = { ...S.catalog, sms: { ...(S.catalog.sms || {}), apiKey: "", enabled: false }, v: (S.catalog.v || 1) + 1 }; audit("Quo API key cleared"); snack("Quo API key cleared. Text receipts are simulated."); return; }
-  if (value === undefined) { askText("Quo API key", "smsKey", { _ok: _ok || true }, "", "Paste the key from Quo › Settings › API"); return; }
-  const k = String(value).trim(); if (k.length < 8) { snack("That doesn't look like a Quo API key.", true); return; }
-  S.catalog = { ...S.catalog, sms: { ...(S.catalog.sms || {}), provider: "quo", apiKey: k, enabled: true }, v: (S.catalog.v || 1) + 1 }; S.form.text = "";
-  audit("Quo API key set"); snack("Quo API key saved. Text receipts send through Quo.");
-});
-const smsCfg = () => ({ enabled: false, provider: "quo", apiKey: "", from: "+18035105203", ...(S.catalog.sms || {}) });
+const smsReady = () => true;   // the flow always works; when texting isn't connected a text is queued and sent in simulation (status shown)
+const smsLinked = () => { try { const st = window.RP_LINK && window.RP_LINK.status ? window.RP_LINK.status() : null; return !!(st && st.paired) || !!CLOUD.token; } catch (e) { return !!CLOUD.token; } };
+const smsLive = () => smsLinked();
+function smsStatus() { smsRefreshStatus(); return !smsLinked() ? "Text receipts: this device is not linked to Runner Cloud (sends are simulated)" : S.smsCloud && S.smsCloud.connected === false ? "Text receipts: preview mode until your partner turns on text messaging (sends are simulated)" : "Text receipts: sent through Runner Cloud; text messaging is set up by your partner"; }
+const smsCfg = () => ({ enabled: false, provider: "twilio", apiKey: "", from: "+18035105203", ...(S.catalog.sms || {}) });   // legacy local settings; keys are no longer used (texts go through Runner Cloud)
+let smsStatusAsked = 0;
+function smsRefreshStatus() {
+  if (!smsLinked() || Date.now() - smsStatusAsked < 60000) return; smsStatusAsked = Date.now();
+  linkApi("GET", "/v1/device/sms/status").then(r => { const c = !!(r && r.connected); if (!S.smsCloud || S.smsCloud.connected !== c) { S.smsCloud = { connected: c }; render(); } }).catch(() => {});
+}
 function smsLog(entry) { S.sms = { ...S.sms, log: [entry, ...(S.sms.log || [])].slice(0, 100) }; }
 function smsTransmit(entry) {
-  const cfg = smsCfg();
-  const p = typeof window !== "undefined" && window.RP_SMS ? window.RP_SMS.send(cfg, entry.to, entry.body) : Promise.resolve({ ok: false, error: "No SMS connection on this device" });
+  const p = window.RP_SMS ? window.RP_SMS.send(smsCfg(), entry.to, entry.body, entry.kind) : Promise.resolve({ ok: false, error: "No SMS connection on this device" });
   p.then(r => {
     const x = (S.sms.log || []).find(e => e.id === entry.id); if (!x) return;
-    x.status = r.ok ? "sent" : "failed"; x.error = r.ok ? "" : String(r.error || "Send failed"); x.providerId = r.id || null; S.sms = { ...S.sms };
+    x.status = r.ok ? (r.preview_mode ? "simulated" : "sent") : "failed"; x.simulated = !!r.preview_mode; x.error = r.ok ? "" : String(r.error || "Send failed"); x.providerId = r.id || null; S.sms = { ...S.sms };
+    if (r.preview_mode) S.smsCloud = { connected: false };
     if (!r.ok) snack(`The text to ${fmtPhone(entry.to)} didn't send. Ask a manager.`, true);   // the reason is in Back office › Text messaging
     render(); afterAction(false);
   });
@@ -35514,7 +36663,7 @@ function smsSend(kind, phone, text, opt = {}) {
   const entry = { id: uid("M"), t: now(), kind, to, body: `${r}: ${text} Reply STOP to opt out.`, status: "queued", by: S.user };
   if (S.sms.suppressed[to]) { smsLog({ ...entry, status: "blocked", error: "Opted out (STOP)" }); snack(`${fmtPhone(to)} opted out of texts, so nothing was sent.`, true); return false; }
   if (!S.sms.optIn[to] && !opt.test) { smsLog({ ...entry, status: "blocked", error: "No consent on file" }); snack("No text consent on file for that number.", true); return false; }
-  if (!cfg.enabled || !cfg.apiKey) {   // v1.9: no key (or texting off): queue it, then complete a simulated send so the flow works end to end
+  if (!smsLinked()) {   // not linked to Runner Cloud: queue it, then complete a simulated send so the flow works end to end
     const sim = { ...entry, simulated: true, note: smsStatus() }; smsLog(sim);
     const fin = () => { const x = (S.sms.log || []).find(e => e.id === entry.id); if (x && x.status === "queued") { x.status = "sent"; x.error = ""; S.sms = { ...S.sms }; } };
     if (TEST) fin(); else setTimeout(() => { fin(); render(); afterAction(false); }, 700);
@@ -35523,11 +36672,11 @@ function smsSend(kind, phone, text, opt = {}) {
   smsLog(entry); smsTransmit(entry); return true;
 }
 const STOP_WORDS = ["STOP", "STOPALL", "UNSUBSCRIBE", "CANCEL", "END", "QUIT", "OPTOUT", "REVOKE"], HELP_WORDS = ["HELP", "INFO"], START_WORDS = ["START", "UNSTOP", "YES", "SUBSCRIBE"];
-/** An inbound reply (provider webhook or entered from the Quo inbox): STOP suppresses, START re-subscribes, HELP answers. */
+/** An inbound reply (provider webhook or entered by staff): STOP suppresses, START re-subscribes, HELP answers. */
 function smsInbound(from, body) {
   const to = phoneE164(from), w = String(body || "").trim().toUpperCase().replace(/[^A-Z]/g, ""), r = S.catalog.restaurant;
   if (!to) return { ok: false, error: "Invalid number" };
-  const reply = text => { const e = { id: uid("M"), t: now(), kind: "auto", to, body: `${r.name}: ${text}`, status: "queued", by: null }; smsLog(e); if (smsCfg().enabled && smsCfg().apiKey) smsTransmit(e); else e.status = "blocked"; };
+  const reply = text => { const e = { id: uid("M"), t: now(), kind: "auto", to, body: `${r.name}: ${text}`, status: "queued", by: null }; smsLog(e); if (smsLinked()) smsTransmit(e); else e.status = "blocked"; };
   if (STOP_WORDS.includes(w)) { const optIn = { ...S.sms.optIn }; delete optIn[to]; S.sms = { ...S.sms, optIn, suppressed: { ...S.sms.suppressed, [to]: { at: now(), reason: w } } }; audit(`SMS opt-out ${fmtPhone(to)} (${w})`); reply("You're unsubscribed and won't get more texts. Reply START to resubscribe."); return { ok: true, action: "stop" }; }
   if (START_WORDS.includes(w)) { const sup = { ...S.sms.suppressed }; delete sup[to]; S.sms = { ...S.sms, suppressed: sup, optIn: { ...S.sms.optIn, [to]: { at: now(), by: null, purpose: "keyword" } } }; audit(`SMS opt-in ${fmtPhone(to)} (${w})`); reply("You're resubscribed to order and receipt texts. Reply STOP to opt out."); return { ok: true, action: "start" }; }
   if (HELP_WORDS.includes(w)) { reply(`Order and receipt texts. Questions? Call ${r.phone}. Msg & data rates may apply. Reply STOP to opt out.`); return { ok: true, action: "help" }; }
@@ -39838,15 +40987,11 @@ function pGifts() {
     "No gift cards yet. Sell them from Gift cards on a station or handheld; the code is texted to the guest after payment."));
 }
 function pSms() {
-  const c = boD().catalog, sms = c.sms || {}, st = boD().sms || { optIn: {}, suppressed: {}, log: [] }, key = sms.apiKey || "";
-  return card("Quo texting", `<div class="bo-row"><b style="min-width:180px">Texting</b>${bb("Off", "smsSet", { k: "enabled", v: false }, "chip" + (!sms.enabled ? " on" : ""))}${bb("On", "smsSet", { k: "enabled", v: true }, "chip" + (sms.enabled ? " on" : ""))}</div>
-      <div class="bo-row"><b style="min-width:180px">Provider</b>${bb("Quo", "smsSet", { k: "provider", v: "quo" }, "chip" + (sms.provider !== "telnyx" ? " on" : ""))}${bb("Telnyx (coming soon)", "smsSet", { k: "provider", v: "telnyx" }, "chip" + (sms.provider === "telnyx" ? " on" : ""))}</div>
-      <div class="bo-form wide"><label>Quo API key ${key ? `<small class="bo-masked">Saved: •••• ${be(key.slice(-4))}</small>` : "<small>Not set</small>"}<input class="bo-in" type="password" autocomplete="off" data-bof="newSmsKey" data-kind="text" placeholder="Paste the key from Quo › Settings › API"></label>
-        <label>Send from ${bin("sms:from", sms.from || "+18035105203")}</label></div><div class="bo-row">${bb("Save API key", "smsKeySave", {}, "primary")}${key ? bb("Remove key", "smsKeyClear", {}, "ghost danger") : ""}</div>
-      <p class="bo-note">Used for text receipts, order-ready texts and eGift cards. Every text needs the guest's consent on the device and ends with “Reply STOP to opt out.” The station sends texts itself; handhelds and this back office send through the station. On the cloud server the key is the SMS_API_KEY setting instead.</p>`) +
+  const st = boD().sms || { optIn: {}, suppressed: {}, log: [] };
+  return card("Text messaging", `<p class="bo-note">Used for text receipts, order-ready texts and eGift cards. Every text needs the guest's consent on the device and ends with “Reply STOP to opt out.” Texts are sent through Runner Cloud. Your partner sets up text messaging for this business, so there are no keys to enter here.</p>`) +
     `<div class="bo-grid2">` + card("Do-not-text list", `<div class="bo-row"><input class="bo-in" data-bof="supPhone" data-kind="text" placeholder="Mobile number" value="${be(BO.supPhone || "")}">${bb("Add", "smsSuppress", { on: true })}</div>` +
       tableHtml(["Number", "Reason", "Since", ""], Object.entries(st.suppressed || {}).map(([p, x]) => [be(p), be(x.reason), new Date(x.at).toLocaleDateString(), bb("Remove", "smsSuppress", { on: false, phone: p }, "ghost")]), "Nobody has opted out.")) +
-      card("Record a reply", `<p class="bo-note">When a guest texts STOP, START or HELP to the Quo number, the cloud server handles it automatically. Without the cloud, enter the reply here from the Quo inbox.</p>
+      card("Record a reply", `<p class="bo-note">When a guest texts STOP, START or HELP to the restaurant's texting number, the cloud server handles it automatically. Without the cloud, enter the reply here.</p>
         <div class="bo-form"><label>From ${`<input class="bo-in" data-bof="inPhone" data-kind="text" value="${be(BO.inPhone || "")}" placeholder="Guest's number">`}</label><label>Message ${`<input class="bo-in" data-bof="inText" data-kind="text" value="${be(BO.inText || "")}" placeholder="STOP, START or HELP">`}</label></div>${bb("Apply reply", "smsInbound", {}, "primary")}
         <p class="bo-note">${Object.keys(st.optIn || {}).length} number(s) with consent on file.</p>`) + `</div>` +
     card("Recent texts", tableHtml(["When", "Type", "To", "Status", "Message"], (st.log || []).slice(0, 30).map(m => [new Date(m.t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), be(m.kind), be(m.to),
@@ -39992,10 +41137,6 @@ const BO_ACT = {
   guestPrompt: ({ on }) => boCat(c => { c.guestPrompt = !!on; }),   // F6 (1.23.0)
   rcAuto: ({ v }) => boCat(c => { if (["off", "merchant", "customer", "both"].includes(v)) c.receiptAuto = v; }),   // b188 #10
   rcAsk: ({ on }) => boCat(c => { c.receiptAsk = !!on; }),
-  smsSet: ({ k, v }) => boCat(c => { c.sms = { enabled: false, provider: "quo", apiKey: "", from: "+18035105203", ...(c.sms || {}), [k]: v }; }),
-  smsKeySave: () => { const k = String(BO.newSmsKey || "").trim(); if (k.length < 10) return boErr("Paste the full Quo API key."); BO.newSmsKey = "";
-    boCat(c => { c.sms = { enabled: true, provider: "quo", from: "+18035105203", ...(c.sms || {}), apiKey: k }; }); },
-  smsKeyClear: () => boCat(c => { c.sms = { ...(c.sms || {}), apiKey: "", enabled: false }; }),
   smsSuppress: ({ on, phone }) => { const p = phone || BO.supPhone; station.run("smsSuppress", { phone: p, on }); station.push(); BO.supPhone = ""; BO.flash = on ? "Added to the do-not-text list." : "Removed from the do-not-text list."; BO.flashBad = false; boRender(); },
   smsInbound: () => { const r = station.S, before = JSON.stringify(r.sms); station.run("smsInbound", { from: BO.inPhone, body: BO.inText }); station.push();
     BO.flash = JSON.stringify(station.S.sms) === before ? "No change: the reply wasn't STOP, START or HELP, or the number isn't valid." : "Reply applied."; BO.flashBad = false; BO.inText = ""; boRender(); },
@@ -40017,7 +41158,6 @@ function boField(key, raw, kind) {
   if ((kind === "money" || kind === "int" || kind === "dt") && !(v >= 0)) return boErr("Enter a valid number.");
   if (key.startsWith("dh:")) { const k = key.slice(3); if (k === "provider") return boCat(c => { c.network = { ...(c.network || {}), provider: v }; }); BO.dh = { ...(BO.dh || {}), [k]: v }; return boRender(); }
   if (["newjob", "newPrIp", "newtime", "newSmsKey", "supPhone", "inPhone", "inText", "pwCur", "pwNew", "pwEmail"].includes(key)) { BO[key === "newtime" ? "newTime" : key] = v; return; }
-  if (key === "sms:from") { if (!/^\+1[2-9]\d{9}$/.test(v)) return boErr("Use the full number like +18035105203."); return boCat(c => { c.sms = { enabled: false, provider: "quo", apiKey: "", ...(c.sms || {}), from: v }; }); }
   const [kindKey, a, b, c2] = key.split(":");
   if (kindKey === "emp") {
     if (b === "pin" && (!/^\d{4,8}$/.test(v) || boD().emps.some(e => e.id !== a && e.pin === v))) return boErr(!/^\d{4,8}$/.test(v) ? "Passcodes are 4 to 8 digits." : "Another employee already uses that passcode.");
@@ -40389,15 +41529,14 @@ function cloudUnpair() { if (CLOUD.timer) clearInterval(CLOUD.timer); Object.ass
 window.RP_CLOUD = { pair: cloudPair, unpair: cloudUnpair, syncNow: cloudSync, state: CLOUD,
   info: () => ({ paired: !!CLOUD.token, url: CLOUD.url, status: !CLOUD.token ? "Not paired" : `${CLOUD.status}${CLOUD.last ? ` · last sync ${new Date(CLOUD.last).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : ""}${CLOUD.pending.length ? ` · ${CLOUD.pending.length} change${CLOUD.pending.length === 1 ? "" : "s"} waiting` : ""}` }) };
 
-/* ---------- SMS transport: station → native Quo call; handheld/laptop → the station's hub; else the cloud ---------- */
+/* ---------- SMS transport: every device -> Runner Cloud, which sends through the business's Twilio setup (partner portal) ---------- */
 window.RP_SMS = {
   send(cfg, to, body, kind = "receipt") {
-    const payload = { provider: cfg.provider || "quo", apiKey: cfg.apiKey || "", from: cfg.from || "+18035105203", to, body };
-    if (window.RunnerNative && window.RunnerNative.sendSms) return nativeCall2("sendSms", JSON.stringify(payload));
-    if (window.RP_REMOTE && window.RP_REMOTE.state.on) return fetch(window.RP_REMOTE.state.url + "/hub/sms", { method: "POST", headers: { "Content-Type": "application/json", "X-Hub-Token": window.RP_REMOTE.state.token }, body: JSON.stringify(payload) })
-      .then(r => r.json()).catch(() => ({ ok: false, error: "Couldn't reach the station to send the text" }));
-    if (CLOUD.token) return cloudFetch("/v1/sms/send", { method: "POST", body: JSON.stringify({ kind, to, body, consent: true }) }).then(j => ({ ok: !!j.ok, id: j.id, error: j.error })).catch(e => ({ ok: false, error: e.message }));
-    return Promise.resolve({ ok: false, error: "This device can't send texts by itself. Use the station app, or connect to the store hub." });
+    const via = window.RP_LINK && window.RP_LINK.api ? window.RP_LINK.api("POST", "/v1/device/sms/send", { kind, to, body })
+      : CLOUD.token ? cloudFetch("/v1/device/sms/send", { method: "POST", body: JSON.stringify({ kind, to, body }) })
+      : Promise.reject(Object.assign(new Error("This device isn't linked to Runner Cloud."), { code: "NOT_LINKED" }));
+    return via.then(j => ({ ok: !!j.ok, id: j.id, preview_mode: !!j.preview_mode, status: j.status, error: j.error }))
+      .catch(e => ({ ok: false, error: (e && e.message) || "Couldn't send the text" }));
   },
 };
 /* ===== v1.21 station link (station-link part 7): this device's own Runner Cloud identity, outbox and
@@ -40406,7 +41545,7 @@ window.RP_SMS = {
    RP_CLOUD client. Part 8 maps store changes to envelopes and cloud config to the catalog (and fills
    RP_LINK_CMDS); part 10 adds the Settings › Cloud screens. ===== */
 window.RP_LINK_CMDS = window.RP_LINK_CMDS || {};   // part 8: { "cmd.avail_set": (args, item, ctx) => result object }
-// KDS feature: the dashboard's "Send a test to my phone". The hub sends it (that's the device with the texting setup).
+// KDS feature: the dashboard's "Send a test to my phone". The hub sends it (it sends through Runner Cloud).
 window.RP_LINK_CMDS["cmd.sms_test"] = (args, item, ctx) => (ctx && ctx.role === "hub" ? activeDev().smsTest(args || {}) : null);
 const LINK_LOG = [];
 const rnHas = fn => !!(window.RunnerNative && typeof window.RunnerNative[fn] === "function");
