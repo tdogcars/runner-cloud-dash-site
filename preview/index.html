@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.167 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.167">
-<meta name="runner-pos-version-code" content="235">
+<!-- web POS build of POS 1.28.168 (scripts/build-web-pos.mjs) -->
+<meta name="runner-pos-version" content="1.28.168">
+<meta name="runner-pos-version-code" content="236">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -4333,7 +4333,7 @@ window.RUNNER_STATION_WEB = true;
 window.RUNNER_WEB_POS = true;
 window.RUNNER_WEB_LIVE = true;
 var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud: location.origin };
+window.RUNNER_STATION_META = { versionName: "1.28.168", versionCode: 236, cloud: location.origin };
 </script>
 <script src="runner-bridge-web.js"></script>
 <script src="live-gate.js"></script>
@@ -4982,6 +4982,18 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
         if (eid) pending[pending.length - 1].emp = id;
       }
       return { stamped: stamped, pending: pending };
+    }
+
+    /** Cloud entity ids currently present in the outbox (unsent or unacked). */
+    pendingEntityIds() {
+      const ids = new Set();
+      for (let i = 0; i < this.entries.length; i++) {
+        const e = this.entries[i];
+        if (!e || !e.env) continue;
+        if (typeof e.env.eid === 'string' && e.env.eid) ids.add(e.env.eid);
+        if (e.env.body && typeof e.env.body.order_id === 'string' && e.env.body.order_id) ids.add(e.env.body.order_id);
+      }
+      return ids;
     }
 
     /** Entries after oseq, contiguous, within the caps (one entry always fits). */
@@ -5942,6 +5954,10 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
       const r = await this.cloud('GET', '/v1/sync/snapshot', { timeoutMs: T.SNAPSHOT_TIMEOUT_MS });
       if (r.status !== 200) return { ok: false, status: r.status };
       return { ok: true, crev: r.body.crev, items: r.body.items || [] };
+    }
+
+    pendingEntityIds() {
+      return this.ob ? this.ob.pendingEntityIds() : new Set();
     }
 
     status() {
@@ -14028,7 +14044,8 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
         const saved = await save();   // the outcome is written before the UI hears it
         const ok = rec.state === "approved" || rec.state === "stored";
         return { result: rec.state, fields: ok ? paymentFields(rec, deps.devKey, deps.deviceId) : null, msg: rec.out.msg, saved,
-          partialOf: rec.partialOf || null, cancelled: !!res.cancelled, reason: rec.out.reason || null, timedOut: !!res.timedOut };
+          partialOf: rec.partialOf || null, cancelled: !!res.cancelled, reason: rec.out.reason || null, timedOut: !!res.timedOut,
+          code: res.code || null, duplicate: !!res.duplicate };
       } finally { locks.delete(id); }
     }
 
@@ -14102,12 +14119,13 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
     /** Records the processor's answer for a stored payment, once. A later answer never replaces it. */
     async function settleNow(rec, state, auth, msg) {
       if (!rec.settle) {
-        rec.settle = { state, auth: auth || null, at: now(), oseq: null, msg: msg ? safeMsg(msg) : null };
+        const isDup = state === "duplicate";
+        rec.settle = { state, auth: auth || null, at: now(), oseq: isDup ? 0 : null, msg: msg ? safeMsg(msg) : null };
         if (rec.fwd) rec.fwd.sent = false;
         await save();
-        await enqueueSettle(rec);
+        if (!isDup) await enqueueSettle(rec);
       }
-      return { payId: rec.id, order: rec.order, state: rec.settle.state, auth: rec.settle.auth, at: rec.settle.at, msg: rec.settle.msg || null };
+      return { payId: rec.id, order: rec.order, state: rec.settle.state, auth: rec.settle.auth, at: rec.settle.at, msg: rec.settle.msg || null, duplicate: rec.settle.state === "duplicate" };
     }
 
     async function forwardOne(rec) {
@@ -14123,7 +14141,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
         let res;
         try { res = (await gateway.forward({ ref: rec.ref, payId: rec.id, n: rec.n, amount: rec.amount, tip: rec.tip, order: rec.order, check: rec.check, by: rec.by })) || { result: "unknown" }; }
         catch (e) { res = { result: "unknown" }; }
-        if (res.result === "approved" || res.result === "declined") return await settleNow(rec, res.result, res.auth, res.msg);
+        if (res.result === "approved" || res.result === "declined" || res.result === "duplicate") return await settleNow(rec, res.result, res.auth, res.msg);
         if (res.result === "error") rec.fwd.sent = false;   // the processor answered and did nothing: safe to send again
         rec.fwd.next = now() + backoff(rec.fwd.tries);
         await save();
@@ -14214,6 +14232,15 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
       markApplied,
       pendingCents: pending,
       unverified: orderId => recs().filter(r => isUnverified(r) && (!orderId || r.order === orderId)).map(clone),
+      activeFor: (orderId, checkId) => recs().filter(r => {
+        if (!orderId || r.order !== orderId) return false;
+        if (checkId && r.check && r.check !== checkId) return false;
+        if (isUnverified(r)) return true;
+        if (r.state === "approved") return true;
+        if (r.state === "stored" && !(r.settle && r.settle.state === "declined")) return true;
+        return false;
+      }).map(clone),
+      journalOrderIds: () => Array.from(new Set(recs().map(r => r.order).filter(Boolean))),
       record: payId => clone(J.recs[payId]),
       durable,
     };
@@ -14304,8 +14331,8 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
    */
   function applySettle(o, p, s, devKey) {
     const none = { changed: false, declined: false, reopened: false };
-    if (!p || !s || (s.state !== "approved" && s.state !== "declined")) return none;
-    if (p.offState === "approved" || p.offState === "declined") return none;
+    if (!p || !s || (s.state !== "approved" && s.state !== "declined" && s.state !== "duplicate")) return none;
+    if (p.offState === "approved" || p.offState === "declined" || p.offState === "duplicate") return none;
     p.sf = false;
     p.sfFwd = { by: devKey, at: s.at, ref: p.sfRef || p.id };
     p.offState = s.state;
@@ -14313,6 +14340,10 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
       if (s.auth) p.auth = s.auth;
       if (p.sfMsg) delete p.sfMsg;
       return { changed: true, declined: false, reopened: false };
+    }
+    if (s.state === "duplicate") {
+      p.sfMsg = clipMsg(s.msg) || "Paid twice: check was already paid when this offline card synced.";
+      return { changed: true, declined: false, reopened: false, duplicate: true };
     }
     p.voided = true; p.sfDeclined = true; p.sfDeclinedAt = s.at;
     const msg = clipMsg(s.msg != null ? s.msg : s.reason);
@@ -15164,6 +15195,16 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
       return r || { status: 0, body: {} };
     };
     const fail = (r, msg) => Object.assign(new Error((r.body && r.body.message) || msg), { status: r.status, code: (r.body && (r.body.error || r.body.code)) || r.error || 'network', body: r.body });
+    function conflictResult(r) {
+      const code = r && r.body && (r.body.error || r.body.code);
+      if (code === 'already_paid' || code === 'overpayment_blocked') {
+        const fallback = code === 'already_paid'
+          ? 'This check was already paid on another device. Nothing was charged.'
+          : 'This payment would overpay the check. Refresh the check before charging again. Nothing was charged.';
+        return { result: 'error', code, duplicate: true, msg: (r.body && r.body.message) || fallback };
+      }
+      return null;
+    }
 
     async function refresh(timeoutMs) {
       const r = await call('GET', '/v1/payments/config', undefined, timeoutMs);
@@ -15218,6 +15259,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
         if (r.status >= 400) {
           const code = r.body && (r.body.error || r.body.code);
           if (code === 'payment_unverified') return { result: 'unknown' };
+          const cf = conflictResult(r); if (cf) return cf;
           return { result: 'error', msg: (r.body && r.body.message) || 'Runner Cloud refused the payment. Nothing was charged.' };
         }
         if (r.body && !OPEN[r.body.state]) return resultOf(r.body, req);
@@ -15257,6 +15299,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
       if (r.status >= 400) {
         const code = r.body && (r.body.error || r.body.code);
         if (code === 'payment_unverified') return { result: 'unknown' };
+        const cf = conflictResult(r); if (cf) return cf;
         return { result: 'error', msg: (r.body && r.body.message) || 'Runner Cloud could not open the payment page. Nothing was charged.' };
       }
       if (r.body && !OPEN[r.body.state]) return hppResult(resultOf(r.body, req));
@@ -15279,6 +15322,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
       if (r.status >= 400) {
         const code = r.body && (r.body.error || r.body.code);
         if (code === 'payment_unverified') return { result: 'unknown', msg: 'This payment may already be in progress. Check the check before trying again.' };
+        const cf = conflictResult(r); if (cf) return cf;
         return { result: 'error', msg: (r.body && r.body.message) || 'The saved card was not charged.' };
       }
       if (r.body && !OPEN[r.body.state]) return resultOf(r.body, req);
@@ -15355,6 +15399,9 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
       if (r.status >= 400) {
         const code = r.body && (r.body.error || r.body.code);
         if (code === 'offline_pi_invalid') return { result: 'declined', msg: "This offline card payment couldn't be processed. Collect payment again." };
+        if (code === 'already_paid' || code === 'overpayment_blocked') {
+          return { result: 'duplicate', code, msg: (r.body && r.body.message) || 'Paid twice: this check was already paid when the offline card synced. Refund one in Runner Payments.' };
+        }
         return { result: 'unknown' };
       }
       if (r.body && !OPEN[r.body.state]) return resultOf(r.body, req);
@@ -15402,6 +15449,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.167", versionCode: 235, cloud:
       if (r.status >= 400) {
         const code = r.body && (r.body.error || r.body.code);
         if (code === 'payment_unverified') return { result: 'unknown' };
+        const cf = conflictResult(r); if (cf) return cf;
         return { result: 'error', msg: (r.body && r.body.message) || 'Runner Cloud refused the payment. Nothing was charged.' };
       }
       if (r.body && !OPEN[r.body.state]) return resultOf(r.body, req);
@@ -20221,9 +20269,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.167";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.168";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 235;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 236;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
@@ -20425,12 +20473,14 @@ function sealOrder(prev, o) {
   [...((prev && prev.held) || []), ...(o.held || [])].forEach(l => { if (l && !gone.has(l.id)) hold(l); });
   if (closeActive(o)) {
     if (!o.closedAt) o.closedAt = cl.closedAt || cl.at;
+    if (o.closedAt) (o.checks || []).forEach(c => { c.closedAt = o.closedAt; c.status = o.voided ? "voided" : "closed"; });
     const seen = new Set();
     o.checks.forEach(c => { c.lines = (c.lines || []).filter(l => { if (!cl.lines[l.id]) { hold(l); return false; } if (seen.has(l.id)) return false; seen.add(l.id); held.delete(l.id); return true; })
       .map(l => { const f = cl.lines[l.id].l; return CHARGE(l) === CHARGE(f) ? l : JSON.parse(JSON.stringify(f)); }); });
     Object.keys(cl.lines).forEach(id => { if (seen.has(id)) return; held.delete(id); const f = cl.lines[id]; const c = o.checks.find(x => x.id === f.c) || o.checks[0]; if (c) { c.lines = c.lines || []; c.lines.push(JSON.parse(JSON.stringify(f.l))); } });
-  } else if (o.closedAt && !o.voided && cl && ro && ro.at >= cl.at && o.closedAt <= ro.at) { o.closedAt = null;   // a stale closed copy after an audited reopen
+  } else if (o.closedAt && !o.voided && cl && ro && ro.at >= cl.at && o.closedAt <= ro.at) { o.closedAt = null; (o.checks || []).forEach(c => { c.closedAt = null; c.status = "open"; });   // a stale closed copy after an audited reopen
   }
+  if (typeof detectDuplicatePayments === "function") detectDuplicatePayments(o);
   if (!closeActive(o) && held.size && !o.closedAt && o.checks.length) {
     const have = new Set(); o.checks.forEach(c => (c.lines || []).forEach(l => have.add(l.id)));
     const c = o.checks[o.checks.length - 1]; c.lines = c.lines || []; held.forEach(l => { if (!have.has(l.id)) c.lines.push(l); }); held.clear();
@@ -20499,8 +20549,12 @@ const HAUTH = {
   applyE86(map) { if (!map) return;
     if (this.mode() === "cloud") { const was = JSON.stringify(this.e86Known || {}); this.e86Known = JSON.parse(JSON.stringify(map)); if (HUB.data) HUB.data.e86 = JSON.parse(JSON.stringify(map)); try { if (this.onCloudE86) this.onCloudE86(map, was !== JSON.stringify(map)); } catch (e) { /* UI */ } return; }   // vc93: BASE and render live in the device scope
     if (!HUB.data) return; this.e86Known = JSON.parse(JSON.stringify(map)); HUB.data.e86 = JSON.parse(JSON.stringify(map)); if (typeof remoteRefresh === "function") remoteRefresh(); },
-  /** b15: one closing payment per check. -> Promise {ok} | {ok:false, error:"closed"|"paying"}; no hub / older hub / offline = ok. */
-  closeOp(op, oid, at) { return this.has("close") ? this.call("/hub/close", { method: "POST", body: JSON.stringify(at != null ? { op, oid, at } : { op, oid }) }).catch(() => ({ ok: true, offline: true })) : Promise.resolve({ ok: true }); },
+  /** b15 + reliability hardening: one closing payment per check. When the hub is unreachable or absent,
+      fall back to localCloseGuard(oid) instead of blindly failing open on already-paid or pending-card checks. */
+  closeOp(op, oid, at) {
+    const localFallback = () => (op === "begin" && typeof window.RP_LOCAL_CLOSE_GUARD === "function" ? window.RP_LOCAL_CLOSE_GUARD(oid) : { ok: true, offline: true });
+    return this.has("close") ? this.call("/hub/close", { method: "POST", body: JSON.stringify(at != null ? { op, oid, at } : { op, oid }) }).catch(localFallback) : Promise.resolve(localFallback());
+  },
   clock(body) { return this.has("clock") ? this.call("/hub/clock", { method: "POST", body: JSON.stringify(body) }).catch(() => null) : Promise.resolve(null); },
   async refresh() {
     const m = this.mode(); this.capsMode = m; if (!m) { this.caps = null; return; }
@@ -20878,6 +20932,100 @@ function storeCacheLoad() {
     if (v.mid && own && String(v.mid).toLowerCase() !== own) return null;
     return v; } catch (e) { return null; }
 }
+const DEFAULT_CLOSED_ORDER_RETENTION_DAYS = 14;
+const STORE_CACHE_METRICS = { bytes: 0, orders: 0, closedOrders: 0, prunedTotal: 0, lastPrunedAt: 0, retentionDays: DEFAULT_CLOSED_ORDER_RETENTION_DAYS };
+let STORE_PRUNE_LAST_AT = 0;
+function closedOrderRetentionDays() {
+  const raw = S && S.settings && S.settings.closedOrderRetentionDays;
+  const n = Number(raw);
+  return Number.isFinite(n) && n >= 1 && n <= 365 ? Math.round(n) : DEFAULT_CLOSED_ORDER_RETENTION_DAYS;
+}
+function isOrderSyncedForPrune(o, st, pendingEids) {
+  if (!o) return false;
+  if (o.demo || o.test) return true;
+  const empty = Array.isArray(o.checks) && !o.preauth && o.checks.every(c => !(c.lines || []).length && !(c.payments || []).length);
+  if (empty && o.discarded && !(o._c && o._c.rev > 0)) return true;
+  if (!st || !st.paired) return false;
+  if (!(o._c && o._c.rev > 0)) return false;
+  if (o._c.dirty) return false;
+  let cloudId = null;
+  try { cloudId = window.RP_PAY_ID ? window.RP_PAY_ID("order", o.id) : null; } catch (e) { cloudId = null; }
+  if (cloudId && pendingEids && pendingEids.has(cloudId)) return false;
+  if (pendingEids && pendingEids.has(o.id)) return false;
+  try {
+    const rm = window.RunnerMap;
+    if (rm && rm.createMapper && st.device && st.device.merchantId && st.device.locationId && typeof checkTotals === "function") {
+      const m = rm.createMapper({ merchantId: st.device.merchantId, locationId: st.device.locationId });
+      const ch = m.orderChange({ catalog: S.catalog, emps: S.emps, roles: S.roles, gifts: S.gifts, drawers: S.drawers, orders: HUB.data.orders }, o, {
+        pos: { checkTotals, lineGross, lineDisc, modPrice, taxBp: S.catalog && S.catalog.taxBp, itemOf: id => ITEM[id], lineTaxes: typeof lineTaxes === "function" ? lineTaxes : undefined },
+      });
+      if (ch) return false;
+    }
+  } catch (e) { /* conservative */ }
+  return true;
+}
+function pruneOldClosedOrders(opts) {
+  const force = !!(opts && opts.force);
+  const nowMs = (opts && typeof opts.now === "number") ? opts.now : now();
+  if (!force && nowMs - STORE_PRUNE_LAST_AT < 5 * 60 * 1000) return 0;
+  STORE_PRUNE_LAST_AT = nowMs;
+  const orders = (opts && opts.orders) || (HUB && HUB.data && HUB.data.orders);
+  if (!Array.isArray(orders) || !orders.length) return 0;
+  const days = (opts && typeof opts.retentionDays === "number" && opts.retentionDays >= 1) ? opts.retentionDays : closedOrderRetentionDays();
+  STORE_CACHE_METRICS.retentionDays = days;
+  const cutoff = nowMs - days * 86400000;
+  let st = (opts && opts.linkStatus !== undefined) ? opts.linkStatus : null;
+  if (!st && !(opts && opts.linkStatus !== undefined)) {
+    try { st = window.RP_LINK && window.RP_LINK.available ? window.RP_LINK.status() : null; } catch (e) { st = null; }
+  }
+  let pendingEids = (opts && opts.pendingEids) || null;
+  if (!pendingEids) {
+    try { pendingEids = window.RP_LINK && window.RP_LINK.link && typeof window.RP_LINK.link.pendingEntityIds === "function" ? window.RP_LINK.link.pendingEntityIds() : null; } catch (e) { pendingEids = null; }
+  }
+  let journalIds = (opts && opts.journalOrderIds) || null;
+  if (!journalIds) {
+    try {
+      const list = window.RP_CARDS && window.RP_CARDS.cards && typeof window.RP_CARDS.cards.journalOrderIds === "function" ? window.RP_CARDS.cards.journalOrderIds() : [];
+      journalIds = new Set(list);
+    } catch (e) { journalIds = new Set(); }
+  }
+  const activeIds = new Set();
+  if (S && S.cur && S.cur.orderId) activeIds.add(S.cur.orderId);
+  if (S && S.findSel) activeIds.add(S.findSel);
+  if (S && S.pay && S.pay.orderId) activeIds.add(S.pay.orderId);
+  const prunedIds = new Set();
+  for (let i = orders.length - 1; i >= 0; i--) {
+    const o = orders[i];
+    if (!o || activeIds.has(o.id)) continue;
+    if (!o.closedAt && !o.voided && !o.discarded) continue;
+    const closedTs = +(o.closedAt || o.mt || o.opened || 0);
+    if (!closedTs || closedTs >= cutoff) continue;
+    if (o.paidTwice || o.tabFlag || (o.preauth && !o.preauth.captured)) continue;
+    if (typeof lateEntries === "function" && (o.checks || []).some(c => lateEntries(o, c).length > 0)) continue;
+    if ((o.checks || []).some(c => (c.payments || []).some(p => {
+      const os = typeof offlineStateOf === "function" ? offlineStateOf(p) : (p.sf ? "pending" : null);
+      return os === "pending" || (os === "declined" && !p.resolution);
+    }))) continue;
+    if (journalIds && journalIds.has(o.id)) continue;
+    if (!isOrderSyncedForPrune(o, st, pendingEids)) continue;
+    orders.splice(i, 1);
+    prunedIds.add(o.id);
+  }
+  if (prunedIds.size) {
+    const tickets = (opts && opts.tickets) || (HUB && HUB.data && HUB.data.tickets);
+    if (Array.isArray(tickets)) {
+      for (let j = tickets.length - 1; j >= 0; j--) {
+        if (tickets[j] && prunedIds.has(tickets[j].orderId)) tickets.splice(j, 1);
+      }
+    }
+    STORE_CACHE_METRICS.prunedTotal += prunedIds.size;
+    STORE_CACHE_METRICS.lastPrunedAt = nowMs;
+    if (typeof appLog === "function") appLog("info", "Pruned " + prunedIds.size + " synced closed order" + (prunedIds.size === 1 ? "" : "s") + " older than " + days + "d");
+  }
+  return prunedIds.size;
+}
+window.RP_STORE_METRICS = STORE_CACHE_METRICS;
+window.RP_STORE_PRUNE = pruneOldClosedOrders;
 let STORE_CACHE_LAST = "";
 function storeCacheSave() {
   if (TEST || S.train || !HUB.data || window.__RP_SCOPE_SWITCHING) return; const io = storeCacheIo(); if (!io) return;
@@ -20885,8 +21033,13 @@ function storeCacheSave() {
   if (!st) return;
   if (!st.paired) { if (STORE_CACHE_LAST !== "off") { io.set(STORE_CACHE_KEY, null); STORE_CACHE_LAST = "off"; } return; }   // unlinked: forget the store
   if (!HUB.data.catalog || !HUB.data.catalog._c) return;   // only a cloud menu is worth keeping
+  try { pruneOldClosedOrders({ linkStatus: st }); } catch (e) { /* never block save */ }
   const d = {}; STORE_CACHE_KEYS.forEach(k => { d[k] = HUB.data[k]; });
-  const body = JSON.stringify(d); if (body === STORE_CACHE_LAST) return;
+  const body = JSON.stringify(d);
+  STORE_CACHE_METRICS.bytes = typeof TextEncoder !== "undefined" ? new TextEncoder().encode(body).length : body.length;
+  STORE_CACHE_METRICS.orders = Array.isArray(d.orders) ? d.orders.length : 0;
+  STORE_CACHE_METRICS.closedOrders = Array.isArray(d.orders) ? d.orders.filter(o => o && (o.closedAt || o.voided)).length : 0;
+  if (body === STORE_CACHE_LAST) return;
   const mid = st.device && st.device.merchantId ? String(st.device.merchantId).toLowerCase() : null;
   if (io.set(STORE_CACHE_KEY, JSON.stringify({ v: 1, at: Date.now(), mid, data: d }))) STORE_CACHE_LAST = body;
 }
@@ -21637,10 +21790,128 @@ function problems(itemId, mods) {
   mods.forEach(m => { if (m.sr || m.size || m.pre === "No" || depthOf(mods, m) >= MAX_NEST) return; subOf(m.g, m.o).forEach(sg => need(sg, m.g, m.o)); });
   return out;
 }
+function livePayList(c) {
+  return ((c && c.payments) || []).filter(p => p && !p.voided && !p.declined && (typeof offlineStateOf !== "function" || offlineStateOf(p) !== "declined"));
+}
+function syncCheckCloseState(o) {
+  if (!o || !Array.isArray(o.checks)) return;
+  const status = o.voided ? "voided" : o.closedAt ? "closed" : "open";
+  o.status = status;
+  o.checks.forEach(c => { c.closedAt = status === "open" ? null : o.closedAt; c.status = status; });
+}
+function canCloseOrder(o, opts) {
+  if (!o) return { ok: false, reason: "missing_order" };
+  if (o.voided || (opts && opts.allowVoid)) return { ok: true };
+  const checks = Array.isArray(o.checks) ? o.checks : [];
+  let totalBal = 0, totalDue = 0, hasLivePay = false;
+  checks.forEach(c => {
+    const t = checkTotals(c);
+    if (t.balance > 0) totalBal += t.balance;
+    if (t.total > 0) totalDue += t.total;
+    if (livePayList(c).some(p => (p.amount || 0) > 0)) hasLivePay = true;
+  });
+  if (opts && opts.allowLateItems) {
+    if (hasLivePay || totalBal <= 0) return { ok: true };
+    return { ok: false, reason: "no_payment", total: totalDue, balance: totalBal };
+  }
+  if (totalBal > 0) return { ok: false, reason: "balance_due", balance: totalBal, total: totalDue };
+  if (totalDue > 0 && !hasLivePay) return { ok: false, reason: "no_payment", total: totalDue, balance: totalBal };
+  return { ok: true };
+}
+function closeOrderAtomic(o, opts) {
+  const chk = canCloseOrder(o, opts);
+  if (!chk.ok) {
+    if (typeof appLog === "function") appLog("warn", "Blocked invalid closeout on order " + (o && o.id) + ": " + chk.reason + " (total=" + (chk.total || 0) + ", bal=" + (chk.balance || 0) + ")");
+    return false;
+  }
+  const at = (opts && opts.at) || now();
+  o.closedAt = at;
+  syncCheckCloseState(o);
+  return true;
+}
+function reopenOrderAtomic(o) {
+  if (!o) return;
+  o.closedAt = null;
+  syncCheckCloseState(o);
+}
+function localCloseGuard(oid) {
+  const pools = [(S && S.orders), (HUB && HUB.data && HUB.data.orders), (window.RP && window.RP.station && window.RP.station.S && window.RP.station.S.orders), (window.RP && window.RP.handheld && window.RP.handheld.S && window.RP.handheld.S.orders)];
+  let o = null; for (const a of pools) { if (Array.isArray(a)) { o = a.find(x => x && x.id === oid); if (o) break; } }
+  if (o) {
+    if (!isOpen(o)) return { ok: false, error: "closed", offline: true };
+    const checks = o.checks || [];
+    if (checks.length && checks.every(c => checkTotals(c).balance <= 0) && checks.some(c => livePayList(c).some(p => (p.amount || 0) > 0))) {
+      return { ok: false, error: "closed", offline: true };
+    }
+  }
+  try {
+    const cards = window.RP_CARDS && window.RP_CARDS.cards;
+    if (cards && typeof cards.activeFor === "function") {
+      const active = cards.activeFor(oid);
+      if (active.some(r => r.state === "intent" || r.state === "unknown")) return { ok: false, error: "paying", offline: true };
+    }
+  } catch (e) { /* ignore */ }
+  return { ok: true, offline: true };
+}
+function localCardPayGuard(o, c, amt) {
+  if (!o || !c) return { ok: false, code: "missing_check", msg: "Check not found." };
+  if (!isOpen(o) || o.voided) return { ok: false, code: "already_paid", msg: orderLabel(o) + " was already closed and paid. Reopen it to change it." };
+  const bal = checkTotals(c).balance;
+  if (!(bal > 0)) return { ok: false, code: "already_paid", msg: "Nothing left to pay on this check." };
+  try {
+    const cards = window.RP_CARDS && window.RP_CARDS.cards;
+    if (cards && typeof cards.activeFor === "function") {
+      const active = cards.activeFor(o.id, c.id);
+      if (active.some(r => r.state === "intent" || r.state === "unknown")) {
+        return { ok: false, code: "pending_card", msg: "A card payment is already pending verification on this check. Check status before charging again." };
+      }
+      const onCheck = new Set((c.payments || []).map(p => p.id));
+      const unattached = active.filter(r => !onCheck.has(r.id) && (r.state === "approved" || r.state === "stored")).reduce((s, r) => s + (r.amount || 0), 0);
+      const effBal = Math.max(0, bal - unattached);
+      if (effBal <= 0) {
+        return { ok: false, code: "already_paid", msg: "This check already has a card payment recorded or stored offline. Nothing was charged." };
+      }
+      if (amt > effBal) {
+        return { ok: false, code: "overpayment_blocked", msg: "This check already has " + money(unattached) + " in offline or pending card payments. Only " + money(effBal) + " remains due." };
+      }
+    }
+  } catch (e) { /* ignore */ }
+  return { ok: true };
+}
+function flagPaidTwice(o, pay, source) {
+  if (!o || !pay) return;
+  const amt = (pay.amount || 0) + (pay.tip || 0);
+  const src = source || "card";
+  o.paidTwice = { at: now(), payId: pay.id, amount: amt, source: src };
+  logO(o, "Paid twice: refund one (" + src + " " + money(amt) + "; refund it in Runner Payments)");
+  audit("Paid twice on #" + o.no + ": refund one");
+  snack("#" + o.no + " was paid twice. Refund one in Runner Payments.", true);
+}
+function detectDuplicatePayments(o) {
+  if (!o || o.voided || o.paidTwice || !Array.isArray(o.checks)) return false;
+  for (const c of o.checks) {
+    const live = livePayList(c);
+    if (live.length < 2) continue;
+    const cards = live.filter(p => p.tender === "card");
+    if (!cards.length) continue;
+    const t = checkTotals(c);
+    const paid = live.reduce((s, p) => s + (p.amount || 0), 0);
+    if (t.total > 0 && paid > t.total) {
+      const dup = cards[cards.length - 1];
+      flagPaidTwice(o, dup, dup.sf || dup.sfFwd ? "offline card" : "card");
+      return true;
+    }
+  }
+  return false;
+}
+window.RP_LOCAL_CLOSE_GUARD = localCloseGuard;
+window.RP_LOCAL_CARD_GUARD = localCardPayGuard;
+window.RP_CLOSE_GUARD = { canCloseOrder, closeOrderAtomic, reopenOrderAtomic, syncCheckCloseState };
 function maybeClose(o) {
   const live = o.checks.filter(c => c.lines.some(l => l.status !== "void"));
-  if (live.length && !unsent(o).length && live.every(c => checkTotals(c).balance === 0) && o.checks.some(c => c.payments.length)) {
-    o.closedAt = now(); logO(o, "Closed, fully paid"); activateGifts(o); payLinkCloseIfSettled(o); queueEvent(); return true;
+  if (live.length && !unsent(o).length && o.checks.every(c => checkTotals(c).balance <= 0) && o.checks.some(c => livePayList(c).some(p => (p.amount || 0) > 0))) {
+    if (!closeOrderAtomic(o, { at: now() })) return false;
+    logO(o, "Closed, fully paid"); activateGifts(o); payLinkCloseIfSettled(o); queueEvent(); return true;
   }
   return false;
 }
@@ -23964,6 +24235,7 @@ A("tender", ({ t, saved, _cfg }) => {
   if (t === "card" && !saved && !p.cofNext && !p.keyedNext && stationTtpTender(amt)) return;   // DEV-86: setting on: Tap to Pay on this screen (falls back to the M2 below)
   if (t === "card" && !saved && !p.cofNext && !p.keyedNext && m2NotReady()) { S.modal = { type: "m2Down", amt }; audit("M2 reader: card tapped while not connected"); if (window.RP_STRIPE && window.RP_STRIPE.retry) window.RP_STRIPE.retry(); return; }   // b231: Key in card is a failsafe and does not need the reader   // vc95: the reconnect screen for every not-connected M2 state (was: only after a drop)   // vc89: the reconnect panel shows ONLY here (pay screen, Card tapped, reader down); it continues to the card by itself on reconnect
   if (t === "card" && !saved && !p.cofNext && !p.keyedNext && payM2Cached() && m2Uses() && !payReaderReady()) { S.modal = { type: "m2Down", amt, offline: true }; audit("Card reader: card tapped after an offline restart, reader not connected yet"); if (window.RP_STRIPE && window.RP_STRIPE.retry) window.RP_STRIPE.retry(); return; }   // b231: Key in card is a failsafe and does not need the reader   // b186
+  if (t === "card") { const cg = localCardPayGuard(chk.o, c, amt); if (!cg.ok) { snack(cg.msg, true); return; } }
   if (amt > bal) { snack(`Card and other amounts can't be more than the balance (${money(bal)}).`, true); return; }
   p.tender = t; p.methodId = null; p.portion = amt; p.amount = amt; applyTenderAdj(p, c); p.payId = uid("P"); p.msg = ""; p.saved = !!saved;   // 1.23.4: card surcharge on this payment only
   { const pa = chk.o && chk.o.preauth, k = p.cofNext;   // b165 (t870u #5): a card on file is charged without the guest: never the tap prompt
@@ -24681,7 +24953,7 @@ function payApplyAutoTab(x) {
     if (known.size) o.checks.forEach(c => (c.lines || []).forEach(l => { if (l.status === "void" || l.addedAfterClose) return; const u = payUuid2("check_item", l.id); if (u && !known.has(u)) { l.addedAfterClose = true; late++; o.addedAfterClose = (Array.isArray(o.addedAfterClose) ? o.addedAfterClose : []).concat([{ kind: "line", id: l.id, check: c.id, at: now() }]); } }));
     if (x.unsent_items) logO(o, `${x.unsent_items} item${x.unsent_items === 1 ? " wasn't" : "s weren't"} sent to the kitchen before the auto close`);
     closeIfPaid(o);
-    if (isOpen(o)) { o.closedAt = at; logO(o, "Closed by auto close"); if (S.pay && S.pay.orderId === o.id) S.pay = null; if (S.cur && S.cur.orderId === o.id) leaveOrder(o); }
+    if (isOpen(o) && (typeof closeOrderAtomic === "function" ? closeOrderAtomic(o, { at, allowLateItems: true }) : ((o.closedAt = at), true))) { logO(o, "Closed by auto close"); if (S.pay && S.pay.orderId === o.id) S.pay = null; if (S.cur && S.cur.orderId === o.id) leaveOrder(o); }
     o.autoClose = { at, by: who }; o.tabFlag = null;
     if (late) audit(`Tab #${o.no}: ${late} item${late === 1 ? "" : "s"} added after the auto close`);
     return true;
@@ -24895,6 +25167,7 @@ function cardResult(payId, r, orderId, checkId) {
   p.reason = r.reason || null;   // b200 (Tyler t1108u): why it didn't go through, in the list's words (decline, cancel, failure, timeout)
   if (p.reason && r.result !== "unknown" && r.result !== "none") audit(`Card ${p.reason.kind === "declined" ? "declined" : p.reason.kind === "timed_out" ? "timed out" : p.reason.kind === "canceled" ? "canceled" : "failed"}: ${p.reason.title}${p.reason.code ? ` (${p.reason.code})` : ""}. Nothing was charged.`);
   if (r.result === "declined") { p.state = "declined"; p.msg = r.msg || (p.reason && p.reason.action) || "Declined: insufficient funds."; return; }
+  if (r.result === "failed" && (r.duplicate || r.code === "already_paid" || r.code === "overpayment_blocked")) { p.state = "failed"; p.duplicate = true; p.hppNext = false; p.msg = r.msg || "This check was already paid on another device. Nothing was charged."; snack(p.msg, true); return; }
   if (r.result === "failed" && p.hppNext && !p.hpp) { p.hppNext = false; keyedGo(p); return; }   // vc93: any let-go (cancel, or the PaymentIntent canceled under it) moves on to the keyed page   // 1.28: the terminal let go: key it on the page
   if (r.result === "failed" && r.cancelled) { p.state = "failed"; p.aborting = false; p.hppNext = false; p.msg = p.hpp ? "Canceled on the payment page. Nothing was charged." : /^(Timed out|Cancelled)\b/.test(r.msg || "") ? r.msg : "Canceled on the terminal. Nothing was charged."; return; }   // vc121: Timed out / Cancelled
   if (r.result === "failed" && !p.hpp && !p.keyed && !p.cof && !p.onFile && !p.saved && (m2NotReady() || (payM2Cached() && m2Uses() && !payReaderReady()))) { p.state = "choose"; p.msg = ""; S.modal = { type: "m2Down", amt: p.portion || p.amount }; audit("Card reader: not connected at payment, reconnect screen"); return; }   // b242: a saved card is charged with no reader; never this reconnect screen   // vc95
@@ -24943,9 +25216,11 @@ function cardAttach(f, orderId, checkId) {
   const held = pay.cardName; delete pay.cardName;
   const fromCard = putCardNameOnCheck(o, held);
   if (fromCard) { pay.customerName = fromCard; pay.customerNameSource = "card"; }
-  const t0 = checkTotals(c); pay.preTax = t0.total ? Math.round(pay.amount * t0.net / t0.total) : pay.amount;
+  const t0 = checkTotals(c), wasSettled = !isOpen(o) || t0.balance <= 0;
+  pay.preTax = t0.total ? Math.round(pay.amount * t0.net / t0.total) : pay.amount;
   c.payments.push(pay); logO(o, `Card payment ${money(pay.amount)} recorded from the card journal${pay.sf ? " (offline, stored)" : ""}`); audit(`Recovered card payment ${money(pay.amount)} on #${o.no}`);
-  closeIfPaid(o);
+  if (wasSettled) flagPaidTwice(o, pay, pay.sf ? "offline card" : "card");
+  else closeIfPaid(o);
   return true;
 }
 // Applies a card journal report (open() at boot, tick() after): payments to record, settlements to apply.
@@ -24977,7 +25252,9 @@ function cardsApply(r) {
     const res = RC.applySettle(fx.o, fx.p, s, DEVKEY);
     if (res.changed) {
       changed = true;
-      if (res.declined) {
+      if (res.duplicate) {
+        flagPaidTwice(fx.o, fx.p, "offline card");
+      } else if (res.declined) {
         const why = offlineReasonOf(fx.p);
         logO(fx.o, `Stored card payment ${money(fx.p.amount)} declined: ${why} The balance is open again.`);
         audit(`Stored payment declined on #${fx.o.no}: ${why}`);
@@ -25174,7 +25451,7 @@ A("voidPayment", ({ orderId, pid, _ok, _cancelled, reason }) => {
     if (S.payAct) { snack("A refund is already in progress.", true); return; }
     if (!needReason("void", "Why void?", "voidPayment", { orderId, pid, _ok: _ok || true })) return;   // batch-109: a real reason, never a preset
     payCloudAction({ o, c, p }, { kind: "refund", amount_cents: p.amount + (p.tip || 0), reason, ...apprBody(_ok) }, a => {
-      if (a.kind === "void") { p.voided = true; payVoidStamp(p, reason); if (o.closedAt && !o.voided) o.closedAt = null; logO(o, `Payment ${money(p.amount)} voided`); snack("Payment voided on the terminal."); }
+      if (a.kind === "void") { p.voided = true; payVoidStamp(p, reason); if (o.closedAt && !o.voided) reopenOrderAtomic(o); logO(o, `Payment ${money(p.amount)} voided`); snack("Payment voided on the terminal."); }
       else { p.refunded = p.amount + (p.tip || 0); p.refundAt = now(); p.refundBy = S.user; p.refundId = a.id; p.refundReason = "Voided after batch close"; logO(o, `Refunded ${money(p.refunded)} (the batch was closed, so this is a return)`); snack(`The batch was closed, so this was refunded instead: ${money(p.refunded)}.`); }
       linkAudit({ action: a.kind === "void" ? "void" : "refund", order: o, check: c, payment: p, appr: null }); audit(`Void payment on #${o.no} through the terminal`);
     });
@@ -25183,7 +25460,7 @@ A("voidPayment", ({ orderId, pid, _ok, _cancelled, reason }) => {
   p.voided = true; payVoidStamp(p, reason); giftPayBack(p, "void", p.amount);   // pt512u
   { const appr = apprStamp(o, "voidPayment", { action: "refund", check: c.id, target: p.id, tk: "payment", amount: p.amount }); if (appr) p.voidAppr = appr; }   // v8c: a payment void is a refund-type approval
   linkAudit({ action: "void", order: o, check: c, payment: p, appr: p.voidAppr || null });   // v8d-4
-  if (o.closedAt && !o.voided) o.closedAt = null; logO(o, `Payment ${money(p.amount)} voided`); audit(`Void payment on #${o.no}`); snack("Payment voided.");
+  if (o.closedAt && !o.voided) reopenOrderAtomic(o); logO(o, `Payment ${money(p.amount)} voided`); audit(`Void payment on #${o.no}`); snack("Payment voided.");
 });
 // v8c: a second manager approves one offline card over the per-transaction cap (RunnerCards capCheck
 // "per_txn" with override). Part 10's prompt opens it; 8d passes S.pay.overrideAppr to cards.charge.
@@ -25560,7 +25837,7 @@ function closeOnlinePickup(o, flag, why) {
     if (!isOpen(o) || !paidUp(o) || o.online.step !== "ready") return false;
   }
   const help = onlineStoreSettings().help;
-  if (isOpen(o)) o.closedAt = now();
+  if (isOpen(o) && !closeOrderAtomic(o, { at: now() })) { snack(orderLabel(o) + " still has " + money(orderBalance(o)) + " due.", true); return false; }
   o.online.pickupFlag = flag;
   o.online.pickupFlagAt = now();
   o.online.pickupHelp = help;
@@ -25757,7 +26034,7 @@ function onlineAppCancel(a) {
   return { ok: true, pos_order_id: o.id };
 }
 A("onlineReady", ({ id }) => { const o = ord(id); if (!o || !o.online || !o.online.cloudId) return; S.tickets.filter(t => t.orderId === o.id && !t.done).forEach(t => { t.done = true; t.doneAt = now(); }); o.online.readyAt = o.online.readyAt || now(); logO(o, "Marked ready for pickup"); onlineReport(o, "ready"); queueEvent(); snack(isDeliveryOrder(o) ? `#${o.online.appNo || o.online.number} is ready. ${o.online.appName} lets the driver know.` : `#${o.online.number} is ready. ${o.online.name} gets a text.`); });
-A("onlinePicked", ({ id }) => { const o = ord(id); if (!isWebOnline(o) && !(o && o.online && o.online.cloudId)) return; if (isDeliveryOrder(o)) { if (isOpen(o)) { o.closedAt = now(); logO(o, "Picked up"); } onlineReport(o, "completed"); queueEvent(); snack(`#${o.online.number} picked up.`); return; } o.online.pickupFlag = "picked_up"; o.online.pickupFlagAt = now(); if (closeOnlinePickup(o, "picked_up")) snack(`#${o.online.number} picked up.`); });
+A("onlinePicked", ({ id }) => { const o = ord(id); if (!isWebOnline(o) && !(o && o.online && o.online.cloudId)) return; if (isDeliveryOrder(o)) { if (isOpen(o)) { if (!closeOrderAtomic(o, { at: now() })) { snack("#" + o.online.number + " still has " + money(orderBalance(o)) + " due.", true); return; } logO(o, "Picked up"); } onlineReport(o, "completed"); queueEvent(); snack(`#${o.online.number} picked up.`); return; } o.online.pickupFlag = "picked_up"; o.online.pickupFlagAt = now(); if (closeOnlinePickup(o, "picked_up")) snack(`#${o.online.number} picked up.`); });
 A("onlinePickupFlag", ({ id, flag, _ok }) => {
   const o = ord(id); if (!o || !o.online) return;
   if (!gate("ONLINE_PICKUP", flag === "no_show" ? "Mark as no-show" : "Confirm picked up", "onlinePickupFlag", { id, flag })) return;
@@ -26303,7 +26580,7 @@ A("reopen", ({ id, _ok, thenPay }) => {
   if (ord(id) && ord(id).cloudVoid) { snack("This order was voided in the back office and can't be reopened.", true); return; }   // batch-162
   if (!gate("REOPEN_CHECK", "Reopen a closed check", "reopen", thenPay ? { id, thenPay } : { id })) return;
   const o = ord(id), by = _ok && _ok !== true ? _ok : S.user;
-  o.closedAt = null; if (o.server !== S.user) S.orderAccess = { orderId: o.id, by: _ok || S.user };
+  reopenOrderAtomic(o); if (o.server !== S.user) S.orderAccess = { orderId: o.id, by: _ok || S.user };
   const ts = o.checks.map(checkTotals), sum = k => ts.reduce((s, t) => s + (t[k] || 0), 0);
   const held = sum("paid") + sum("tips"), refunded = sum("refunded"), due = sum("balance");   // v1.20 bug 12: payments stay on a reopened check; item 9: net of refunds
   const nHeld = (o.held || []).length;   // b15: items added on another device after it was paid come back on the check
@@ -26333,7 +26610,7 @@ A("refund", ({ id, pid, reason, _ok, value, amount, confirmed }) => {
     if (S.payAct) { snack("A refund is already in progress.", true); return; }
     const full = amt;   // b168 bug 6: Runner Cloud runs a part as a return on the terminal
     payCloudAction({ o, c, p }, { kind: "refund", amount_cents: full, reason, ...apprBody(_ok) }, a => {
-      if (a.kind === "void") { p.voided = true; payVoidStamp(p, reason); if (o.closedAt && !o.voided) o.closedAt = null; logO(o, `Payment ${money(p.amount)} voided (${reason})`); snack("Voided on the terminal. Nothing settles for this payment."); }
+      if (a.kind === "void") { p.voided = true; payVoidStamp(p, reason); if (o.closedAt && !o.voided) reopenOrderAtomic(o); logO(o, `Payment ${money(p.amount)} voided (${reason})`); snack("Voided on the terminal. Nothing settles for this payment."); }
       else { p.refunded = Math.max(0, p.refunded || 0) + full; p.refundAt = now(); p.refundBy = S.user; p.refundId = a.id; p.refundReason = reason; logO(o, `Refunded ${money(full)} (${reason})`); snack(`Refunded ${money(full)}.`); }
       linkAudit({ action: a.kind === "void" ? "void" : "refund", order: o, check: c, payment: p, reason, appr: null });
       audit(`${a.kind === "void" ? "Void" : "Refund"} ${money(full)} ${p.type}${p.last4 ? " " + p.last4 : ""} on #${o.no} (${reason}) by ${emp(S.user).name}, through the terminal`);
@@ -29561,6 +29838,13 @@ function declineAlert(payments) {
   linkUiCss();
   return `<div class="link-decl-banner" role="alert">${rows.map(p => `<div><b>Card declined.</b> ${esc(offlineReasonOf(p))}</div>`).join("")}</div>`;
 }
+function paidTwiceAlert(o) {
+  if (!o || !o.paidTwice) return "";
+  linkUiCss();
+  const amt = o.paidTwice.amount ? " " + money(o.paidTwice.amount) : "";
+  const src = o.paidTwice.source ? " (" + esc(o.paidTwice.source) + ")" : "";
+  return '<div class="link-decl-banner" role="alert" data-paid-twice="1"><div><b>Paid twice: refund one.</b> Duplicate payment' + amt + src + ' was recorded on this check. Refund one in Runner Payments.</div></div>';
+}
 
 /** For the order screen, above the check. */
 function declinedBanner(o) {
@@ -30615,7 +30899,7 @@ function acDetails(r) {   // parity note: Check details always visible on the le
   return `<div class="ac-det"><div class="ac-dh"><b>${esc(acLabel(o, c))}</b>${lateFlag(o, c)}${acTag(s)}${onlineAcTag(o)}<div class="ac-ds">${esc((emp(o.server) || {}).name || "")}${o.guests ? ` · ${o.guests} guest${o.guests > 1 ? "s" : ""}` : ""} · opened ${hm(o.opened)}</div></div>${pickupHelpHtml(o)}${pickupFlagActs(o)}
     <div class="ac-dl">${ls.map(l => `<div class="ac-dli"><span>${l.qty}</span><span>${esc(lineName(l))}${l.addedAfterClose && lateEntries(o, c).some(e => e.id === l.id) ? ` ${tag("Added after close", "warn late")}` : ""}${l.mods.length ? `<small>${esc(l.mods.map(m => m.name).join(", "))}</small>` : ""}</span><span>${money(lineGross(l))}</span></div>`).join("") || `<p class="ac-ds" style="padding:8px 16px">No items</p>`}</div>
     <div class="ac-dt">${kv("Subtotal", t.sub)}${t.disc ? kv("Discounts", -t.disc) : ""}${svcRows(t, kv, "pre")}${kv(taxLbl(t, "Tax"), t.tax)}${svcRows(t, kv, "post")}${kv("Total", t.total)}${s !== "open" || t.tips ? kv("Tip", t.tips || 0) : ""}${t.paid ? kv("Paid", t.paid + (t.tips || 0)) : ""}${s === "open" ? kv("Balance due", t.balance) : ""}</div>
-    ${lateBlock(o, c)}${acTipRows(o, c)}${storedPayBanner(c.payments)}${declineAlert(c.payments)}${histHtml(o)}
+    ${paidTwiceAlert(o)}${lateBlock(o, c)}${acTipRows(o, c)}${storedPayBanner(c.payments)}${declineAlert(c.payments)}${histHtml(o)}
     <div class="ac-da">${B("Open", "acOpen", {}, "primary lg")}${s === "open" && t.balance > 0 ? B(`Pay ${M(t.balance)}`, "acPay", {}, "lg") : ""}</div></div>`;
 }
 /* batch-161 (Tyler t835u): the tip on every paid and closed check in All orders, and Edit tip on each card payment. Edit tip opens
@@ -31353,6 +31637,7 @@ function histHtml(o) {
 }
 function histFlags(o, c) {
   const pays = c ? c.payments : orderPays(o); let html = "";
+  if (o && o.paidTwice) html += tag("Paid twice", "bad hist-dup");
   if (pays.some(p => p.refunded > 0)) html += tag("Refunded", "warn hist-ref");
   if (!o.voided && (pays.some(p => p.voided && !p.declined && offlineStateOf(p) !== "declined") || (c ? c.lines : allLines(o)).some(l => l.status === "void" && !l.neverSent))) html += tag("Voids", "hist-void");
   return html;
@@ -31363,7 +31648,7 @@ function findBody() {
   const live = o && isOpen(o);
   const detail = o ? `<section class="card pad col"><div class="row"><h2 class="grow">${esc(noLabel(o))}</h2>${o.voided ? tag("Voided", "bad") : live ? tag("Open", "warn") : tag("Paid", "ok")}${pickupFlagHtml(o)}</div>${o.voided ? "" : live ? `<div class="muted small">${money(orderBalance(o))} due</div>` : `<div class="muted small">${paidLabel(o)}</div>`}${pickupHelpHtml(o)}${pickupFlagActs(o)}
     ${allLines(o).map(l => `<div class="kv"><span class="${l.status === "void" ? "muted" : ""}">${l.qty} ${esc(lineName(l))}${l.status === "void" ? " (void)" : ""}</span>${M(lineGross(l))}</div>`).join("")}
-    <div class="sec-title">Payments</div>${declineAlert(orderPays(o))}${storedPayBanner(orderPays(o))}${o.checks.flatMap(c => c.payments).map(p => `<div class="row"><span class="grow">${esc(p.type)} ${esc(p.last4 || "")} ${M(p.amount)}${p.tip ? " + " + M(p.tip) + " tip" : ""}${p.refunded ? `, refunded ${money(p.refunded)}` : ""}${payOfflineHtml(p)}</span>${(p.refunded || 0) < p.amount + (p.tip || 0) && !p.voided ? B(p.refunded ? "Refund more" : "Refund", "refund", { id: o.id, pid: p.id }, "sm danger") : ""}</div>`).join("") || '<p class="muted">No payments.</p>'}
+    <div class="sec-title">Payments</div>${paidTwiceAlert(o)}${declineAlert(orderPays(o))}${storedPayBanner(orderPays(o))}${o.checks.flatMap(c => c.payments).map(p => `<div class="row"><span class="grow">${esc(p.type)} ${esc(p.last4 || "")} ${M(p.amount)}${p.tip ? " + " + M(p.tip) + " tip" : ""}${p.refunded ? `, refunded ${money(p.refunded)}` : ""}${payOfflineHtml(p)}</span>${(p.refunded || 0) < p.amount + (p.tip || 0) && !p.voided ? B(p.refunded ? "Refund more" : "Refund", "refund", { id: o.id, pid: p.id }, "sm danger") : ""}</div>`).join("") || '<p class="muted">No payments.</p>'}
     ${histHtml(o)}${(o.held || []).length && !o.voided ? `<p class="warn-note" data-held="${o.held.length}">${o.held.length} item${o.held.length === 1 ? " was" : "s were"} added on another device after this check was paid. They are not charged. Reopen the check to charge them.</p>` : ""}<div class="row">${B("Reprint receipt", "reprint", { id: o.id }, "grow")}${o.voided ? "" : live ? B("Open check", "openCheck", { id: o.id }, "primary grow") : B("Reopen check", "reopen", { id: o.id }, "primary grow")}</div></section>` : "";
   return `${detail}<section class="card list"><div class="list-hd"><input class="field" data-input="fq" data-live="1" value="${esc(S.form.fq || "")}" placeholder="Search order #, ref #, table, name, card last 4"></div><div class="list-b">
     ${list.map(x => B(`<span class="li-m"><b>${ordHead(x)}${ordHas(x) ? ` · ${ordRefText(x)}` : ""} · ${esc(orderLabel(x))}</b><span>${esc(emp(x.server).name)} · ${x.voided ? "voided" : paidLabel(x)}${storedListTag(x)}${x.online && x.online.pickupFlag === "auto_closed" ? " · Potentially not picked up" : x.online && x.online.pickupFlag === "no_show" ? " · No-show" : ""} · closed ${hm(x.closedAt)}${histFlags(x) ? " " + histFlags(x) : ""}</span></span><span>${icFwd(18)}</span>`, "findSel", { id: x.id }, "li" + (S.findSel === x.id ? " sel" : ""))).join("") || emptyState("find", "No closed checks match")}</div></section>`;
@@ -37890,9 +38175,9 @@ function closeZeroEligible(o) {
 }
 function closeZeroNow(o) {
   if (!o || !isOpen(o)) return false;
+  if (typeof closeOrderAtomic === "function") { if (!closeOrderAtomic(o, { at: now() })) { snack(orderLabel(o) + " still has " + money(orderBalance(o)) + " due.", true); return false; } } else { if (o.checks.some(c => checkTotals(c).balance > 0)) return false; o.closedAt = now(); }
   const lines = allLines(o);
   const allVoid = lines.length && lines.every(l => l.status === "void") && !o.checks.some(c => c.payments.some(p => !p.voided)) && !o.preauth;
-  o.closedAt = now();
   if (allVoid) { o.allVoid = true; logO(o, "Every item voided: check closed at $0.00"); }
   else { logO(o, "Closed, nothing due (comped)"); audit(`Closed #${o.no} at $0.00`); activateGifts(o); }
   payLinkCloseIfSettled(o); queueEvent();
@@ -37941,7 +38226,8 @@ A("closeCheck", () => {
   const o = curOrder(); if (!o) return;
   const g = payGateFor(o, true); if (g) { S.modal = g; return; }
   if (zeroDue(o)) {   // Oct 22: nothing to collect (comped): close without a payment
-    o.closedAt = now(); logO(o, "Closed, nothing due (comped)"); audit(`Closed #${o.no} at $0.00`); activateGifts(o); payLinkCloseIfSettled(o); queueEvent();
+    if (!closeOrderAtomic(o, { at: now() })) { snack(orderLabel(o) + " still has " + money(orderBalance(o)) + " due.", true); return; }
+    logO(o, "Closed, nothing due (comped)"); audit(`Closed #${o.no} at $0.00`); activateGifts(o); payLinkCloseIfSettled(o); queueEvent();
     if (S.pay && S.pay.orderId === o.id) S.pay = null; leaveOrder(o); snack(`${orderLabel(o)} closed. Nothing was due.`); return;
   }
   if (!closeIfPaid(o)) snack(`${orderLabel(o)} still has ${money(orderBalance(o))} due.`, true);
@@ -38295,7 +38581,8 @@ function dsReaderCard(r) {
 }
 function dsDevice(f) {
   const kv = [["IP Address", f.ip], ["Mac Address", f.mac], ["Device Model", f.model], ["Device Manufacturer", f.maker], ["Android Version", f.android], ["Battery", f.battery], ["Plug Status", f.plug], ["Charge Status", f.charge],
-    ["Battery Health", f.health], ["Device ID", f.deviceId], ["Serial Number", f.serial], ["User", S.user ? emp(S.user).name : "—"], [`${BRAND.productName} Version`, `${f.version} (${f.build})`], ["Firmware Version", f.firmware], ["Store Hub", f.hub]];
+    ["Battery Health", f.health], ["Device ID", f.deviceId], ["Serial Number", f.serial], ["User", S.user ? emp(S.user).name : "—"], [`${BRAND.productName} Version`, `${f.version} (${f.build})`], ["Firmware Version", f.firmware], ["Store Hub", f.hub],
+    ["Local Store", Math.max(1, Math.round((STORE_CACHE_METRICS.bytes || 0) / 1024)) + " KB · " + (STORE_CACHE_METRICS.orders || (S.orders ? S.orders.length : 0)) + " orders (keep " + STORE_CACHE_METRICS.retentionDays + "d)"]];
   const conn0 = dsConnHtml(), conn = conn0 ? conn0 + stationTtpRowHtml() : "";
   const readers = `<h3 class="ds-h3">Credit Card Reader Details</h3>${f.readers.map(dsReaderCard).join("")}`;
   const facts = `<div class="ds-kv">${kv.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
@@ -38317,8 +38604,16 @@ const LOG_MAX = 1000, LOG_RING = (typeof window !== "undefined" && (window.__RP_
 function appLog(level, msg) { LOG_RING.push(`${new Date().toISOString()} ${String(level).toUpperCase()} ${String(msg).slice(0, 2000)}`); if (LOG_RING.length > LOG_MAX) LOG_RING.splice(0, LOG_RING.length - LOG_MAX); }
 if (typeof window !== "undefined" && window.addEventListener && !window.__RP_LOG_HOOKED) {
   window.__RP_LOG_HOOKED = true;   // install the page hooks once, not once per device (console would be wrapped twice)
-  window.addEventListener("error", e => appLog("error", `${e.message} @ ${e.filename || "?"}:${e.lineno || 0}:${e.colno || 0}${e.error && e.error.stack ? "\n" + e.error.stack : ""}`));
-  window.addEventListener("unhandledrejection", e => appLog("error", `Unhandled rejection: ${(e.reason && (e.reason.stack || e.reason.message)) || e.reason}`));
+  window.addEventListener("error", e => {
+    const msg = `${e.message} @ ${e.filename || "?"}:${e.lineno || 0}:${e.colno || 0}${e.error && e.error.stack ? "\n" + e.error.stack : ""}`;
+    appLog("error", msg);
+    if (window.RP_CRASH_TELEMETRY) window.RP_CRASH_TELEMETRY.enqueue({ source: "js", kind: "uncaught_error", level: "error", message: String(e.message || "Uncaught error"), stack: (e.error && e.error.stack) ? String(e.error.stack) : `${e.filename || "?"}:${e.lineno || 0}:${e.colno || 0}` });
+  });
+  window.addEventListener("unhandledrejection", e => {
+    const reason = (e.reason && (e.reason.stack || e.reason.message)) || String(e.reason || "Unhandled rejection");
+    appLog("error", `Unhandled rejection: ${reason}`);
+    if (window.RP_CRASH_TELEMETRY) window.RP_CRASH_TELEMETRY.enqueue({ source: "js", kind: "unhandled_rejection", level: "error", message: String((e.reason && e.reason.message) || reason).slice(0, 500), stack: (e.reason && e.reason.stack) ? String(e.reason.stack) : "" });
+  });
   window.RunnerNativeLog = (level, msg) => appLog(level || "error", `[native] ${msg}`);   // the APK reports caught exceptions and the previous run's crash here
   ["warn", "error"].forEach(k => { const f = console[k].bind(console); console[k] = (...a) => { try { appLog(k, a.map(x => (x && x.stack) || (typeof x === "string" ? x : JSON.stringify(x))).join(" ")); } catch (e) { } f(...a); }; });
 }
@@ -38356,7 +38651,7 @@ function supportBundle() {
   const linkLines = window.RP_LINK && typeof window.RP_LINK.log === "function" ? window.RP_LINK.log().slice(-300).map(l => `${new Date(l.at).toISOString()} ${l.level} ${l.msg}${l.data != null ? " " + String(typeof l.data === "string" ? l.data : JSON.stringify(l.data)).slice(0, 300) : ""}`) : [];   // RP_LINK.log() -> [{at, level, msg, data}] (as the sync sheet reads it)
   return capBundle(redactDeep({
     v: 1, at: new Date().toISOString(), app: { name: BRAND.productName, version: APP_VERSION, build: APP_BUILD }, device: devFacts(), screen: screenFacts(), user: S.user ? emp(S.user).name : null,
-    status: { offline: !!S.sim.offline, queue: S.queue, lastSync: S.lastSync, link: st ? { status: st.status, device: st.device && st.device.id, outbox: st.outbox, rejects: (st.rejects || []).slice(-50), hub: st.hubReach || null, hubText: window.__hubStatusLine || null } : null },
+    status: { offline: !!S.sim.offline, queue: S.queue, lastSync: S.lastSync, localStore: { ...STORE_CACHE_METRICS }, link: st ? { status: st.status, device: st.device && st.device.id, outbox: st.outbox, rejects: (st.rejects || []).slice(-50), hub: st.hubReach || null, hubText: window.__hubStatusLine || null } : null },
     settings: S.settings,
     printers: (S.catalog.printers || []).map(p => ({ name: p.name, model: p.model, conn: p.conn && p.conn.type, status: PR_STATUS[p.id] || null })),
     jobs: PR_JOBS.map(j => ({ at: j.at, printer: j.printer, label: j.label, bytes: j.bytes })),   // labels only, never receipt text
@@ -38373,6 +38668,129 @@ A("supportBundle", () => {
           e => snack(`Couldn't send the support bundle: ${(e && e.message) || "no connection"}.`, true))
     .then(() => { render(); afterAction(false); });
 });
+/* ---------- automatic crash & JS-error telemetry uploader ---------- */
+const CRASH_Q_KEY = "rp.crashQueue.v1";
+const CRASH_MAX_Q = 25;
+const CRASH_BACKOFF_MS = [60000, 300000, 900000, 1800000];
+const CRASH_STATE = { unsupported: false, busy: false, fails: 0, nextAt: 0, timer: null, recent: new Map() };
+function crashQRead() {
+  try { const a = JSON.parse(localStorage.getItem(CRASH_Q_KEY) || "[]"); return Array.isArray(a) ? a.slice(-CRASH_MAX_Q) : []; } catch (e) { return []; }
+}
+function crashQWrite(list) {
+  try { localStorage.setItem(CRASH_Q_KEY, JSON.stringify((list || []).slice(-CRASH_MAX_Q))); } catch (e) { /* storage off */ }
+}
+function redactCrashEvent(ev) {
+  if (!ev || typeof ev !== "object") return null;
+  const clean = redactDeep({
+    at: ev.at || new Date().toISOString(),
+    source: ev.source === "native" ? "native" : "js",
+    kind: String(ev.kind || "error").slice(0, 64),
+    level: String(ev.level || "error").slice(0, 16),
+    message: String(ev.message || "").slice(0, 1000),
+    stack: String(ev.stack || "").slice(0, 4000),
+    screen: ev.screen || (typeof S !== "undefined" && S && S.screen ? String(S.screen) : null),
+    ...(ev.android ? { android: String(ev.android).slice(0, 32) } : {}),
+    ...(ev.sdk != null ? { sdk: Number(ev.sdk) || null } : {}),
+    ...(ev.model ? { model: String(ev.model).slice(0, 64) } : {}),
+  });
+  const extra = s => String(s || "")
+    .replace(/\b(authorization|x-device-token|api[-_]?key|passcode|pin)\s*[:=]\s*[^\s,;"]+/gi, "$1=[redacted]")
+    .replace(/\bBasic\s+[A-Za-z0-9+/=]{8,}/gi, "Basic [redacted]");
+  clean.message = extra(clean.message);
+  clean.stack = extra(clean.stack);
+  return clean;
+}
+function crashTelemetryEnqueue(ev) {
+  const clean = redactCrashEvent(ev);
+  if (!clean || !clean.message) return false;
+  const sig = clean.kind + "|" + clean.message.slice(0, 160);
+  const t = Date.now(), prev = CRASH_STATE.recent.get(sig) || 0;
+  if (t - prev < 60000) return false;
+  CRASH_STATE.recent.set(sig, t);
+  if (CRASH_STATE.recent.size > 50) CRASH_STATE.recent.clear();
+  const q = crashQRead();
+  q.push(clean);
+  crashQWrite(q);
+  crashTelemetrySchedule(10000);
+  return true;
+}
+function readNativeCrashLogs() {
+  try {
+    const N = window.RunnerNative;
+    if (!N || typeof N.readCrashLogs !== "function") return [];
+    const raw = N.readCrashLogs();
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.map(x => redactCrashEvent(Object.assign({}, x, { source: "native" }))).filter(Boolean) : [];
+  } catch (e) { return []; }
+}
+async function crashTelemetryFlush(opts) {
+  if (CRASH_STATE.unsupported || CRASH_STATE.busy) return { ok: false, skipped: true };
+  if (!(opts && opts.force)) {
+    if (TEST || (typeof S !== "undefined" && S && S.sim && S.sim.offline)) return { ok: false, skipped: true };
+    if (Date.now() < CRASH_STATE.nextAt) return { ok: false, skipped: true };
+  }
+  const post = (opts && opts.post) || (window.RP_LINK && window.RP_LINK.api && linkPaired() ? (p => window.RP_LINK.api("POST", "/v1/device/telemetry/crash", p)) : null);
+  if (!post) return { ok: false, skipped: true };
+  const jsQ = crashQRead();
+  const nativeQ = (opts && opts.nativeEvents) ? opts.nativeEvents.map(x => redactCrashEvent(Object.assign({}, x, { source: "native" }))).filter(Boolean) : readNativeCrashLogs();
+  const events = nativeQ.concat(jsQ).slice(-CRASH_MAX_Q);
+  if (!events.length) return { ok: true, sent: 0 };
+  CRASH_STATE.busy = true;
+  try {
+    const df = typeof devFacts === "function" ? devFacts() : {};
+    const payload = redactDeep({
+      v: 1,
+      sent_at: new Date().toISOString(),
+      app_version: typeof APP_VERSION !== "undefined" ? APP_VERSION : null,
+      app_build: typeof APP_BUILD !== "undefined" ? APP_BUILD : null,
+      device_model: df.model || null,
+      android_version: df.android || null,
+      events,
+    });
+    await post(payload);
+    crashQWrite([]);
+    try { if (!(opts && opts.nativeEvents) && window.RunnerNative && typeof window.RunnerNative.clearCrashLogs === "function") window.RunnerNative.clearCrashLogs(); } catch (e) { }
+    CRASH_STATE.fails = 0;
+    CRASH_STATE.nextAt = 0;
+    return { ok: true, sent: events.length };
+  } catch (e) {
+    const st = e && e.status;
+    if (st === 404 || st === 405 || st === 501) {
+      CRASH_STATE.unsupported = true;
+      crashQWrite([]);
+      try { if (!(opts && opts.nativeEvents) && window.RunnerNative && typeof window.RunnerNative.clearCrashLogs === "function") window.RunnerNative.clearCrashLogs(); } catch (e2) { }
+      return { ok: false, discarded: true, status: st };
+    }
+    CRASH_STATE.fails++;
+    const wait = CRASH_BACKOFF_MS[Math.min(CRASH_STATE.fails - 1, CRASH_BACKOFF_MS.length - 1)];
+    CRASH_STATE.nextAt = Date.now() + wait;
+    if (CRASH_STATE.fails >= 3) {
+      crashQWrite([]);
+      try { if (!(opts && opts.nativeEvents) && window.RunnerNative && typeof window.RunnerNative.clearCrashLogs === "function") window.RunnerNative.clearCrashLogs(); } catch (e2) { }
+      return { ok: false, discarded: true, status: st || 0 };
+    }
+    return { ok: false, retryInMs: wait, status: st || 0 };
+  } finally {
+    CRASH_STATE.busy = false;
+  }
+}
+function crashTelemetrySchedule(delayMs) {
+  if (CRASH_STATE.unsupported || TEST) return;
+  if (CRASH_STATE.timer) clearTimeout(CRASH_STATE.timer);
+  CRASH_STATE.timer = setTimeout(() => { CRASH_STATE.timer = null; crashTelemetryFlush(); }, Math.max(1000, delayMs || 15000));
+}
+window.RP_onNativeCrashLogs = () => crashTelemetrySchedule(3000);
+window.RP_CRASH_TELEMETRY = {
+  redactEvent: redactCrashEvent,
+  enqueue: crashTelemetryEnqueue,
+  flush: crashTelemetryFlush,
+  pending: () => crashQRead(),
+  resetForTest: () => { CRASH_STATE.unsupported = false; CRASH_STATE.busy = false; CRASH_STATE.fails = 0; CRASH_STATE.nextAt = 0; CRASH_STATE.recent.clear(); crashQWrite([]); },
+};
+if (typeof window !== "undefined" && !TEST) {
+  setTimeout(() => crashTelemetryFlush(), 15000);
+  setInterval(() => crashTelemetryFlush(), 5 * 60 * 1000);
+}
 /* ---------- device inventory (item 19) ---------- */
 // What this station can see, uploaded at most every 15 minutes while paired. Only kind, IP, MAC, vendor, name, model and source leave the station.
 const INV_EVERY = 15 * 60 * 1000; let INV_LAST = 0;
