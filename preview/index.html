@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.168 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.168">
-<meta name="runner-pos-version-code" content="236">
+<!-- web POS build of POS 1.28.169 (scripts/build-web-pos.mjs) -->
+<meta name="runner-pos-version" content="1.28.169">
+<meta name="runner-pos-version-code" content="237">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3502,6 +3502,65 @@ body.mode-station #stage .menu.side.qe-mode .ms-cols.strip .mtile{touch-action:p
 .ac-tr{display:grid;grid-template-columns:96px 110px 64px minmax(0,1fr) minmax(0,1.6fr) 92px 112px 80px 96px;gap:10px;align-items:center;min-height:56px;padding:0 12px 0 18px;background:transparent;border:0;border-bottom:1px solid var(--line);font-size:15px}
 .ac-tr>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac-tr small{margin-left:4px;color:var(--text-2)}
 .ac-th{position:sticky;top:0;z-index:1;min-height:40px;background:var(--surface-1);font-size:13px;font-weight:600;color:var(--text-2);cursor:default}
+.ac-srow{flex:none;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ac-sbox{flex:1 1 0;min-width:180px;height:52px;display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;border-radius:26px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-2)}
+.ac-sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text-1);font:400 16px/20px var(--font)}
+.ac-sbox input::placeholder{color:var(--text-2)}
+.ac-sbox .ac-sx{width:36px;height:36px;min-height:36px;padding:0;border-radius:18px;border:0;background:transparent;color:var(--text-2);display:inline-flex;align-items:center;justify-content:center}
+.btn.ac-adv-btn{flex:none;height:52px;padding:0 18px;border-radius:26px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--seg-track);color:var(--primary);font:600 15px/20px var(--font);white-space:nowrap}
+.btn.ac-adv-btn.on{background:var(--seg-sel);color:var(--seg-sel-text);border-color:transparent}
+.ac-f{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--line);background:transparent;color:var(--text-1);font:500 14px/18px var(--font);white-space:nowrap}
+.ac-f.on{background:var(--seg-sel);border-color:transparent;color:var(--seg-sel-text)}
+.ac-f .ac-fl{opacity:.75;font-weight:500}
+.ac-f select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:inherit;font:600 14px/18px var(--font);padding:0 2px 0 0;margin:0;outline:0;cursor:pointer}
+.ac-f select option{background:var(--surface-1);color:var(--text-1)}
+.ac-count{margin-left:auto;font:500 14px/18px var(--font);color:var(--text-2);white-space:nowrap}
+.ac-chips{flex-wrap:wrap}
+.ac-pay-sec{flex:none;display:flex;flex-direction:column;gap:6px;padding:10px 16px;border-top:1px solid var(--line)}
+.ac-pay-hd{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.ac-pay-row{display:flex;align-items:center;gap:8px;font-size:14px}
+.ac-pay-row .ac-pm{flex:1;min-width:0}
+.ac-pay-row .ac-pm small{display:block;color:var(--text-2);font-size:12px}
+.ac-da.ac-da-col{flex-direction:column;gap:8px}
+.ac-da-r{display:flex;gap:10px;width:100%}.ac-da-r>*{flex:1}
+.ac-dli.voided{opacity:.55;text-decoration:line-through}
+.ac-adv-scrim{position:absolute;inset:0;background:rgba(0,0,0,.46);z-index:40;display:flex;justify-content:flex-end}
+.ac-adv-drawer{width:min(540px,92%);height:100%;background:var(--bg);color:var(--text-1);border-left:1px solid var(--line);display:flex;flex-direction:column;box-shadow:-12px 0 36px rgba(0,0,0,.35)}
+.ac-adv-scrim.hh{align-items:flex-end;justify-content:center}
+.ac-adv-scrim.hh .ac-adv-drawer{width:100%;height:92%;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0}
+.ac-adv-hd{flex:none;display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ac-adv-hd h2{margin:0;font-size:20px;font-weight:700}.ac-adv-hd small{display:block;font-size:13px;color:var(--text-2);margin-top:2px}
+.ac-adv-bd{flex:1;min-height:0;overflow:auto;padding:14px 20px;display:flex;flex-direction:column;gap:14px}
+.ac-adv-g h4{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-2)}
+.ac-adv-pills{display:flex;flex-wrap:wrap;gap:8px}
+.btn.ac-adv-pill{min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:transparent;color:var(--text-1);font-size:14px;font-weight:500}
+.btn.ac-adv-pill.sel{background:var(--seg-sel);border-color:transparent;color:var(--seg-sel-text);font-weight:600}
+.ac-adv-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ac-adv-df{display:flex;flex-direction:column;gap:3px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-1)}
+.ac-adv-df label{font-size:11px;font-weight:600;color:var(--text-2)}
+.ac-adv-df input,.ac-adv-df select{border:0;outline:0;background:transparent;color:var(--text-1);font:500 15px/20px var(--font);width:100%}
+.ac-adv-df select option{background:var(--surface-1);color:var(--text-1)}
+.ac-adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ac-adv-note{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-1);border:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--text-2)}
+.ac-adv-note b{color:var(--text-1)}
+.ac-adv-res{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-1)}
+.btn.ac-adv-rr{display:flex;align-items:center;gap:10px;padding:11px 14px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--text-1);text-align:left;min-height:54px}
+.btn.ac-adv-rr:last-child{border-bottom:0}
+.ac-adv-rr .ac-rrm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-adv-rr .ac-rrm b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-adv-rr .ac-rrm span{font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-adv-rr .ac-rra{font-size:15px;font-weight:700;white-space:nowrap}
+.ac-adv-ft{flex:none;display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+.ac-adv-ft .btn{flex:1}
+.h-ac-srow{display:flex;align-items:center;gap:8px}
+.h-ac-srow .ac-sbox{height:44px;border-radius:22px;padding:0 6px 0 12px;min-width:0}
+.h-ac-srow .ac-sbox input{font-size:15px}
+.h-ac-srow .btn.ac-adv-btn{height:44px;width:44px;padding:0;border-radius:14px;justify-content:center}
+.h-ac-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.h-ac-filters .ac-f{min-height:34px;padding:0 10px;font-size:13px}
+.h-ac-filters .ac-f select{font-size:13px}
+.h-ac-det-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.h-ac-det-wrap .ac-det{border-radius:12px}
 
 
 /* F11 (1.23.0): time clock */
@@ -4333,7 +4392,7 @@ window.RUNNER_STATION_WEB = true;
 window.RUNNER_WEB_POS = true;
 window.RUNNER_WEB_LIVE = true;
 var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.168", versionCode: 236, cloud: location.origin };
+window.RUNNER_STATION_META = { versionName: "1.28.169", versionCode: 237, cloud: location.origin };
 </script>
 <script src="runner-bridge-web.js"></script>
 <script src="live-gate.js"></script>
@@ -15073,7 +15132,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.168", versionCode: 236, cloud:
   else root.RunnerApi = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const DEVICE_PATH = /^\/v1\/device\/[a-z0-9/_-]+(\?[a-z0-9_=&.-]*)?$/i;   // build 66: simple query strings (order-numbers)
+  const DEVICE_PATH = /^\/v1\/device\/[a-z0-9/_%+-]+(\?[a-z0-9_=&.%:+-]*)?$/i;   // build 66: simple query strings (order-numbers)
   const fail = (message, status, code, body) => Object.assign(new Error(message), { status, code, body });
 
   function create(link) {
@@ -20269,9 +20328,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.168";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.169";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 236;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 237;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
@@ -20991,7 +21050,7 @@ function pruneOldClosedOrders(opts) {
   }
   const activeIds = new Set();
   if (S && S.cur && S.cur.orderId) activeIds.add(S.cur.orderId);
-  if (S && S.findSel) activeIds.add(S.findSel);
+  if (S && S.checks && S.checks.pinnedId) activeIds.add(S.checks.pinnedId);
   if (S && S.pay && S.pay.orderId) activeIds.add(S.pay.orderId);
   const prunedIds = new Set();
   for (let i = orders.length - 1; i >= 0; i--) {
@@ -21102,7 +21161,7 @@ const EMPS0 = [
 // Home-menu screens and the permissions an approval unlocks for that screen.
 const SCREEN_PERMS = {
   checksAll: ["VIEW_OTHERS"], kds: ["VIEW_KDS"], tipsAll: ["ADJUST_TIPS"], shifts: ["EDIT_TIME_ENTRIES", "VIEW_OTHER_SHIFTS"],
-  cash: ["CASH_DRAWER", "NO_SALE"], e86: ["QUICK_EDIT_86"], reports: ["REPORTS"], find: ["REOPEN_CHECK", "REFUND"],
+  cash: ["CASH_DRAWER", "NO_SALE"], e86: ["QUICK_EDIT_86"], reports: ["REPORTS"],
   transfer: ["TRANSFER"], batch: ["BATCH_CLOSE"], setup: ["DEVICE_SETUP"], hwtest: ["DEVICE_SETUP"], printers: ["DEVICE_SETUP"], roles: ["ROLES"], empMgr: ["EMP_MANAGE"],
 };
 
@@ -21437,8 +21496,8 @@ function seed() {
     settings: { primary: "tables", side: "left", cols: 4, timeout: 120, kdsStation: "expo", gated: "approve", shiftRequired: true, tipTol: 30, tabHold: 5000, catLayout: "v", theme: "dark", reqDot: false },
     sim: { outcome: "approve", offline: false }, queue: 0, lastSync: t, menuVersion: 12,
     modal: null, snack: null, form: {}, focus: null, pay: null, area: "main", floorSel: null, floorMode: null,
-    checks: { mine: true, status: "open" }, tips: { mine: true, unadj: true, sel: null, entry: "", row: {} },
-    shiftMenu: false, otherShifts: false, batch: null, batchClosed: false, hw: {}, findSel: null, xfer: [], reportsMine: false,
+    checks: { mine: true, status: "all", date: "24h", server: "all", payment: "any", pinnedId: null, hDetail: null, adv: null }, tips: { mine: true, unadj: true, sel: null, entry: "", row: {} },
+    shiftMenu: false, otherShifts: false, batch: null, batchClosed: false, hw: {}, xfer: [], reportsMine: false,
     nextNo: 44, lastTouch: t, manifested: {},   // v8d-3b: business date -> { id, at } of its last day.manifest
     lanRegistry: "",   // v9d: the hub's client registry (ids, gens, deny list; no secrets), for a takeover hub
     h: { zoom: {}, sheet: null, menu: false, notesOpen: false, splitMode: "seat" }, notes: [], banner: null, loyalty: LOYALTY_SEED(), gifts: [{ id: "G0", code: "RUNR-7K4Q", amount: 5000, balance: 2650, phone: "+16175550142", name: "Dana Whitfield", email: "dana@example.com", status: "active", at: m(1440), by: "maria", orderId: null, sent: true, history: [{ t: m(1440), kind: "sold", amount: 5000, orderNo: 41 }, { t: m(600), kind: "redeemed", amount: -2350, orderNo: 57 }] }], sms: { optIn: {}, suppressed: {}, log: [] },
@@ -22291,7 +22350,7 @@ function leaseReleaseAll() { HAUTH.release(null, HAUTH.dev(KIND), KIND); }
 function openOrder(id) { S.form.oq = ""; S.form.hq = ""; S.cur.mpage = 0;   // each check starts with a clear menu search on the first menu page (like the reference POS)
   const o = ord(id);
   if (!o) return;
-  if (!isOpen(o)) { S.findSel = o.id; go("find"); return; }
+  if (!isOpen(o)) { openClosedInChecks(o); return; }
   if (!inUseGate(leaseKey(o), leaseLabel(o), "openId", { id: o.id }, o.id)) return;
   { const was = S.cur.orderId && S.cur.orderId !== o.id && ord(S.cur.orderId); if (was && leaseKey(was) !== leaseKey(o)) leaseRelease(was); }
   go("order"); if (isHH) { S.h.menu = true; S.h.sheetIn = "open"; }   // 1.28: a check opens ready to ring in (menu up, live check above)
@@ -25712,7 +25771,7 @@ function rcptCustomer(o) {
   if (o.customer) return { phone: last10(o.customer.phone), email: o.customer.email || "", name: o.customer.name || "" };
   return null;
 }
-A("custOrder", ({ id }) => { const o = ord(id); if (!o) return; if (isOpen(o)) { openOrder(o.id); return; } S.findSel = o.id; S.form.fq = ""; go("find"); });
+A("custOrder", ({ id }) => { const o = ord(id); if (!o) return; if (isOpen(o)) { openOrder(o.id); return; } openClosedInChecks(o); });
 A("custAttach", ({ id }) => { run("loyaltyPick", { id }); });
 function custBody() {
   const q = (S.form.cq || "").toLowerCase(), qd = q.replace(/\D/g, ""), all = loyaltyList().slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -26575,7 +26634,6 @@ A("e86", ({ id, op, value, _ok }) => {
 A("reportsMine", ({ v }) => { S.reportsMine = v; });
 A("printReport", () => { S.modal = { type: "printReport" }; });
 A("printReportGo", () => { S.prints.push({ t: now(), id: uid("P"), dev: DEVKEY, what: "End of day report", sub: eodSub(), lines: eodPrintLines() }); S.modal = null; snack("End of day report printed."); });   // b169: the sections the store chose, in its order
-A("findSel", ({ id }) => { S.findSel = id; });
 A("reopen", ({ id, _ok, thenPay }) => {
   if (ord(id) && ord(id).cloudVoid) { snack("This order was voided in the back office and can't be reopened.", true); return; }   // batch-162
   if (!gate("REOPEN_CHECK", "Reopen a closed check", "reopen", thenPay ? { id, thenPay } : { id })) return;
@@ -27295,6 +27353,8 @@ const ICONS = {
   e86: "M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q54 0 104-17.5t92-50.5L228-676q-33 42-50.5 92T160-480q0 134 93 227t227 93Zm252-124q33-42 50.5-92T800-480q0-134-93-227t-227-93q-54 0-104 17.5T284-732l448 448Z",
   reports: "M680-160q-17 0-28.5-11.5T640-200v-200q0-17 11.5-28.5T680-440h80q17 0 28.5 11.5T800-400v200q0 17-11.5 28.5T760-160h-80Zm-240 0q-17 0-28.5-11.5T400-200v-560q0-17 11.5-28.5T440-800h80q17 0 28.5 11.5T560-760v560q0 17-11.5 28.5T520-160h-80Zm-240 0q-17 0-28.5-11.5T160-200v-360q0-17 11.5-28.5T200-600h80q17 0 28.5 11.5T320-560v360q0 17-11.5 28.5T280-160h-80Z",
   find: "M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z",
+  tune: "M440-120v-240h80v80h320v80H520v80h-80Zm-320-80v-80h240v80H120Zm160-160v-80H120v-80h160v-80h80v240h-80Zm160-80v-80h400v80H440Zm160-160v-240h80v80h160v80H680v80h-80Zm-480-80v-80h400v80H120Z",
+  undo: "M280-200v-80h284q63 0 109.5-40T720-420q0-60-46.5-100T564-560H312l104 104-56 56-200-200 200-200 56 56-104 104h252q97 0 166.5 63T800-420q0 94-69.5 157T564-200H280Z",
   transfer: "m233-280 76 76q12 12 11.5 28T308-148q-12 11-28 11.5T252-148L108-292q-6-6-8.5-13T97-320q0-8 2.5-15t8.5-13l144-144q11-11 27.5-11t28.5 11q12 12 12 28.5T308-435l-75 75h567q17 0 28.5 11.5T840-320q0 17-11.5 28.5T800-280H233Zm494-320H160q-17 0-28.5-11.5T120-640q0-17 11.5-28.5T160-680h567l-76-76q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l144 144q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L708-468q-11 11-27.5 11T652-468q-12-12-12-28.5t12-28.5l75-75Z",
   batch: "M160-120q-33 0-56.5-23.5T80-200v-560q0-33 23.5-56.5T160-840h640q33 0 56.5 23.5T880-760v560q0 33-23.5 56.5T800-120H160Zm0-80h640v-560H160v560Zm200-80q17 0 28.5-11.5T400-320q0-17-11.5-28.5T360-360H240q-17 0-28.5 11.5T200-320q0 17 11.5 28.5T240-280h120Zm222-193-29-29q-12-12-28-11.5T497-501q-11 12-11.5 28t11.5 28l57 57q12 12 28 12t28-12l142-142q12-12 12-28t-12-28q-12-12-28.5-12T695-586L582-473Zm-222 33q17 0 28.5-11.5T400-480q0-17-11.5-28.5T360-520H240q-17 0-28.5 11.5T200-480q0 17 11.5 28.5T240-440h120Zm0-160q17 0 28.5-11.5T400-640q0-17-11.5-28.5T360-680H240q-17 0-28.5 11.5T200-640q0 17 11.5 28.5T240-600h120ZM160-200v-560 560Z",
   roles: "M680-280q25 0 42.5-17.5T740-340q0-25-17.5-42.5T680-400q-25 0-42.5 17.5T620-340q0 25 17.5 42.5T680-280Zm0 120q31 0 57-14.5t42-38.5q-22-13-47-20t-52-7q-27 0-52 7t-47 20q16 24 42 38.5t57 14.5ZM480-874q8 0 14.5 1t13.5 4l240 90q23 9 37.5 29t14.5 45v125q0 17-11.5 28.5T760-540q-17 0-28.5-11.5T720-580v-124l-240-90-240 90v188q0 50 14.5 100t40 95q25.5 45 62 81t79.5 59q15 8 21.5 23t.5 30q-7 16-22.5 22t-30.5-2q-113-56-179-169t-66-239v-189q0-25 14.5-45t37.5-29l240-90q7-3 14-4t14-1ZM680-80q-83 0-141.5-58.5T480-280q0-83 58.5-141.5T680-480q83 0 141.5 58.5T880-280q0 83-58.5 141.5T680-80ZM480-494Z",
@@ -28877,27 +28937,98 @@ function kdsAllDay(active) {
    until it is settled. Nothing is deleted: older checks are still in Find closed check, the reports and the back office. */
 const AC_KEEP_MS = 24 * 3600000;
 const acClosedAt = o => +(o.closedAt || o.mt || o.opened || 0);
-const acKeep = o => isOpen(o) || now() - acClosedAt(o) < AC_KEEP_MS || (typeof lateEntries === "function" && o.checks.some(c => lateEntries(o, c).length > 0));
+const acPinned = o => !!(S.checks && S.checks.pinnedId && o.id === S.checks.pinnedId);
+const acKeep = o => isOpen(o) || acPinned(o) || now() - acClosedAt(o) < AC_KEEP_MS || (typeof lateEntries === "function" && o.checks.some(c => lateEntries(o, c).length > 0));
+function acDayStart(daysAgo) { const d = new Date(now()); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (daysAgo || 0)); return d.getTime(); }
+function acDateMatch(o, mode) {
+  if (acPinned(o)) return true;
+  if (!mode || mode === "24h") return acKeep(o);
+  const ts = +(o.opened || o.closedAt || o.mt || 0);
+  if (mode === "today") return ts >= acDayStart(0);
+  if (mode === "yesterday") return ts >= acDayStart(1) && ts < acDayStart(0);
+  return acKeep(o);
+}
+function acPayMatch(c, payFilter) {
+  if (!payFilter || payFilter === "any") return true;
+  const live = (c.payments || []).filter(p => !p.voided);
+  if (payFilter === "split") return live.length > 1;
+  if (payFilter === "card") return live.some(p => p.tender === "card" || /^card$/i.test(p.type || ""));
+  if (payFilter === "cash") return live.some(p => p.tender === "cash" || /^cash$/i.test(p.type || ""));
+  if (payFilter === "gift") return live.some(p => p.tender === "gift" || p.tender === "gift_card" || /gift/i.test(p.type || ""));
+  return true;
+}
+function acAmountCandidates(raw) {
+  const s = String(raw || "").trim().replace(/^\$/, "").replace(/,/g, "");
+  if (!/^\d{1,9}(\.\d{1,2})?$/.test(s)) return null;
+  const [d, c = ""] = s.split(".");
+  const cents = Number(d) * 100 + Number((c + "00").slice(0, 2));
+  if (/^\$/.test(String(raw || "").trim()) || s.includes(".")) return [cents];
+  return [...new Set([Number(s), Number(s) * 100])];
+}
+function acMatchesAmount(t, raw) {
+  const cands = acAmountCandidates(raw);
+  if (!cands) return false;
+  const vals = [t.total, t.balance, t.paid, (t.paid || 0) + (t.tips || 0)];
+  return cands.some(v => vals.includes(v));
+}
+function acMatchesQuery(o, c, t, rawQ) {
+  const q = String(rawQ || "").trim().toLowerCase();
+  if (!q) return true;
+  if (RunnerOrderNo.matches(o, q)) return true;
+  const qClean = q.replace(/^#/, "");
+  if (acMatchesAmount(t, q)) return true;
+  const fields = [
+    String(o.no || ""), String(o.ord || ""), o.table || "", o.tabName || "",
+    (o.customer && o.customer.name) || "", (checkCustomer(o) || {}).name || "",
+    (emp(o.server) || {}).name || "", o.server || "",
+    money(t.total), (t.total / 100).toFixed(2), money(t.balance),
+    ...(c.payments || []).flatMap(p => [p.last4 || "", p.brand || "", p.type || "", p.tender || ""])
+  ];
+  return fields.some(x => String(x).toLowerCase().includes(q) || (qClean && String(x).toLowerCase().includes(qClean)));
+}
+function openClosedInChecks(o) {
+  if (!o) return;
+  const c0 = (o.checks && o.checks[0]) || null;
+  S.checks.pinnedId = o.id;
+  S.checks.status = o.voided ? "void" : "closed";
+  if (c0) {
+    S.checks.sel = acKey(o, c0);
+    if (isHH) S.checks.hDetail = acKey(o, c0);
+  }
+  S.form.q = "";
+  go("checks");
+}
+function acServerOptions() {
+  const seen = new Map();
+  (S.emps || []).forEach(e => { if (e && !e.archived) seen.set(e.id, e.name); });
+  (S.orders || []).forEach(o => { if (o && o.server && !seen.has(o.server)) seen.set(o.server, (emp(o.server) || {}).name || o.server); });
+  return [...seen.entries()];
+}
 function checkRowsData() {
-  const q = (S.form.q || "").toLowerCase();
-  const st = ({ o, c }) => o.voided || !isOpen(o) ? "closed" : checkTotals(c).balance <= 0 && c.payments.some(p => !p.voided) ? "closed" : "open";
-  const all = S.orders.filter(o => !o.discarded && acKeep(o) && (!acMineOnly() || o.server === S.user)).flatMap(o => o.checks.map(c => ({ o, c })))
-    .filter(({ o, c }) => !q || RunnerOrderNo.matches(o, q) || [o.table || "", o.tabName || "", (checkCustomer(o) || {}).name || "", emp(o.server).name, ...c.payments.map(p => p.last4 || "")].some(s => s.toLowerCase().includes(q)));
-  const counts = { open: all.filter(r => st(r) === "open").length, closed: all.filter(r => st(r) === "closed").length, all: all.length };
-  const rows = all.filter(r => S.checks.status === "all" || st(r) === S.checks.status).sort((a, b) => b.o.opened - a.o.opened || a.c.no - b.c.no);
-  return { rows, counts, st };
+  const d = acData();
+  const st = ({ o, c }) => acStatus(o, c);
+  return { rows: d.rows, counts: d.counts, st, d };
 }
 function checkRowHtml({ o, c }, st) {
   const t = checkTotals(c), names = c.lines.filter(l => l.status !== "void").map(l => l.name), s = st({ o, c });
   const cu = checkCustomer(o);
-  return B(`<span class="li-m"><b>${esc(noLabel(o, o.checks.length > 1 ? c.no : 0))}${cu ? `<span class="li-cust" title="${esc(custTitle(cu))}"> · ${esc(cu.name)}</span>` : ""}</b><span>${esc(names.join(", ") || "No items")}</span><span>${hm(o.opened)} · ${esc(emp(o.server).name)}</span></span>
-    <span class="li-r"><b>${M(s === "open" ? t.balance : t.total)}</b>${payFlags(c.payments)}${histFlags(o, c)}${lateFlag(o, c)}${dueFlag(o)}${o.voided ? tag("Voided", "bad") : s === "open" ? tag("Open", "warn") : tag("Paid", "ok")}</span>`, "openCheck", { id: o.id, c: c.id }, "li");
+  const act = isOpen(o) ? "openCheck" : "hCheckDet";
+  const arg = isOpen(o) ? { id: o.id, c: c.id } : { k: acKey(o, c) };
+  return B(`<span class="li-m"><b>${esc(noLabel(o, o.checks.length > 1 ? c.no : 0))}${cu ? `<span class="li-cust" title="${esc(custTitle(cu))}"> · ${esc(cu.name)}</span>` : ""}</b><span>${esc(names.join(", ") || "No items")}</span><span>${hm(o.opened)} · ${esc((emp(o.server) || {}).name || o.server || "")}</span></span>
+    <span class="li-r"><b>${M(s === "open" ? t.balance : t.total)}</b>${payFlags(c.payments)}${storedListTag(o)}${histFlags(o, c)}${lateFlag(o, c)}${dueFlag(o)}${acTag(s)}</span>`, act, arg, "li");
 }
 function checksHeader() {
-  const { counts } = checkRowsData();
-  return `<div class="acf-tabs">${[["open", "Open"], ["closed", "Paid"], ["all", "All"]].map(([v, l]) => B(`${l} ${counts[v]}`, "checksFilter", { k: "status", v }, "acf-tab" + (S.checks.status === v ? " sel" : ""))).join("")}</div>
-    <div class="acf-own">${B("Mine", "checksFilter", { k: "mine", v: true }, "acf-chip" + (S.checks.mine ? " sel" : ""))}${B("Everyone", "checksFilter", { k: "mine", v: false }, "acf-chip" + (!S.checks.mine ? " sel" : ""))}</div>
-    <input class="field grow" style="min-width:160px" data-input="q" data-live="1" value="${esc(S.form.q || "")}" placeholder="Search order #, ref #, table, name, card">`;
+  const { counts, rows } = checkRowsData();
+  const q = S.form.q || "", dateV = S.checks.date || "24h", srvV = S.checks.server || "all", payV = S.checks.payment || "any";
+  const canOthers = can("VIEW_OTHERS") || S.checks.othersBy === S.user;
+  const dateSel = `<label class="ac-f${dateV !== "24h" ? " on" : ""}"><select data-act-change="acFilterSelect" data-did="date" aria-label="Date range">${[["24h", "Last 24 hours"], ["today", "Today"], ["yesterday", "Yesterday"]].map(([v, l]) => `<option value="${v}"${dateV === v ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
+  const srvSel = canOthers ? `<label class="ac-f${srvV !== "all" ? " on" : ""}"><select data-act-change="acFilterSelect" data-did="server" aria-label="Server"><option value="all"${srvV === "all" ? " selected" : ""}>Everyone</option>${acServerOptions().map(([id, n]) => `<option value="${esc(id)}"${srvV === id ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : "";
+  const paySel = `<label class="ac-f${payV !== "any" ? " on" : ""}"><select data-act-change="acFilterSelect" data-did="payment" aria-label="Payment type">${[["any", "Any payment"], ["card", "Card"], ["cash", "Cash"], ["gift", "Gift card"], ["split", "Split"]].map(([v, l]) => `<option value="${v}"${payV === v ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
+  const advOn = !!(S.checks.adv && S.checks.adv.open);
+  return `<div class="acf-tabs">${AC_TABS.map(([v, l]) => B(`${l} ${counts[v]}`, "checksFilter", { k: "status", v }, "acf-tab" + ((S.checks.status || "all") === v ? " sel" : ""))).join("")}</div>
+    <div class="h-ac-srow"><label class="ac-sbox">${ic("find", 18)}<input data-input="q" data-live="1" value="${esc(q)}" placeholder="Check #, table, last 4, amount">${q ? B(ic("close", 16), "acClearQ", {}, "ac-sx", { title: "Clear search" }) : ""}</label>${B(ic("tune", 20), "acAdvOpen", {}, "ac-adv-btn" + (advOn ? " on" : ""), { title: "Advanced search" })}</div>
+    <div class="h-ac-filters">${dateSel}${srvSel}${paySel}</div>
+    <div class="acf-own">${B("Mine", "checksFilter", { k: "mine", v: true }, "acf-chip" + (S.checks.mine ? " sel" : ""))}${B("Everyone", "checksFilter", { k: "mine", v: false }, "acf-chip" + (!S.checks.mine ? " sel" : ""))}<span class="ac-count">${rows.length} check${rows.length === 1 ? "" : "s"}</span></div>`;
 }
 
 /* ---------- dialogs ---------- */
@@ -28913,6 +29044,7 @@ function oiTaxHtml(md) {   // b184: tax checkboxes under the open item keypad; N
 function modalHtml() {
   const md = S.modal; if (!md) return "";
   if (md.type === "devStatus") return devStatusHtml(md);
+  if (md.type === "acReceipt") return acReceiptModalHtml(md);
   if (md.type === "qePrompt" || md.type === "qeEdit") return qeModalHtml(md);
   if (md.type === "qeGroup") return qgHtml(md);
   if (md.type === "textPay") return textPayHtml(md);
@@ -30217,7 +30349,19 @@ function hPay() {
 /* b165 (Tyler t870u #2): the handheld's All orders has Edit tip too: each check's card payments under its row, the same
    in-place number pad as the station (acTip: same permissions, manager approval, tip warning, hold limit, processor adjust). */
 const hCheckRow = (r, st) => { const tips = lateBlock(r.o, r.c) + acTipRows(r.o, r.c); return tips ? `<div class="h-ckr">${checkRowHtml(r, st)}${tips}</div>` : checkRowHtml(r, st); };
-function hChecks() { const { rows, st } = checkRowsData(); return hScreen(hTop("All orders", acMineOnly() ? "Mine" : "Everyone's", hOrderJump()), `<div class="col">${checksHeader()}</div><div class="h-card">${rows.map(r => hCheckRow(r, st)).join("") || emptyState("find", "No checks match", "Try another filter or search.")}</div>`); }
+function hChecks() {
+  const { rows, st } = checkRowsData();
+  const detKey = S.checks.hDetail;
+  if (detKey) {
+    const [oid, cid] = String(detKey).split("|"), o = S.orders.find(x => x.id === oid), c = o && o.checks.find(x => x.id === cid);
+    if (o && c) {
+      return hScreen(hTop(noLabel(o), acStatus(o, c) === "void" ? "Voided" : isOpen(o) ? "Open" : "Closed", hOrderJump()), `<div class="h-ac-det-bar">${B(`${ic("back", 18)} Back to All orders`, "hCheckDetClose", {}, "sm")}</div><div class="h-ac-det-wrap">${acDetails({ o, c })}</div>`) + acAdvHtml();
+    }
+    S.checks.hDetail = null;
+  }
+  const emptyMsg = S.form.q ? "No checks match your search in this range. Tap Advanced search to search any date range." : "Try another filter or tap Advanced search for older dates.";
+  return hScreen(hTop("All orders", acMineOnly() ? "Mine" : "Everyone's", hOrderJump()), `<div class="col">${checksHeader()}</div><div class="h-card">${rows.map(r => hCheckRow(r, st)).join("") || emptyState("find", "No checks match", emptyMsg)}</div>`) + acAdvHtml();
+}
 function hKds() {
   const k = S.kds, canBump = can("BUMP_KDS_TICKETS"), active = kdsActive();
   const body = k.allDay ? kdsAllDay(active) + (active.length ? `<div class="tickets">${active.map(t => kdsCard(t, false, canBump)).join("")}</div>` : "") : k.recent ? `<div class="tickets">${kdsRecent().map(t => kdsCard(t, true, canBump)).join("") || emptyState("kds", "Nothing fulfilled yet")}</div>`
@@ -30247,7 +30391,7 @@ function hOverlays() {
 var HSCREENS = { home: hHome, tables: hFloor, order: hOrder, split: hSplit, pay: hPay, checks: hChecks, kds: hKds,
   pending: hPage("Orders hub", () => hubSub(), pendingBody), tabs: hPage("Bar tabs", () => `${S.orders.filter(o => isOpen(o) && o.mode === "tab").length} open`, tabsBody),
   timeclock: hPage("Time clock", "", timeBody), shift: hPage("Shift review", "Closeout", shiftBody), tips: hPage("Tip adjust", () => S.batchClosed ? "Batch closed: tips are locked" : "Card payments today", tipsBody),
-  e86: hPage("86 / quick edit", "Reaches every device", e86Body), find: hPage("Find closed check", "Reopen, refund, reprint", findBody), transfer: hPage("Transfer checks", () => `${S.xfer.length} selected`, transferBody),
+  e86: hPage("86 / quick edit", "Reaches every device", e86Body), transfer: hPage("Transfer checks", () => `${S.xfer.length} selected`, transferBody),
   status: hPage("Device status", "This handheld", statusBody), settings: hPage("Device settings", "Changes apply right away", settingsBody), gifts: hPage("Gift cards", "Sell and text eGift cards", giftsBody),
   empMgr: hPage("Employee manager", () => `${empList().filter(e => !e.archived).length} active`, empMgrBody) };
 /* ===== Station screens (1920×1080 grid) and screen bodies shared with the handheld. ===== */
@@ -30290,14 +30434,14 @@ function homeSections() {
   const myTips = allPayments().filter(({ p }) => p.tender === "card" && !p.voided && !p.adjusted && p.by === S.user).length, gifts = S.gifts.filter(g => g.status === "active").length;
   return [
     ["Mode", [{ label: "Table service", sub: "Floor plan and tables", to: "tables", perm: "ORDER", icon: "table" }, { label: "Quick order", sub: "Counter or to-go check", to: "quick", perm: "ORDER", icon: "quick" },
-      { label: "All orders", sub: "Open checks, and closed in the last 24 hours", to: "allchecks", act: "openAllChecks", perm: "ORDER", icon: "checks" }, { label: "Bar tabs", sub: `${tabs} open`, to: "tabs", perm: "ORDER", icon: "tabs" },
+      { label: "All orders", sub: "Search, reopen, refund", to: "allchecks", act: "openAllChecks", perm: "ORDER", icon: "checks" }, { label: "Bar tabs", sub: `${tabs} open`, to: "tabs", perm: "ORDER", icon: "tabs" },
       { label: "Orders hub", sub: hubSub(), to: "pending", perm: "ORDER", icon: "clock" }, { label: "Kitchen display", sub: `${tix} ticket${tix === 1 ? "" : "s"} up`, to: "kds", perm: "VIEW_KDS", icon: "kds" },
       { label: "Gift cards", sub: `${gifts} active`, to: "gifts", perm: "GIFT_CARDS", icon: "gift" }, { label: "Customers", sub: `${loyaltyList().length} with rewards`, to: "customers", perm: "ORDER", icon: "users" }]],
     ["Shift", [{ label: "Time clock", sub: sh ? `In as ${sh.job} since ${hm(sh.in)}` : "Not clocked in", to: "timeclock", icon: "clock" }, { label: "Shift review", sub: "Closeout and report", to: "shift", icon: "shift" },
       { label: "Tip adjust", sub: `${myTips} waiting`, to: "tips", perm: "ADJUST_TIPS_OWN", icon: "tips" }]],
     ["Manager", [{ label: "Employee manager", sub: "Staff, PINs, roles, time", to: "empMgr", act: "empMgr", perm: "EMP_MANAGE", icon: "users" }, { label: "Employee shifts", sub: "Times, breaks, tips", to: "shifts", perm: "EDIT_TIME_ENTRIES", icon: "users" }, { label: "All tips", sub: "Every server", to: "tipsAll", perm: "ADJUST_TIPS", icon: "tips" },
       { label: "Cash drawers", sub: "Pay in, pay out, close", to: "cash", perm: "CASH_DRAWER", icon: "cash" }, { label: "86 / Quick edit", sub: "Out of stock and counts", to: "e86", perm: "QUICK_EDIT_86", icon: "e86" },
-      { label: "Reports", sub: "Sales, payments, labor", to: "reports", perm: "REPORTS", icon: "reports" }, { label: "Find closed check", sub: "Reopen, refund, reprint", to: "find", perm: "REOPEN_CHECK", icon: "find" },
+      { label: "Reports", sub: "Sales, payments, labor", to: "reports", perm: "REPORTS", icon: "reports" },
       { label: "Transfer checks", sub: "Change the server", to: "transfer", perm: "TRANSFER", icon: "transfer" }, { label: "Close out day", sub: "Checklist, then batch close", to: "batch", perm: "BATCH_CLOSE", icon: "batch" }]],
     ["Setup", [{ label: "Printer setup", sub: "Add, test, assign", to: "printers", perm: "DEVICE_SETUP", icon: "printer" },
       { label: "Status page", sub: "Network, printers, queues", to: "status", icon: "status" }]],
@@ -30829,43 +30973,53 @@ function payScreen() {
 }
 
 /* ---------- lists (bodies shared with the handheld) ---------- */
-function checksScreen() {   // v1.19 bug 3: the reference POS All checks / Payment Terminal (handheld hChecks keeps the old helpers)
+function checksScreen() {   // v1.19 bug 3: All orders (replaces Find closed check with full search, filters, closed-check actions & Advanced Search)
   if (S.checks.viewFor !== S.user) { S.checks.viewFor = S.user; S.checks.view = (S.settings.acView || {})[S.user] || "cards"; }   // parity note: view choice is per passcode
-  const d = acData(), r = d.rows.find(x => acKey(x.o, x.c) === S.checks.sel) || d.rows[0] || null; S.checks.sel = r ? acKey(r.o, r.c) : null;
-  const grouped = () => AC_TABS.map(([g, l]) => { const rs = d.rows.filter(x => acTab(x) === g); return rs.length ? `<div class="ac-grp">${l} · ${rs.length}</div><div class="ac-cards">${rs.map(acCard).join("")}</div>` : ""; }).join("");
-  const list = !d.rows.length ? emptyState("find", d.q ? "No checks match" : "No checks here", d.q ? "Search covers open checks and checks closed in the last 24 hours. Older ones are in Find closed check." : d.tab === "closed" ? "Checks closed or voided in the last 24 hours show here. Older ones are in Find closed check and the back office reports." : "Try another tab or clear the filters.")
-    : S.checks.view === "table" ? acTable(d.rows) : d.q ? grouped() : `<div class="ac-cards">${d.rows.map(acCard).join("")}</div>`;
-  const keepNote = d.tab === "closed" && !d.q && d.rows.length ? `<div class="ac-keep muted small">Checks closed or voided in the last 24 hours. Older ones are in Find closed check and the back office reports.</div>` : "";
+  const d = acData();
+  let r = d.rows.find(x => acKey(x.o, x.c) === S.checks.sel) || null;
+  if (!r && S.checks.sel) {
+    const [oid, cid] = String(S.checks.sel).split("|"), po = S.orders.find(x => x.id === oid), pc = po && po.checks.find(x => x.id === cid);
+    if (po && pc && acPinned(po)) r = { o: po, c: pc, s: acStatus(po, pc), t: checkTotals(pc) };
+  }
+  if (!r) r = d.rows[0] || null;
+  S.checks.sel = r ? acKey(r.o, r.c) : null;
+  const list = !d.rows.length ? emptyState("find", d.q ? "No checks match" : "No checks here", d.q ? "Search covers open checks and checks closed in the last 24 hours. Use Advanced search for older dates." : (d.tab === "closed" || d.tab === "void") ? "Checks closed or voided in the last 24 hours show here. Use Advanced search to search any date range." : "Try another tab, clear the filters, or use Advanced search.")
+    : S.checks.view === "table" ? acTable(d.rows) : `<div class="ac-cards">${d.rows.map(acCard).join("")}</div>`;
+  const keepNote = (d.tab === "closed" || d.tab === "void") && !d.q && (S.checks.date || "24h") === "24h" && d.rows.length ? `<div class="ac-keep muted small">Showing checks closed or voided in the last 24 hours. Use Advanced search to pull any date range.</div>` : "";
   // b4 #2 (Tyler): same header bar as Table service / the order screen: All tables + New order, same size, spacing and fonts (the absolute chrome-r "wide"); title stays on the left
-  return stateBanners() + `<div class="pbody ac-pb">${chromeRight(can("ORDER") ? actBtn("All tables", "table", "open", { to: "tables" }) + actBtn("New order", "plus", "open", { to: "quick" }) : "", "wide")}<div class="chrome ac-chrome"><div class="chrome-l">${backBtn()}<div class="chrome-t"><b>All orders</b><span>${acMineOnly() ? "My checks" : "Everyone's"}</span></div></div></div>` + `<div class="body ac"><div class="ac-left">${S.checks.panel ? acPanelHtml() : acDetails(r)}</div><div class="ac-main">${acHeader(d)}<div class="ac-list">${list}${keepNote}</div></div></div></div>`;
+  return stateBanners() + `<div class="pbody ac-pb">${chromeRight(can("ORDER") ? actBtn("All tables", "table", "open", { to: "tables" }) + actBtn("New order", "plus", "open", { to: "quick" }) : "", "wide")}<div class="chrome ac-chrome"><div class="chrome-l">${backBtn()}<div class="chrome-t"><b>All orders</b><span>${acMineOnly() ? "My checks" : "Everyone's"}</span></div></div></div>` + `<div class="body ac"><div class="ac-left">${S.checks.panel ? acPanelHtml() : acDetails(r)}</div><div class="ac-main">${acHeader(d)}<div class="ac-list">${list}${keepNote}</div></div></div>${acAdvHtml()}</div>`;
 }
-/* ===== v1.19 bug 3: All checks (the reference POS Payment Terminal) ===== */
-const AC_TABS = [["open", "Open"], ["paid", "Paid"], ["closed", "Closed"]];
+/* ===== All orders: tabs, search, quick filters, closed-check actions, Advanced Search ===== */
+const AC_TABS = [["all", "All"], ["open", "Open"], ["paid", "Paid"], ["closed", "Closed"], ["void", "Voided"]];
 const AC_SORTS = [["recent", "Most recent"], ["oldest", "Oldest"], ["no", "Check number"], ["table", "Table number"], ["due", "Amount due"], ["total", "Dollar amount"], ["tab", "Tab name"]];
 const acKey = (o, c) => o.id + "|" + c.id;
 const acTag = s => s === "void" ? tag("Voided", "bad") : s === "open" ? tag("Open", "warn") : s === "paid" ? tag("Paid", "ok") : tag("Closed", "");
 const acLabel = (o, c) => { const b = noLabel(o, o.checks.length > 1 ? c.no : 0), l = o.tabName && !b.includes(o.tabName) ? `${b} · ${o.tabName}` : b, cu = checkCustomer(o); return cu && !l.includes(cu.name) ? `${l} · ${cu.name}` : l; };   // + the customer on the check   // noLabel already names the table
-const acTab = r => r.s === "void" ? "closed" : r.s;
-function acStatus(o, c) {   // Open: balance still due · Paid: fully paid, order not closed yet · Closed: order closed
+const acTab = r => r.s;
+function acStatus(o, c) {   // Open: balance still due · Paid: fully paid, order not closed yet · Closed: order closed · Void: voided
   if (o.voided) return "void";
   if (!isOpen(o)) return "closed";
   return checkTotals(c).balance <= 0 && c.payments.some(p => !p.voided) ? "paid" : "open";
 }
 function acData() {
-  const q = (S.form.q || "").trim().toLowerCase(), tab = AC_TABS.some(([v]) => v === S.checks.status) ? S.checks.status : "open";
-  const all = S.orders.filter(o => !o.discarded && acKeep(o) && (!acMineOnly() || o.server === S.user)).flatMap(o => o.checks.map(c => ({ o, c, s: acStatus(o, c), t: checkTotals(c) })));
-  const counts = { open: 0, paid: 0, closed: 0 }; all.forEach(r => counts[acTab(r)]++);
-  const hit = r => RunnerOrderNo.matches(r.o, q) || [r.o.table || "", r.o.tabName || "", (r.o.customer && r.o.customer.name) || "", (checkCustomer(r.o) || {}).name || "", (emp(r.o.server) || {}).name || "", ...r.c.payments.map(p => p.last4 || "")].some(x => String(x).toLowerCase().includes(q));
+  const q = (S.form.q || "").trim().toLowerCase(), tab = AC_TABS.some(([v]) => v === S.checks.status) ? S.checks.status : "all";
+  const dateV = S.checks.date || "24h", srvV = S.checks.server || "all", payV = S.checks.payment || "any";
+  const base = S.orders.filter(o => !o.discarded && acDateMatch(o, dateV) && (!acMineOnly() || o.server === S.user) && (srvV === "all" || o.server === srvV))
+    .flatMap(o => o.checks.map(c => ({ o, c, s: acStatus(o, c), t: checkTotals(c) })))
+    .filter(r => acPayMatch(r.c, payV));
+  const counts = { all: base.length, open: 0, paid: 0, closed: 0, void: 0 };
+  base.forEach(r => { if (counts[r.s] !== undefined) counts[r.s]++; });
   const by = { oldest: (a, b) => a.o.opened - b.o.opened, no: (a, b) => a.o.no - b.o.no,
     table: (a, b) => (!a.o.table - !b.o.table) || String(a.o.table).localeCompare(String(b.o.table), undefined, { numeric: true }),
     due: (a, b) => b.t.balance - a.t.balance, total: (a, b) => b.t.total - a.t.total,
     tab: (a, b) => (!a.o.tabName - !b.o.tabName) || String(a.o.tabName).localeCompare(String(b.o.tabName)) }[S.checks.sort] || ((a, b) => b.o.opened - a.o.opened);
-  return { rows: all.filter(r => q ? hit(r) : acTab(r) === tab).sort((a, b) => by(a, b) || a.c.no - b.c.no), counts, tab, q };
+  const filtered = base.filter(r => (tab === "all" || r.s === tab) && (!q || acMatchesQuery(r.o, r.c, r.t, q)));
+  return { rows: filtered.sort((a, b) => by(a, b) || a.c.no - b.c.no), counts, tab, q };
 }
 function acCard({ o, c, s, t }) {   // two-column view: label + status, two rows of items, start time · server, amount
   const k = acKey(o, c), sel = S.checks.sel === k, names = c.lines.filter(l => l.status !== "void").map(l => (l.qty > 1 ? l.qty + " " : "") + l.name);
   return `<button type="button" class="ac-card${o.server === S.user ? " mine" : ""}${sel ? " sel" : ""}" aria-pressed="${sel}" data-act="acTap" data-arg='${JSON.stringify({ k })}'>
-    <span class="ac-t"><b>${esc(acLabel(o, c))}</b>${payFlags(c.payments)}${histFlags(o, c)}${lateFlag(o, c)}${dueFlag(o)}${acTag(s)}${onlineAcTag(o)}</span><span class="ac-items">${esc(names.join(", "))}</span>
+    <span class="ac-t"><b>${esc(acLabel(o, c))}</b>${payFlags(c.payments)}${storedListTag(o)}${histFlags(o, c)}${lateFlag(o, c)}${dueFlag(o)}${acTag(s)}${onlineAcTag(o)}</span><span class="ac-items">${esc(names.join(", "))}</span>
     <span class="ac-f"><span>${hm(o.opened)} · ${esc(firstName(o.server))}</span>${s !== "open" ? acTipHtml(t) : ""}<b>${M(s === "open" ? t.balance : t.total)}</b></span></button>`;
 }
 function acTable(rows) {   // the reference POS Table View: Check, Type, Source, Guest/Tab, Items, Due, Paid, Status
@@ -30893,14 +31047,41 @@ A("lateResolve", ({ id, _ok }) => {   // b171: the payer settles; the next floor
   if (!can("APPROVE") && !_ok && !gate("APPROVE", `Mark the items added after close on #${o.no} settled`, "lateResolve", { id })) return;
   o.lateResolvedAt = storeClockNow(); logO(o, `Items added after close marked settled${_ok && _ok !== true ? ` (approved by ${firstName(_ok)})` : ""}`); snack(`#${o.no}: added after close marked settled.`);
 });
-function acDetails(r) {   // parity note: Check details always visible on the left
+function acPayRowsHtml(o, c) {
+  const pays = (c.payments || []).filter(p => !p.voided);
+  if (!pays.length) return "";
+  const canTip = can("ADJUST_TIPS_OWN") || can("ADJUST_TIPS");
+  return `<div class="ac-pay-sec"><div class="ac-pay-hd">Payments</div>${pays.map(p => {
+    const isCard = p.tender === "card" || /^card$/i.test(p.type || "");
+    const why = isCard ? acTipBlock(o, p) : null;
+    const st = S.tips.row[p.id];
+    const tipAct = isCard && canTip ? (why ? `<span class="ac-tip-why">${esc(why)}</span>` : st === "saving" ? tag("Saving…", "warn") : st === "error" ? B("Retry", "tipAdjSave", { id: p.id }, "sm danger") : B(p.tip ? "Edit tip" : "Add tip", "acTip", { pid: p.id }, "sm")) : "";
+    const left = (p.amount || 0) + (p.tip || 0) - Math.max(0, p.refunded || 0);
+    const refAct = left > 0 ? B(p.refunded ? "Refund more" : "Refund", "refund", { id: o.id, pid: p.id }, "sm danger") : "";
+    const label = isCard ? `${esc(p.brand || p.type || "Card")}${p.last4 ? " " + esc(p.last4) : ""}` : esc(p.type || p.tender || "Payment");
+    const subParts = [];
+    if (p.tip) subParts.push(`Tip ${money(p.tip)}${p.adjusted ? " · adjusted" : ""}`);
+    else if (isCard) subParts.push("No tip");
+    if (p.refunded) subParts.push(`Refunded ${money(p.refunded)}`);
+    return `<div class="ac-pay-row"${isCard ? ` data-ac-tip="${esc(p.id)}"` : ""}><span class="ac-pm">${label} · ${money(p.amount)}${payOfflineHtml(p)}${subParts.length ? `<small>${esc(subParts.join(" · "))}</small>` : ""}</span>${tipAct}${refAct}</div>`;
+  }).join("")}</div>`;
+}
+function acDetails(r) {   // parity note: Check details always visible on the left (and in Handheld detail view)
   if (!r) return `<div class="ac-det ac-det-empty"><p>Select a check to see its details.</p></div>`;
-  const { o, c } = r, s = acStatus(o, c), t = checkTotals(c), ls = c.lines.filter(l => l.status !== "void"), kv = (k, v) => `<div class="kv"><span>${k}</span>${M(v)}</div>`;
-  return `<div class="ac-det"><div class="ac-dh"><b>${esc(acLabel(o, c))}</b>${lateFlag(o, c)}${acTag(s)}${onlineAcTag(o)}<div class="ac-ds">${esc((emp(o.server) || {}).name || "")}${o.guests ? ` · ${o.guests} guest${o.guests > 1 ? "s" : ""}` : ""} · opened ${hm(o.opened)}</div></div>${pickupHelpHtml(o)}${pickupFlagActs(o)}
-    <div class="ac-dl">${ls.map(l => `<div class="ac-dli"><span>${l.qty}</span><span>${esc(lineName(l))}${l.addedAfterClose && lateEntries(o, c).some(e => e.id === l.id) ? ` ${tag("Added after close", "warn late")}` : ""}${l.mods.length ? `<small>${esc(l.mods.map(m => m.name).join(", "))}</small>` : ""}</span><span>${money(lineGross(l))}</span></div>`).join("") || `<p class="ac-ds" style="padding:8px 16px">No items</p>`}</div>
+  const { o, c } = r, s = acStatus(o, c), t = checkTotals(c), ls = c.lines || [], kv = (k, v) => `<div class="kv"><span>${k}</span>${M(v)}</div>`;
+  const live = isOpen(o);
+  const meta = `${esc((emp(o.server) || {}).name || o.server || "")}${o.guests ? ` · ${o.guests} guest${o.guests > 1 ? "s" : ""}` : ""} · opened ${hm(o.opened)}${!live && o.closedAt ? ` · closed ${hm(o.closedAt)}` : ""}`;
+  const heldNote = (o.held || []).length && !o.voided ? `<p class="warn-note" style="margin:6px 16px" data-held="${o.held.length}">${o.held.length} item${o.held.length === 1 ? " was" : "s were"} added on another device after this check was paid. They are not charged. Reopen the check to charge them.</p>` : "";
+  const acts = live
+    ? `<div class="ac-da">${B("Open", "acOpen", {}, "primary lg")}${s === "open" && t.balance > 0 ? B(`Pay ${M(t.balance)}`, "acPay", {}, "lg") : B("View receipt", "acViewReceipt", { id: o.id, cid: c.id }, "lg")}</div>`
+    : o.voided
+      ? `<div class="ac-da">${B(`${ic("printer", 18)} Reprint receipt`, "reprint", { id: o.id }, "lg")}${B("View receipt", "acViewReceipt", { id: o.id, cid: c.id }, "lg")}</div>`
+      : `<div class="ac-da ac-da-col"><div class="ac-da-r">${B(`${ic("printer", 18)} Reprint receipt`, "reprint", { id: o.id }, "lg")}${B(`${ic("undo", 18)} Reopen check`, "reopen", { id: o.id }, "primary lg")}</div><div class="ac-da-r">${B("View receipt", "acViewReceipt", { id: o.id, cid: c.id }, "lg")}</div></div>`;
+  return `<div class="ac-det"><div class="ac-dh"><b>${esc(acLabel(o, c))}</b>${lateFlag(o, c)}${acTag(s)}${onlineAcTag(o)}${pickupFlagHtml(o)}<div class="ac-ds">${meta}</div></div>${pickupHelpHtml(o)}${pickupFlagActs(o)}
+    <div class="ac-dl">${ls.map(l => `<div class="ac-dli${l.status === "void" ? " voided" : ""}"><span>${l.qty}</span><span>${esc(lineName(l))}${l.status === "void" ? " (void)" : ""}${l.addedAfterClose && lateEntries(o, c).some(e => e.id === l.id) ? ` ${tag("Added after close", "warn late")}` : ""}${l.mods && l.mods.length ? `<small>${esc(l.mods.map(m => m.name).join(", "))}</small>` : ""}</span><span>${money(lineGross(l))}</span></div>`).join("") || `<p class="ac-ds" style="padding:8px 16px">No items</p>`}</div>
     <div class="ac-dt">${kv("Subtotal", t.sub)}${t.disc ? kv("Discounts", -t.disc) : ""}${svcRows(t, kv, "pre")}${kv(taxLbl(t, "Tax"), t.tax)}${svcRows(t, kv, "post")}${kv("Total", t.total)}${s !== "open" || t.tips ? kv("Tip", t.tips || 0) : ""}${t.paid ? kv("Paid", t.paid + (t.tips || 0)) : ""}${s === "open" ? kv("Balance due", t.balance) : ""}</div>
-    ${paidTwiceAlert(o)}${lateBlock(o, c)}${acTipRows(o, c)}${storedPayBanner(c.payments)}${declineAlert(c.payments)}${histHtml(o)}
-    <div class="ac-da">${B("Open", "acOpen", {}, "primary lg")}${s === "open" && t.balance > 0 ? B(`Pay ${M(t.balance)}`, "acPay", {}, "lg") : ""}</div></div>`;
+    ${paidTwiceAlert(o)}${lateBlock(o, c)}${storedPayBanner(c.payments)}${declineAlert(c.payments)}${acPayRowsHtml(o, c)}${histHtml(o)}${heldNote}
+    ${acts}</div>`;
 }
 /* batch-161 (Tyler t835u): the tip on every paid and closed check in All orders, and Edit tip on each card payment. Edit tip opens
    the Tip adjust editor for that payment, so the same permissions (ADJUST_TIPS_OWN / ADJUST_TIPS with a manager), the card's
@@ -30944,29 +31125,308 @@ function acPanelHtml() {   // parity note: the sort and filter panel opens on th
     <span class="grow"></span><div class="ac-da">${B("Done", "acPanel", {}, "primary lg")}</div></div>`;
 }
 function acHeader(d) {
-  const sortL = (AC_SORTS.find(([v]) => v === S.checks.sort) || AC_SORTS[0])[1], srch = S.checks.search || d.q;
-  const mineX = can("VIEW_OTHERS") || S.checks.othersBy === S.user, sortX = !!S.checks.sort && S.checks.sort !== "recent";   // v1.20 bug 14
+  const sortL = (AC_SORTS.find(([v]) => v === S.checks.sort) || AC_SORTS[0])[1];
+  const dateV = S.checks.date || "24h", srvV = S.checks.server || "all", payV = S.checks.payment || "any";
+  const mineX = can("VIEW_OTHERS") || S.checks.othersBy === S.user;
+  const sortX = (!!S.checks.sort && S.checks.sort !== "recent") || dateV !== "24h" || srvV !== "all" || payV !== "any" || !!d.q;   // v1.20 bug 14
   const mineOn = acMineOnly();
   // b205: keep My checks visible when it can be toggled, so clearing the chip can be turned back on
   const mineChip = mineX
     ? B(mineOn ? `My checks ${ic("close", 14)}` : "My checks", "checksFilter", { k: "mine", v: !mineOn }, "ac-chip" + (mineOn ? " sel" : ""))
     : (mineOn ? `<span class="ac-chip-fixed">My checks</span>` : "");
-  const chips = mineChip
+  const dateSel = `<label class="ac-f${dateV !== "24h" ? " on" : ""}"><span class="ac-fl">Date</span><select data-act-change="acFilterSelect" data-did="date" aria-label="Date range">${[["24h", "Last 24 hours"], ["today", "Today"], ["yesterday", "Yesterday"]].map(([v, l]) => `<option value="${v}"${dateV === v ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
+  const srvSel = mineX ? `<label class="ac-f${srvV !== "all" ? " on" : ""}"><span class="ac-fl">Server</span><select data-act-change="acFilterSelect" data-did="server" aria-label="Server"><option value="all"${srvV === "all" ? " selected" : ""}>Everyone</option>${acServerOptions().map(([id, n]) => `<option value="${esc(id)}"${srvV === id ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : "";
+  const paySel = `<label class="ac-f${payV !== "any" ? " on" : ""}"><span class="ac-fl">Payment</span><select data-act-change="acFilterSelect" data-did="payment" aria-label="Payment type">${[["any", "Any"], ["card", "Card"], ["cash", "Cash"], ["gift", "Gift card"], ["split", "Split"]].map(([v, l]) => `<option value="${v}"${payV === v ? " selected" : ""}>${l}</option>`).join("")}</select></label>`;
+  const chips = dateSel + srvSel + paySel + mineChip
     + (S.checks.sort && S.checks.sort !== "recent" ? B(`${esc(sortL)} ${ic("close", 14)}`, "acSort", { v: "recent" }, "ac-chip") : "");
-  return `<div class="ac-hd"><div class="fl-track ac-tabs">${AC_TABS.map(([v, l]) => B(`${l} ${d.counts[v]}`, "checksFilter", { k: "status", v }, "fl-seg" + (!d.q && d.tab === v ? " sel" : ""))).join("")}</div>
-    ${srch ? `<input class="field ac-q" data-input="q" data-live="1" value="${esc(S.form.q || "")}" placeholder="Name, table, order #, ref #, server or card">` : `<span class="grow"></span>`}
-    ${B(ic(srch ? "close" : "lookup", 22), "acSearch", {}, "fl-round", { title: srch ? "Close search" : "Search all orders" })}${B(ic("list", 22), "acPanel", {}, "fl-round" + (S.checks.panel ? " on" : ""), { title: "Sort and filter" })}${B(S.checks.view === "table" ? "Card view" : "Table view", "acView", {}, "ac-vt")}</div>
-    ${chips ? `<div class="ac-chips">${chips}${(mineX && mineOn) || sortX ? B(`Clear ${ic("close", 14)}`, "acClear", {}, "ac-chip ac-clear") : ""}</div>` : ""}`;
+  const advOn = !!(S.checks.adv && S.checks.adv.open);
+  const q = S.form.q || "";
+  return `<div class="ac-hd"><div class="fl-track ac-tabs">${AC_TABS.map(([v, l]) => B(`${l} ${d.counts[v]}`, "checksFilter", { k: "status", v }, "fl-seg" + (d.tab === v ? " sel" : ""))).join("")}</div>
+    <span class="grow"></span>
+    ${B(ic("list", 22), "acPanel", {}, "fl-round" + (S.checks.panel ? " on" : ""), { title: "Sort and filter" })}${B(S.checks.view === "table" ? "Card view" : "Table view", "acView", {}, "ac-vt")}</div>
+    <div class="ac-srow"><label class="ac-sbox">${ic("find", 20)}<input data-input="q" data-live="1" value="${esc(q)}" placeholder="Search check #, order #, table, tab, guest, server, card last 4, or amount">${q ? B(ic("close", 18), "acClearQ", {}, "ac-sx", { title: "Clear search" }) : ""}</label>${B(`${ic("tune", 18)} Advanced search`, "acAdvOpen", {}, "ac-adv-btn" + (advOn ? " on" : ""))}</div>
+    <div class="ac-chips">${chips}${(mineX && mineOn) || sortX ? B(`Clear ${ic("close", 14)}`, "acClear", {}, "ac-chip ac-clear") : ""}<span class="ac-count">${d.rows.length} check${d.rows.length === 1 ? "" : "s"}</span></div>`;
 }
 const acRow = () => { const [oid, cid] = String(S.checks.sel || "").split("|"), o = S.orders.find(x => x.id === oid), c = o && o.checks.find(x => x.id === cid); return c ? { o, c } : null; };
-A("acTap", ({ k }) => { const dbl = S.checks.sel === k && now() - (S.checks.tapAt || 0) < 450; S.checks.tapAt = dbl ? 0 : now(); S.checks.sel = k; S.checks.panel = false; if (dbl) run("acOpen"); });   // parity note: tap selects, double tap opens
+A("acTap", ({ k }) => { const dbl = S.checks.sel === k && now() - (S.checks.tapAt || 0) < 450; S.checks.tapAt = dbl ? 0 : now(); S.checks.sel = k; S.checks.panel = false; if (dbl) { const r = acRow(); if (r && isOpen(r.o)) run("acOpen"); } });   // parity note: tap selects, double tap opens open checks
 A("acOpen", () => { const r = acRow(); if (r) run("openCheck", { id: r.o.id, c: r.c.id }); });
 A("acPay", () => { const r = acRow(); if (!r) return; run("openCheck", { id: r.o.id, c: r.c.id }); if (S.screen === "order") run("pay"); });
 A("acSearch", () => { S.checks.search = !(S.checks.search || S.form.q); if (!S.checks.search) S.form.q = ""; });
+A("acClearQ", () => { S.form.q = ""; });
+A("acFilterSelect", ({ did, value }) => {
+  if (did === "date") S.checks.date = value || "24h";
+  else if (did === "server") { S.checks.server = value || "all"; if (value && value !== "all" && S.checks.mine) S.checks.mine = false; }
+  else if (did === "payment") S.checks.payment = value || "any";
+});
 A("acPanel", () => { S.checks.panel = !S.checks.panel; });
 A("acSort", ({ v }) => { S.checks.sort = v; });
-A("acClear", () => { S.checks.sort = "recent"; if (S.checks.mine && (can("VIEW_OTHERS") || S.checks.othersBy === S.user)) S.checks.mine = false; });   // v1.20 bug 14: Clear never asks for a manager
+A("acClear", () => { S.checks.sort = "recent"; S.checks.date = "24h"; S.checks.server = "all"; S.checks.payment = "any"; S.form.q = ""; if (S.checks.mine && (can("VIEW_OTHERS") || S.checks.othersBy === S.user)) S.checks.mine = false; });   // v1.20 bug 14: Clear never asks for a manager
 A("acView", () => { S.checks.view = S.checks.view === "table" ? "cards" : "table"; (S.settings.acView || (S.settings.acView = {}))[S.user] = S.checks.view; saveDevSettings(); });
+A("hCheckDet", ({ k }) => { S.checks.hDetail = k; S.checks.sel = k; });
+A("hCheckDetClose", () => { S.checks.hDetail = null; });
+A("acViewReceipt", ({ id, cid }) => {
+  const o = ord(id); if (!o) return;
+  const c = (cid && o.checks.find(x => x.id === cid)) || o.checks[0]; if (!c) return;
+  S.modal = { type: "acReceipt", id: o.id, cid: c.id };
+});
+function acReceiptModalHtml(md) {
+  const o = ord(md.id), c = o && (o.checks.find(x => x.id === md.cid) || o.checks[0]);
+  if (!o || !c) return "";
+  const pays = (c.payments || []).filter(p => !p.voided);
+  const payHtml = pays.length ? `<div style="margin-top:10px;border-top:1px dashed #999;padding-top:8px">${pays.map(p => `<div class="kv"><span>${esc(p.brand || p.type || p.tender || "Payment")}${p.last4 ? " " + esc(p.last4) : ""}</span><span>${money(p.amount)}${p.tip ? " + " + money(p.tip) + " tip" : ""}</span></div>${p.refunded ? `<div class="kv small"><span>Refunded</span><span>-${money(p.refunded)}</span></div>` : ""}`).join("")}</div>` : "";
+  return `<div class="scrim"><div class="modal" role="dialog" aria-label="Receipt"><div class="modal-hd"><h2>Receipt · ${esc(noLabel(o))}</h2>${B(ic("close", 20), "modalClose", {}, "ghost icon", { title: "Close", back: true })}</div><div style="max-height:60vh;overflow:auto">${paperCheck(o, c)}${payHtml}</div><div class="acts">${B("Close", "modalClose", {}, "lg", { back: true })}${B(`${ic("printer", 18)} Reprint receipt`, "reprint", { id: o.id }, "primary lg")}</div></div></div>`;
+}
+/* ===== Manual Advanced Search (any date range via Runner Cloud, with 14-day offline local fallback) ===== */
+function acYmd(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function acPresetRange(preset) {
+  const today = acYmd(now()), yest = acYmd(acDayStart(1));
+  if (preset === "today") return { from: today, to: today };
+  if (preset === "yesterday") return { from: yest, to: yest };
+  if (preset === "7d") return { from: acYmd(acDayStart(6)), to: today };
+  if (preset === "30d") return { from: acYmd(acDayStart(29)), to: today };
+  return null;
+}
+function acAdvEnsure() {
+  if (!S.checks.adv) {
+    const r = acPresetRange("30d");
+    S.checks.adv = { open: false, preset: "30d", from: r.from, to: r.to, q: "", status: "all", server: "all", payment: "any", amount: "", loading: false, loadingMore: false, err: "", offline: false, searched: false, items: [], nextCursor: null };
+  }
+  return S.checks.adv;
+}
+function acAdvIsCloudReady() {
+  if (S.sim && (S.sim.offline || S.sim.lan)) return false;
+  if (typeof window !== "undefined" && typeof window.__RP_ADV_API === "function") return true;
+  try {
+    const info = window.RP_SYNC && window.RP_SYNC.info && window.RP_SYNC.info();
+    return !!(info && info.cloud && info.cloud.paired && info.cloud.status !== "Offline");
+  } catch (e) { return false; }
+}
+function acAdvCall(method, path) {
+  if (typeof window !== "undefined" && typeof window.__RP_ADV_API === "function") return Promise.resolve(window.__RP_ADV_API(method, path));
+  return linkApi(method, path);
+}
+function acAdvLocalSearch(adv, offset) {
+  const fromMs = adv.from ? new Date(adv.from + "T00:00:00").getTime() : 0;
+  const toMs = adv.to ? new Date(adv.to + "T23:59:59.999").getTime() : Number.MAX_SAFE_INTEGER;
+  const mineOnly = !can("VIEW_OTHERS") && S.checks.othersBy !== S.user;
+  const srvFilter = mineOnly ? S.user : (adv.server || "all");
+  const stMap = { voided: "void" };
+  const wantSt = stMap[adv.status] || adv.status || "all";
+  const all = S.orders.filter(o => {
+    if (o.discarded) return false;
+    const ts = +(o.opened || o.closedAt || o.mt || 0);
+    if (ts < fromMs || ts > toMs) return false;
+    if (srvFilter !== "all" && o.server !== srvFilter) return false;
+    return true;
+  }).flatMap(o => o.checks.map(c => ({ o, c, s: acStatus(o, c), t: checkTotals(c) }))).filter(r => {
+    if (wantSt !== "all" && r.s !== wantSt) return false;
+    if (!acPayMatch(r.c, adv.payment)) return false;
+    if (adv.amount && !acMatchesAmount(r.t, adv.amount)) return false;
+    if (adv.q && !acMatchesQuery(r.o, r.c, r.t, adv.q)) return false;
+    return true;
+  }).sort((a, b) => (+(b.o.closedAt || b.o.opened || 0)) - (+(a.o.closedAt || a.o.opened || 0)));
+  const start = offset || 0, limit = 50, page = all.slice(start, start + limit);
+  const items = page.map(({ o, c, s, t }) => {
+    const live = (c.payments || []).filter(p => !p.voided);
+    return {
+      id: o.id, order_no: o.ord || null, ref_no: o.no != null ? String(o.no) : null,
+      status: s === "void" ? "voided" : s, opened_at: o.opened ? new Date(o.opened).toISOString() : null,
+      closed_at: o.closedAt ? new Date(o.closedAt).toISOString() : null,
+      table_name: o.table || null, tab_name: o.tabName || null,
+      guest_name: (o.customer && o.customer.name) || (checkCustomer(o) || {}).name || null,
+      server_id: o.server || null, server_name: (emp(o.server) || {}).name || o.server || "",
+      total_cents: t.total, tip_cents: t.tips || 0, balance_cents: t.balance,
+      card_last4s: [...new Set(live.map(p => p.last4).filter(Boolean))],
+      payment_methods: [...new Set(live.map(p => p.tender || p.type || "").filter(Boolean))],
+      voided: !!o.voided
+    };
+  });
+  return { orders: items, next_cursor: start + limit < all.length ? String(start + limit) : null };
+}
+function acHydrateCloudOrder(doc) {
+  if (!doc) return null;
+  if (doc.pos_order && typeof doc.pos_order === "object" && Array.isArray(doc.pos_order.checks)) {
+    const o = JSON.parse(JSON.stringify(doc.pos_order));
+    o.id = o.id || doc.id;
+    o.checks.forEach(c => { if (!Array.isArray(c.lines)) c.lines = []; if (!Array.isArray(c.payments)) c.payments = []; if (!Array.isArray(c.discounts)) c.discounts = []; if (!Array.isArray(c.charges)) c.charges = []; });
+    o._fromCloud = true;
+    return o;
+  }
+  const opened = doc.opened_at ? Date.parse(doc.opened_at) : now();
+  const closedAt = doc.closed_at ? Date.parse(doc.closed_at) : (doc.status === "closed" || doc.voided ? opened : null);
+  const rawChecks = Array.isArray(doc.checks) && doc.checks.length ? doc.checks : [{ id: uid("C"), check_number: 1, guests: 1 }];
+  const rawItems = Array.isArray(doc.items) ? doc.items : [];
+  const rawPays = Array.isArray(doc.payments) ? doc.payments : [];
+  const checks = rawChecks.map((ck, idx) => {
+    const ckItems = rawItems.filter(it => !it.check_id || it.check_id === ck.id || rawChecks.length === 1).map(it => ({
+      id: it.id || uid("L"), item: it.item_id || it.id || "cloud", name: it.name || "Item",
+      qty: Number(it.qty || 1), price: Number(it.unit_price_cents != null ? it.unit_price_cents : (it.gross_cents || 0)),
+      mods: Array.isArray(it.modifiers) ? it.modifiers.map(m => ({ name: m.name || String(m), price: Number(m.price_cents || m.price || 0) })) : [],
+      status: it.status === "void" || it.status === "voided" ? "void" : "sent",
+      voidReason: it.void_reason || undefined
+    }));
+    const ckPays = rawPays.filter(p => p.kind !== "refund" && (!p.check_id || p.check_id === ck.id || rawChecks.length === 1)).map(p => ({
+      id: p.id || uid("P"), tender: p.tender === "gift_card" ? "gift" : (p.tender || "card"),
+      type: p.tender_name || (p.tender === "cash" ? "Cash" : p.tender === "gift_card" ? "Gift card" : "Card"),
+      brand: p.brand || "", last4: p.last4 || "", amount: Number(p.amount_cents || 0), tip: Number(p.tip_cents || 0),
+      voided: p.status === "voided", refunded: 0, at: p.created_at ? Date.parse(p.created_at) : closedAt || opened
+    }));
+    return { id: ck.id || uid("C"), no: ck.check_number || idx + 1, lines: ckItems, payments: ckPays, discounts: [], charges: [] };
+  });
+  return {
+    id: doc.id, no: Number(doc.ref_no) || Number(doc.order_no) || 0, ord: doc.order_no || undefined,
+    mode: doc.table_name ? "table" : doc.tab_name ? "tab" : "quick",
+    table: doc.table_name || null, tabName: doc.tab_name || "", guests: (rawChecks[0] && rawChecks[0].guests) || 1,
+    server: doc.server_id || doc.server_name || S.user,
+    customer: doc.guest_name ? { name: doc.guest_name } : null,
+    opened, closedAt, voided: !!doc.voided || doc.status === "voided",
+    checks, log: (Array.isArray(doc.history) ? doc.history : []).map(h => ({ t: h.at ? Date.parse(h.at) : opened, by: h.by || h.actor_kind || "Cloud", text: h.action + (h.reason ? " (" + h.reason + ")" : "") })),
+    _fromCloud: true
+  };
+}
+A("acAdvOpen", () => {
+  const adv = acAdvEnsure();
+  adv.open = true;
+  if (!adv.q && S.form.q) adv.q = S.form.q;
+  adv.offline = !acAdvIsCloudReady();
+  S.form.advQ = adv.q; S.form.advAmt = adv.amount;
+});
+A("acAdvClose", () => { const adv = acAdvEnsure(); adv.open = false; });
+A("acAdvPreset", ({ p }) => {
+  const adv = acAdvEnsure();
+  adv.preset = p;
+  const r = acPresetRange(p);
+  if (r) { adv.from = r.from; adv.to = r.to; }
+});
+A("acAdvField", ({ did, value }) => {
+  const adv = acAdvEnsure();
+  if (did === "from") { adv.from = value; adv.preset = "custom"; }
+  else if (did === "to") { adv.to = value; adv.preset = "custom"; }
+  else if (did === "status") adv.status = value || "all";
+  else if (did === "server") adv.server = value || "all";
+  else if (did === "payment") adv.payment = value || "any";
+});
+A("acAdvClear", () => {
+  const r = acPresetRange("30d");
+  S.checks.adv = { open: true, preset: "30d", from: r.from, to: r.to, q: "", status: "all", server: "all", payment: "any", amount: "", loading: false, loadingMore: false, err: "", offline: !acAdvIsCloudReady(), searched: false, items: [], nextCursor: null };
+  S.form.advQ = ""; S.form.advAmt = "";
+});
+A("acAdvSearch", ({ more }) => {
+  const adv = acAdvEnsure();
+  adv.q = String(S.form.advQ !== undefined ? S.form.advQ : adv.q || "").trim();
+  adv.amount = String(S.form.advAmt !== undefined ? S.form.advAmt : adv.amount || "").trim();
+  adv.err = "";
+  if (adv.from && adv.to && adv.from > adv.to) { adv.err = "From date must be on or before To date."; return; }
+  const runLocal = () => {
+    adv.offline = true;
+    const offset = more && adv.nextCursor ? Number(adv.nextCursor) || 0 : 0;
+    const res = acAdvLocalSearch(adv, offset);
+    adv.items = more ? adv.items.concat(res.orders) : res.orders;
+    adv.nextCursor = res.next_cursor;
+    adv.searched = true; adv.loading = false; adv.loadingMore = false;
+  };
+  if (!acAdvIsCloudReady()) { runLocal(); return; }
+  adv.offline = false;
+  if (more) adv.loadingMore = true; else { adv.loading = true; adv.items = []; adv.nextCursor = null; }
+  const qs = new URLSearchParams();
+  if (adv.from) qs.set("from", adv.from);
+  if (adv.to) qs.set("to", adv.to);
+  if (adv.q) qs.set("q", adv.q);
+  if (adv.status && adv.status !== "all") qs.set("status", adv.status === "void" ? "voided" : adv.status);
+  const mineOnly = !can("VIEW_OTHERS") && S.checks.othersBy !== S.user;
+  const srv = mineOnly ? S.user : adv.server;
+  if (srv && srv !== "all") qs.set("server", srv);
+  if (adv.payment && adv.payment !== "any") qs.set("payment", adv.payment);
+  if (adv.amount) qs.set("amount", adv.amount);
+  qs.set("limit", "50");
+  if (more && adv.nextCursor) qs.set("cursor", adv.nextCursor);
+  acAdvCall("GET", "/v1/device/orders/search?" + qs.toString()).then(res => {
+    const list = Array.isArray(res && res.orders) ? res.orders : Array.isArray(res && res.items) ? res.items : [];
+    adv.items = more ? adv.items.concat(list) : list;
+    adv.nextCursor = (res && (res.next_cursor || res.nextCursor)) || null;
+    adv.searched = true; adv.loading = false; adv.loadingMore = false; adv.err = "";
+    render();
+  }).catch(err => {
+    if (err && (err.code === "NOT_LINKED" || err.code === "network" || err.status === 0)) {
+      runLocal();
+    } else {
+      adv.loading = false; adv.loadingMore = false;
+      adv.err = (err && err.message) || "Search failed. Please try again.";
+    }
+    render();
+  });
+});
+A("acAdvPick", ({ id }) => {
+  const adv = acAdvEnsure();
+  const existing = ord(id);
+  if (existing) {
+    adv.open = false;
+    openClosedInChecks(existing);
+    if (isOpen(existing)) { S.checks.status = "open"; }
+    return;
+  }
+  if (!acAdvIsCloudReady()) { snack("This check isn't saved on this device.", true); return; }
+  adv.loading = true; adv.err = "";
+  acAdvCall("GET", "/v1/device/orders/" + encodeURIComponent(id)).then(res => {
+    const raw = (res && res.order) || res;
+    const o = acHydrateCloudOrder(raw);
+    adv.loading = false;
+    if (!o) { adv.err = "Couldn't load check details."; render(); return; }
+    const idx = S.orders.findIndex(x => x.id === o.id);
+    if (idx >= 0) S.orders[idx] = o; else S.orders.push(o);
+    adv.open = false;
+    openClosedInChecks(o);
+    if (isOpen(o)) { S.checks.status = "open"; }
+    render();
+  }).catch(err => {
+    adv.loading = false;
+    adv.err = (err && err.message) || "Couldn't load check details.";
+    render();
+  });
+});
+function acAdvShortDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso); if (isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+function acAdvHtml() {
+  const adv = S.checks && S.checks.adv;
+  if (!adv || !adv.open) return "";
+  const presets = [["today", "Today"], ["yesterday", "Yesterday"], ["7d", "Last 7 days"], ["30d", "Last 30 days"], ["custom", "Custom range"]];
+  const mineOnly = !can("VIEW_OTHERS") && S.checks.othersBy !== S.user;
+  const qVal = S.form.advQ !== undefined ? S.form.advQ : (adv.q || "");
+  const amtVal = S.form.advAmt !== undefined ? S.form.advAmt : (adv.amount || "");
+  const resHtml = adv.loading ? `<p class="muted small" style="padding:12px 0">Searching…</p>`
+    : adv.err ? `<p class="warn-note">${esc(adv.err)}</p>`
+    : !adv.searched ? `<p class="muted small">Choose a date range and filters, then tap Search.</p>`
+    : !adv.items.length ? `<p class="muted small">No checks matched those filters.</p>`
+    : `<div class="ac-adv-res">${adv.items.map(it => {
+        const title = (it.order_no ? `Order ${it.order_no}` : it.ref_no ? `#${it.ref_no}` : "Check") + (it.table_name ? ` · Table ${it.table_name}` : it.tab_name ? ` · ${it.tab_name}` : " · Quick order");
+        const sub = [acAdvShortDate(it.closed_at || it.opened_at), it.server_name, (it.card_last4s || []).length ? `Card ${it.card_last4s[0]}` : (it.payment_methods || [])[0]].filter(Boolean).join(" · ");
+        const stTag = it.voided || it.status === "voided" ? tag("Voided", "bad") : it.status === "open" ? tag("Open", "warn") : it.status === "paid" ? tag("Paid", "ok") : tag("Closed", "");
+        return B(`<span class="ac-rrm"><b>${esc(title)}</b><span>${esc(sub)}</span></span>${stTag}<span class="ac-rra">${money(it.total_cents || 0)}</span>`, "acAdvPick", { id: it.id }, "ac-adv-rr");
+      }).join("")}</div>${adv.nextCursor ? `<div style="margin-top:8px">${B(adv.loadingMore ? "Loading…" : "Load more", "acAdvSearch", { more: true }, "sm", { dis: adv.loadingMore })}</div>` : ""}`;
+  return `<div class="ac-adv-scrim${isHH ? " hh" : ""}"><div class="ac-adv-drawer" role="dialog" aria-label="Advanced search">
+    <div class="ac-adv-hd"><div class="grow"><h2>Advanced search</h2><small>Find checks from any date, including older closed checks</small></div>${B(ic("close", 20), "acAdvClose", {}, "ghost icon", { title: "Close", back: true })}</div>
+    <div class="ac-adv-bd">
+      <div class="ac-adv-g"><h4>Date range</h4><div class="ac-adv-pills">${presets.map(([v, l]) => B(l, "acAdvPreset", { p: v }, "ac-adv-pill" + (adv.preset === v ? " sel" : ""))).join("")}</div>
+        <div class="ac-adv-dates"><div class="ac-adv-df"><label for="adv-from">From</label><input id="adv-from" type="date" value="${esc(adv.from || "")}" data-act-change="acAdvField" data-did="from"></div><div class="ac-adv-df"><label for="adv-to">To</label><input id="adv-to" type="date" value="${esc(adv.to || "")}" data-act-change="acAdvField" data-did="to"></div></div></div>
+      <div class="ac-adv-g"><h4>Search</h4><label class="ac-sbox">${ic("find", 18)}<input data-input="advQ" value="${esc(qVal)}" placeholder="Check #, order #, table, tab, guest, card last 4"></label></div>
+      <div class="ac-adv-grid">
+        <div class="ac-adv-df"><label for="adv-st">Status</label><select id="adv-st" data-act-change="acAdvField" data-did="status">${[["all", "All"], ["open", "Open"], ["paid", "Paid"], ["closed", "Closed"], ["voided", "Voided"]].map(([v, l]) => `<option value="${v}"${adv.status === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+        <div class="ac-adv-df"><label for="adv-srv">Server</label><select id="adv-srv" data-act-change="acAdvField" data-did="server"${mineOnly ? " disabled" : ""}>${mineOnly ? `<option value="${esc(S.user)}" selected>${esc((emp(S.user) || {}).name || "Me")}</option>` : `<option value="all"${adv.server === "all" ? " selected" : ""}>Everyone</option>${acServerOptions().map(([id, n]) => `<option value="${esc(id)}"${adv.server === id ? " selected" : ""}>${esc(n)}</option>`).join("")}`}</select></div>
+        <div class="ac-adv-df"><label for="adv-pay">Payment type</label><select id="adv-pay" data-act-change="acAdvField" data-did="payment">${[["any", "Any"], ["card", "Card"], ["cash", "Cash"], ["gift", "Gift card"], ["split", "Split"]].map(([v, l]) => `<option value="${v}"${adv.payment === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+        <div class="ac-adv-df"><label for="adv-amt">Amount</label><input id="adv-amt" data-input="advAmt" value="${esc(amtVal)}" placeholder="Any amount"></div>
+      </div>
+      ${adv.offline ? `<div class="ac-adv-note">${ic("wifi", 18)}<span><b>Offline.</b> Advanced search is showing checks saved on this device from the last 14 days. Reconnect to search older dates.</span></div>` : ""}
+      <div class="ac-adv-g"><h4>Results${adv.searched ? ` · ${adv.items.length} check${adv.items.length === 1 ? "" : "s"}` : ""}</h4>${resHtml}</div>
+    </div>
+    <div class="ac-adv-ft">${B("Clear", "acAdvClear", {}, "lg")}${B(`${ic("find", 18)} Search`, "acAdvSearch", {}, "primary lg", { dis: adv.loading })}</div>
+  </div></div>`;
+}
 function unsentBody() {
   const rows = pendingOrders();
   return `<section class="card list"><div class="list-b">${rows.map(o => `<div class="li"><span class="li-m"><b>${esc(noLabel(o))}</b><span>${esc(emp(o.server).name)} · ${unsent(o).map(l => `${l.status === "held" ? "Held" : "New"}: ${esc(l.name)}`).join(", ")}</span></span>
@@ -31641,17 +32101,6 @@ function histFlags(o, c) {
   if (pays.some(p => p.refunded > 0)) html += tag("Refunded", "warn hist-ref");
   if (!o.voided && (pays.some(p => p.voided && !p.declined && offlineStateOf(p) !== "declined") || (c ? c.lines : allLines(o)).some(l => l.status === "void" && !l.neverSent))) html += tag("Voids", "hist-void");
   return html;
-}
-function findBody() {
-  const q = (S.form.fq || "").toLowerCase(), o = S.findSel && ord(S.findSel);
-  const list = S.orders.filter(x => !isOpen(x)).filter(x => !q || RunnerOrderNo.matches(x, q) || [x.table || "", x.tabName || "", emp(x.server).name, ...x.checks.flatMap(c => c.payments.map(p => p.last4 || ""))].some(s => s.toLowerCase().includes(q))).sort((a, b) => b.closedAt - a.closedAt);
-  const live = o && isOpen(o);
-  const detail = o ? `<section class="card pad col"><div class="row"><h2 class="grow">${esc(noLabel(o))}</h2>${o.voided ? tag("Voided", "bad") : live ? tag("Open", "warn") : tag("Paid", "ok")}${pickupFlagHtml(o)}</div>${o.voided ? "" : live ? `<div class="muted small">${money(orderBalance(o))} due</div>` : `<div class="muted small">${paidLabel(o)}</div>`}${pickupHelpHtml(o)}${pickupFlagActs(o)}
-    ${allLines(o).map(l => `<div class="kv"><span class="${l.status === "void" ? "muted" : ""}">${l.qty} ${esc(lineName(l))}${l.status === "void" ? " (void)" : ""}</span>${M(lineGross(l))}</div>`).join("")}
-    <div class="sec-title">Payments</div>${paidTwiceAlert(o)}${declineAlert(orderPays(o))}${storedPayBanner(orderPays(o))}${o.checks.flatMap(c => c.payments).map(p => `<div class="row"><span class="grow">${esc(p.type)} ${esc(p.last4 || "")} ${M(p.amount)}${p.tip ? " + " + M(p.tip) + " tip" : ""}${p.refunded ? `, refunded ${money(p.refunded)}` : ""}${payOfflineHtml(p)}</span>${(p.refunded || 0) < p.amount + (p.tip || 0) && !p.voided ? B(p.refunded ? "Refund more" : "Refund", "refund", { id: o.id, pid: p.id }, "sm danger") : ""}</div>`).join("") || '<p class="muted">No payments.</p>'}
-    ${histHtml(o)}${(o.held || []).length && !o.voided ? `<p class="warn-note" data-held="${o.held.length}">${o.held.length} item${o.held.length === 1 ? " was" : "s were"} added on another device after this check was paid. They are not charged. Reopen the check to charge them.</p>` : ""}<div class="row">${B("Reprint receipt", "reprint", { id: o.id }, "grow")}${o.voided ? "" : live ? B("Open check", "openCheck", { id: o.id }, "primary grow") : B("Reopen check", "reopen", { id: o.id }, "primary grow")}</div></section>` : "";
-  return `${detail}<section class="card list"><div class="list-hd"><input class="field" data-input="fq" data-live="1" value="${esc(S.form.fq || "")}" placeholder="Search order #, ref #, table, name, card last 4"></div><div class="list-b">
-    ${list.map(x => B(`<span class="li-m"><b>${ordHead(x)}${ordHas(x) ? ` · ${ordRefText(x)}` : ""} · ${esc(orderLabel(x))}</b><span>${esc(emp(x.server).name)} · ${x.voided ? "voided" : paidLabel(x)}${storedListTag(x)}${x.online && x.online.pickupFlag === "auto_closed" ? " · Potentially not picked up" : x.online && x.online.pickupFlag === "no_show" ? " · No-show" : ""} · closed ${hm(x.closedAt)}${histFlags(x) ? " " + histFlags(x) : ""}</span></span><span>${icFwd(18)}</span>`, "findSel", { id: x.id }, "li" + (S.findSel === x.id ? " sel" : ""))).join("") || emptyState("find", "No closed checks match")}</div></section>`;
 }
 function transferBody() {
   const open = S.orders.filter(isOpen), to = S.emps.filter(e => e.jobs.some(j => S.roles[j] && S.roles[j].perms.includes("ORDER")));
@@ -33281,7 +33730,7 @@ var SCREENS = { home, tables: floor, order: orderScreen, split: splitScreen, pay
   timeclock: sPage("Time clock", "", timeBody), shift: sPage("Shift review", () => { const sh = shiftSteps().sh; return sh ? `${hm(sh.in)} to ${sh.out ? hm(sh.out) : "now"}` : "No shift today"; }, shiftBody),
   tips: sPage("Tip adjust", () => S.batchClosed ? "Batch closed: tips are locked" : `Card payments today · ${allPayments().filter(({ p }) => p.tender === "card" && !p.voided && !p.adjusted && (!S.tips.mine || p.by === S.user)).length} waiting`, tipsBody), shifts: sPage("Employee shifts", "A reason is required. Edits are logged.", shiftsBody, () => B("Add punch", "timeAdj", {}, "primary b182-add")), empMgr: sPage("Employee manager", () => `${empList().filter(e => !e.archived).length} active · Changes are logged`, empMgrBody),
   cash: sPage("Cash drawers", "Expected cash updates with every cash payment", cashBody), e86: sPage("86 / quick edit", "Changes reach every device right away", e86Body),
-  reports: sPage("Reports", () => S.reportsMine ? "Just me, today" : "Everyone, today", reportsBody), find: sPage("Find closed check", "Closed and voided checks today", findBody),
+  reports: sPage("Reports", () => S.reportsMine ? "Just me, today" : "Everyone, today", reportsBody),
   transfer: sPage("Transfer checks", "Change the server on open checks", transferBody), batch: sPage("Close out day", () => S.batchClosed ? "Batch closed" : "Checklist, then batch close", batchBody),
   settings: () => topbar("Device setup", "Changes apply right away") + `<div class="body colm scroll">${settingsBody()}</div>`, status: sPage("Device status", "Live", statusBody),
   customers: sPage("Customers", () => `${loyaltyList().length} customers · points, gift cards, saved cards, past orders`, custBody),
@@ -33333,7 +33782,6 @@ const MGR_TILES = () => [
   { label: "Cash Drawers", hint: "Cash in / out", to: "cash", perm: "CASH_DRAWER", icon: "cash" },
   { label: "86 / Quick Edit", hint: "Stock & counts", to: "e86", perm: "QUICK_EDIT_86", icon: "e86" },
   { label: "Reports", hint: "Sales & labor", to: "reports", perm: "REPORTS", icon: "reports" },
-  { label: "Find Closed Check", hint: "Reopen / refund", to: "find", perm: "REOPEN_CHECK", icon: "find" },
   { label: "Transfer Checks", hint: "Move servers", to: "transfer", perm: "TRANSFER", icon: "transfer" },
   { label: "Close Out Day", hint: "Batch close", to: "batch", perm: "BATCH_CLOSE", icon: "batch" }];
 function mTile(t) {
