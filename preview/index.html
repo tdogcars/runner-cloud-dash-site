@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.169 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.169">
-<meta name="runner-pos-version-code" content="237">
+<!-- web POS build of POS 1.28.170 (scripts/build-web-pos.mjs) -->
+<meta name="runner-pos-version" content="1.28.170">
+<meta name="runner-pos-version-code" content="238">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3506,6 +3506,9 @@ body.mode-station #stage .menu.side.qe-mode .ms-cols.strip .mtile{touch-action:p
 .ac-sbox{flex:1 1 0;min-width:180px;height:52px;display:flex;align-items:center;gap:10px;padding:0 8px 0 16px;border-radius:26px;border:1px solid var(--line);background:var(--surface-1);color:var(--text-2)}
 .ac-sbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text-1);font:400 16px/20px var(--font)}
 .ac-sbox input::placeholder{color:var(--text-2)}
+/* All orders search: the field sits inside the rounded .ac-sbox, so the global "every text field has a visible border" rule (input:not([type])) must not draw its own box inside it */
+.ac-sbox input,.ac-sbox input:focus,.ac-sbox input:focus-visible{-webkit-appearance:none;appearance:none;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;border-radius:0;padding:0;height:100%}
+.ac-sbox input::-webkit-search-decoration,.ac-sbox input::-webkit-search-cancel-button,.ac-sbox input::-webkit-search-results-button,.ac-sbox input::-webkit-search-results-decoration{-webkit-appearance:none;display:none}
 .ac-sbox .ac-sx{width:36px;height:36px;min-height:36px;padding:0;border-radius:18px;border:0;background:transparent;color:var(--text-2);display:inline-flex;align-items:center;justify-content:center}
 .btn.ac-adv-btn{flex:none;height:52px;padding:0 18px;border-radius:26px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--seg-track);color:var(--primary);font:600 15px/20px var(--font);white-space:nowrap}
 .btn.ac-adv-btn.on{background:var(--seg-sel);color:var(--seg-sel-text);border-color:transparent}
@@ -4392,7 +4395,7 @@ window.RUNNER_STATION_WEB = true;
 window.RUNNER_WEB_POS = true;
 window.RUNNER_WEB_LIVE = true;
 var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.169", versionCode: 237, cloud: location.origin };
+window.RUNNER_STATION_META = { versionName: "1.28.170", versionCode: 238, cloud: location.origin };
 </script>
 <script src="runner-bridge-web.js"></script>
 <script src="live-gate.js"></script>
@@ -20328,9 +20331,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.169";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.170";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 237;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 238;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
@@ -30546,7 +30549,7 @@ function floor() {
     : fm ? `<div class="fl-dhead"><span class="grow">${fm.type === "merge" ? "Tap the table to merge into this check." : fm.type === "server" ? "Pick the server who takes over this check." : ord(fm.orderId) && !ord(fm.orderId).table ? `Tap an open table for ${esc(orderLabel(ord(fm.orderId)))}. Cancel keeps it a quick order.` : "Tap an open table to move the check there."}</span></div><div class="fl-dacts">${B("Cancel", "floorCancel", {}, "")}</div>` : S.floorSel && TABLES.some(t => t.id === S.floorSel) ? `<div class="fl-dhead"><span class="fr-glyph">${esc(S.floorSel)}</span><div class="grow"><b>Table ${esc(S.floorSel)} · Available</b><div class="fl-selsub">${TABLES.find(t => t.id === S.floorSel).seats || ""} seats · tap it again or Start check</div></div></div><div class="fl-dacts">${B("Start check", "startTableAsk", { t: S.floorSel }, "primary")}${B("Clear selection", "floorClear", {}, "ghost")}</div>` : "";
   const selBar = detail && hide ? `<div class="fl-selbar">${detail}</div>` : "";
   // b232 (Tyler t1192u): Waitlist uses the same All tables header button as the order and All orders screens.
-  const actions = (wlv && can("ORDER") ? actBtn("All tables", "table", "open", { to: "tables" }) : (!wlv && wlTablesBtnOn() ? wlTablesBtn() : "")) + (can("ORDER") ? actBtn("New order", "plus", "open", { to: "quick" }) + actBtn("All orders", "checks", "open", { to: "checks" }) : "") + actBtn("Lookup check", "lookup", "lookupCheck");
+  const actions = (wlv && can("ORDER") ? actBtn("All tables", "table", "open", { to: "tables" }) : (!wlv && wlTablesBtnOn() ? wlTablesBtn() : "")) + (can("ORDER") ? actBtn("New order", "plus", "open", { to: "quick" }) + actBtn("All orders", "checks", "open", { to: "checks" }) : "");
   const areaKeys = Object.keys(AREAS), areaIdx = Math.max(0, areaKeys.indexOf(S.area));
   AREA_LAZY.clear();
   const pages = `<div class="fl-pages"${areaPageStyle()}>${areaKeys.map((a, i) => {
