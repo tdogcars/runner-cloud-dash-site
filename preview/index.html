@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.171 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.171">
-<meta name="runner-pos-version-code" content="239">
+<!-- web POS build of POS 1.28.172 (scripts/build-web-pos.mjs) -->
+<meta name="runner-pos-version" content="1.28.172">
+<meta name="runner-pos-version-code" content="240">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -422,7 +422,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   --sln-q: rgba(0, 0, 0, .06);
   --sln-sel: #e3ebfc;
   --sln-sel-ring: #334fb1;
-  --sln-sent-bg: #fdf4bb;          /* parity note: sent lines turn yellow in Light */
+  --sln-sent-bg: transparent;      /* Tyler t1431u: no yellow highlight on sent cart items; keep sent-time text */
   --seat-bg: #f7f7f7;
   --ic-hold: #d9473c;
   --ic-go: #c77a12;
@@ -442,7 +442,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   --text-2: #6b6b6b;
   --text-mod: #6b6b6b;
   --section-label: #6b6b6b;
-  --sent-row: #fdf4bb;
+  --sent-row: transparent;
   --qty-badge-sent: #e9e1ab;
   --snack-bg: #2f313b;
   --snack-text: #f7f7f7;
@@ -1715,9 +1715,9 @@ body.mode-handheld .cv-grid .btn{min-height:52px;height:100%;font-size:12px;line
 .ck-r>.grow~.btn.ck-chip:not(.ck-kebab){padding:0 12px} .ck-r>.btn.ck-chip:first-child{padding:0 12px 0 14px;gap:8px}   /* text-only chips on the right: keeps the server name readable in the 520 panel */
 .ck-r>.btn.ck-chip:first-child,.ck-r>.btn.ck-chip:first-of-type{flex-shrink:1;min-width:0}
 .btn.ck-chip.sel{background:var(--seg-sel);color:var(--seg-sel-text)}
-.btn.ck-kebab{width:56px;padding:0} .btn.ck-kebab .ic{color:var(--text-1)} .btn.ck-kebab.on{background:var(--seg-sel);color:var(--seg-sel-text)}
+.btn.ck-kebab{width:56px;padding:0;margin-right:14px} .btn.ck-kebab .ic{color:var(--text-1)} .btn.ck-kebab.on{background:var(--seg-sel);color:var(--seg-sel-text)}
 #stage .btn.ck-chip[disabled]{background:var(--chip);color:var(--text-disabled)}
-#stage .order .ck-menu{top:88px;right:24px;width:360px}
+#stage .order .ck-menu{top:88px;right:38px;width:360px}
 .ck .ck-lines{flex:1;min-height:0;overflow:auto;border:0;background:var(--panel)}
 .sln{display:grid;grid-template-columns:65px minmax(0,1fr) 121px;align-items:start;width:100%;margin:0;padding:18px 24px 8px;border:0;border-radius:0;background:var(--sln-row-bg,transparent);color:var(--text-1);text-align:left;font:inherit;cursor:pointer}
 .sln.sent{background:var(--sln-sent-bg)}
@@ -3144,7 +3144,7 @@ html body #stage .btn.cm-row[disabled]{color:var(--text-disabled);background:tra
 .cust-bar{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:48px;padding:6px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ok,#1f9d55) 45%,transparent);border-left-width:4px;background:color-mix(in srgb,var(--ok,#1f9d55) 12%,transparent);color:inherit;text-align:left;justify-content:flex-start;font:inherit}
 .cust-bar>svg{flex:none;color:var(--ok,#1f9d55)}.cust-bar .cb-m{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .cust-bar .cb-m b{font-size:17px;font-weight:700}.cust-bar .cb-m span{font-size:13px;opacity:.75}
-.btn.ck-chip.ck-assign{padding:0 10px;gap:6px}.btn.ck-chip.who-cust,.ck-chip.who-cust{flex:0 1 auto;min-width:56px;max-width:48%;padding:0 10px;gap:6px;overflow:hidden}.ck-chip.who-cust .ellip,.h-chips .who-cust .ellip{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.ck-chip.ck-assign{padding:0 10px;gap:6px}.btn.ck-chip.who-cust,.ck-chip.who-cust{flex:1 1 0;min-width:56px;max-width:none;padding:0 16px;gap:8px;overflow:hidden}.ck-top .ck-r>.who-cust+.grow{display:none}.ck-chip.who-cust .ellip,.h-chips .who-cust .ellip{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h-chips .who-cust{max-width:46%;min-width:0;display:inline-flex;align-items:center;gap:4px}.who-cust.ck-cust-add{border-style:dashed;opacity:.9}
 .cust-bar.ro{cursor:default}.ck-cust{margin-top:6px}.h-cust{margin:6px 0 2px;min-height:44px}.fl-cust{margin-top:6px;min-height:40px}
 .li-cust{font-weight:600;color:var(--ok,#1f9d55)}
@@ -4380,6 +4380,25 @@ body.fd-soft .tile.sel[style*="--tc"], body.fd-soft .cat-btn.sel[style*="--tc"],
 .fd-res-card { display:flex; align-items:center; gap:12px; padding:12px 14px; border-bottom:1px solid var(--ck-rule, rgba(255,255,255,.08)); }
 .fd-res-card:last-child { border-bottom:0; }
 
+/* Order-Ready Board: customer-facing pickup status driven by the kitchen display. Uses the app's own theme tokens. */
+.orb{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 16px 16px;overflow:hidden}
+.orb-col{min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.orb-col.ready{border-color:var(--ok)}
+.orb-h{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.orb-h b{font-size:30px;font-weight:700;color:var(--text);line-height:1.1}
+.orb-h small{display:block;font-size:16px;font-weight:500;color:var(--text2);margin-top:2px}
+.orb-count{min-width:36px;height:36px;padding:0 10px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;background:var(--surface3);color:var(--text2)}
+.orb-col.ready .orb-h{background:var(--ok-bg)}
+.orb-col.ready .orb-count{background:var(--ok);color:var(--surface)}
+.orb-grid{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-rows:min-content;gap:12px;padding:16px;align-content:start}
+.orb-card{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:14px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.orb-no{font-size:52px;font-weight:800;line-height:1.05;color:var(--text);letter-spacing:-.5px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.orb-lbl{font-size:18px;font-weight:600;color:var(--text2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orb-col.ready .orb-card{background:var(--ok);border-color:var(--ok)}
+.orb-col.ready .orb-no{color:#fff}
+.orb-col.ready .orb-lbl{color:#fff;opacity:.92}
+body.mode-station.t-dark .orb-col.ready .orb-no,body.mode-station.t-dark .orb-col.ready .orb-lbl{color:#0a1a05}
+.orb-empty{grid-column:1/-1;padding:40px 12px;text-align:center;font-size:20px;color:var(--text3)}
 </style>
 </head>
 <body>
@@ -4397,7 +4416,7 @@ window.RUNNER_STATION_WEB = true;
 window.RUNNER_WEB_POS = true;
 window.RUNNER_WEB_LIVE = true;
 var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.171", versionCode: 239, cloud: location.origin };
+window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud: location.origin };
 </script>
 <script src="runner-bridge-web.js"></script>
 <script src="live-gate.js"></script>
@@ -20325,6 +20344,554 @@ window.RUNNER_STATION_META = { versionName: "1.28.171", versionCode: 239, cloud:
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <!-- runner-link:end -->
+<script id="vertical-ops">
+/* Runner POS Vertical Operations Module (window.RunnerVertical).
+ * Pure, unit-testable engines covering approved Fine Dining, Drive-Thru,
+ * and KDS capabilities.
+ */
+(function (root) {
+  "use strict";
+
+  var DEFAULT_CFG = {
+    // Fine Dining
+    tipSuggestPcts: [18, 20, 22],
+    tipSuggestPreTax: true,
+    receiptDetailDefault: "itemized", // "itemized" | "summary"
+    // Drive-Thru
+    dtStationRole: "all", // "all" | "order_taker" | "window_cashier"
+    dtParkSpots: 6,
+    dtSla: {
+      orderTakeWarn: 60,
+      orderTakeCrit: 90,
+      windowWarn: 45,
+      windowCrit: 75,
+      totalWarn: 180,
+      totalCrit: 240
+    },
+    // KDS Kitchen Throttling & Dynamic Prep-Time Quoting
+    throttleMaxOrders15m: 20,
+    dynamicPrepEnabled: true,
+    basePrepMinutes: 15,
+    extraMinPerTicket: 2,
+    backlogThreshold: 5
+  };
+
+  function getCfg(stateCfg) {
+    var src = stateCfg || {};
+    var out = Object.assign({}, DEFAULT_CFG, src);
+    out.dtSla = Object.assign({}, DEFAULT_CFG.dtSla, src.dtSla || {});
+    return out;
+  }
+
+
+  // Item 2: Auto-Gratuity party-size trigger (evaluates service_charge.auto_rule)
+  function parseAutoRule(charge) {
+    if (!charge) return null;
+    var raw = charge.auto_rule || (charge._c && charge._c.auto_rule) || null;
+    if (!raw) {
+      // Built-in default heuristic for "Large party" catalog charge if no explicit rule is set
+      if (charge.id === "party20" || /large party/i.test(String(charge.name || ""))) {
+        return { min_guests: 6, dining_types: ["Dine in"] };
+      }
+      return null;
+    }
+    if (typeof raw === "string") {
+      try { raw = JSON.parse(raw); } catch (_e) { return null; }
+    }
+    if (!raw || typeof raw !== "object") return null;
+    var minG = Number(raw.min_guests || raw.minGuests || raw.party_size || raw.partySize || 0);
+    if (!minG || minG < 1) return null;
+    return {
+      min_guests: minG,
+      dining_types: Array.isArray(raw.dining_types || raw.diningTypes) ? (raw.dining_types || raw.diningTypes) : null
+    };
+  }
+
+  function evalAutoGratuity(order, check, catalogCharges) {
+    if (!order || !check) return { changed: false, appliedId: null };
+    if (!Array.isArray(check.charges)) check.charges = [];
+    // Respect explicit manager override
+    if (check.autoGratOverride === "removed") return { changed: false, appliedId: null, overridden: true };
+    var guests = Number(order.guests || check.guests || 0);
+    var dining = String(order.dining || "Dine in");
+    var charges = catalogCharges || [];
+    var matched = null;
+    var bestMin = -1;
+    for (var i = 0; i < charges.length; i++) {
+      var rule = parseAutoRule(charges[i]);
+      if (!rule) continue;
+      if (rule.dining_types && rule.dining_types.length && rule.dining_types.indexOf(dining) < 0) continue;
+      if (guests >= rule.min_guests && rule.min_guests > bestMin) {
+        bestMin = rule.min_guests;
+        matched = charges[i];
+      }
+    }
+    var changed = false;
+    // Remove previously auto-applied charges that no longer match
+    for (var j = check.charges.length - 1; j >= 0; j--) {
+      var existing = check.charges[j];
+      if (existing && existing.autoApplied && (!matched || existing.id !== matched.id)) {
+        check.charges.splice(j, 1);
+        changed = true;
+      }
+    }
+    if (matched) {
+      var hasIt = check.charges.some(function (x) { return x && x.id === matched.id; });
+      if (!hasIt) {
+        check.charges.push({
+          id: matched.id,
+          name: matched.name,
+          pct: matched.pct || 0,
+          amt: matched.amt || 0,
+          taxable: !!matched.taxable,
+          autoApplied: true,
+          autoRuleGuests: bestMin
+        });
+        changed = true;
+      }
+      return { changed: changed, appliedId: matched.id, charge: matched, minGuests: bestMin };
+    }
+    return { changed: changed, appliedId: null };
+  }
+
+  // Item 3: 86-Count Live Countdown, Wine Pairings & Bottle-vs-Glass Cellar Inventory
+  var WINE_PAIRINGS = [
+    { id: "pair_classic", name: "Classic Wine Pairing (3 pours)", price: 4500, course: 4, category: "Wine", alcohol: true },
+    { id: "pair_reserve", name: "Reserve Sommelier Pairing (5 pours)", price: 8500, course: 4, category: "Wine", alcohol: true },
+    { id: "pair_zero", name: "Zero-Proof Botanical Pairing (3 pours)", price: 2800, course: 4, category: "Beverages", alcohol: false }
+  ];
+
+  var DEFAULT_CELLAR = [
+    { id: "cellar_cab", name: "Napa Reserve Cabernet", bottlePrice: 11000, glassPrice: 2400, glassesPerBottle: 5, bottlesOnHand: 8, openBottleGlasses: 5 },
+    { id: "cellar_pinot", name: "Willamette Pinot Noir", bottlePrice: 8200, glassPrice: 1800, glassesPerBottle: 5, bottlesOnHand: 6, openBottleGlasses: 4 },
+    { id: "cellar_chard", name: "Sonoma Coast Chardonnay", bottlePrice: 7600, glassPrice: 1700, glassesPerBottle: 5, bottlesOnHand: 10, openBottleGlasses: 5 },
+    { id: "cellar_champ", name: "Brut Reserve Champagne", bottlePrice: 13500, glassPrice: 2800, glassesPerBottle: 5, bottlesOnHand: 4, openBottleGlasses: 3 }
+  ];
+
+  function stockCountdownInfo(itemId, e86Map) {
+    var rec = e86Map && e86Map[itemId];
+    if (!rec) return { out: false, qty: null, badge: "" };
+    if (rec === true || rec.out || (typeof rec.qty === "number" && rec.qty <= 0)) {
+      return { out: true, qty: 0, badge: "86'd" };
+    }
+    if (typeof rec.qty === "number" && rec.qty > 0) {
+      return { out: false, qty: rec.qty, badge: rec.qty <= 5 ? ("Only " + rec.qty + " left") : (rec.qty + " left") };
+    }
+    return { out: false, qty: null, badge: "" };
+  }
+
+  function decrementStockOnLines(lines, e86Map) {
+    if (!e86Map || !Array.isArray(lines)) return [];
+    var newlyOut = [];
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (!l || l.status === "void" || !l.itemId) continue;
+      var rec = e86Map[l.itemId];
+      if (rec && typeof rec === "object" && typeof rec.qty === "number") {
+        rec.qty = Math.max(0, rec.qty - Number(l.qty || 1));
+        if (rec.qty === 0) {
+          rec.out = true;
+          newlyOut.push(l.itemId);
+        }
+      }
+    }
+    return newlyOut;
+  }
+
+  function cellarPour(cellarList, bottleId, mode, qty) {
+    var n = Math.max(1, Number(qty || 1));
+    var item = null;
+    for (var i = 0; i < (cellarList || []).length; i++) {
+      if (cellarList[i].id === bottleId) { item = cellarList[i]; break; }
+    }
+    if (!item) return { ok: false, error: "Bottle not found" };
+    var gpb = Math.max(1, Number(item.glassesPerBottle || 5));
+    var totalGlasses = (Number(item.bottlesOnHand || 0) * gpb) + Number(item.openBottleGlasses || 0);
+    if (mode === "bottle") {
+      if (Number(item.bottlesOnHand || 0) < n) return { ok: false, error: "Insufficient sealed bottles" };
+      item.bottlesOnHand -= n;
+      return { ok: true, item: item, remainingBottles: item.bottlesOnHand, openGlasses: item.openBottleGlasses };
+    }
+    // Glass pour
+    if (totalGlasses < n) return { ok: false, error: "Out of stock in cellar" };
+    var rem = totalGlasses - n;
+    item.bottlesOnHand = Math.floor(rem / gpb);
+    item.openBottleGlasses = rem % gpb;
+    return { ok: true, item: item, remainingBottles: item.bottlesOnHand, openGlasses: item.openBottleGlasses };
+  }
+
+  // Item 4: Check Presenter Suggested-Tip Math, Itemized vs Summary Toggle, House Account AR Ledger
+  function suggestedTipLines(subtotalCents, taxCents, cfg) {
+    var c = getCfg(cfg);
+    var base = c.tipSuggestPreTax ? Number(subtotalCents || 0) : (Number(subtotalCents || 0) + Number(taxCents || 0));
+    var pcts = Array.isArray(c.tipSuggestPcts) && c.tipSuggestPcts.length ? c.tipSuggestPcts : [18, 20, 22];
+    return pcts.map(function (pct) {
+      var tipCents = Math.round(base * Number(pct) / 100);
+      return {
+        pct: Number(pct),
+        tipCents: tipCents,
+        totalWithTipCents: Number(subtotalCents || 0) + Number(taxCents || 0) + tipCents
+      };
+    });
+  }
+
+  function recordHouseAccountCharge(ledger, entry) {
+    var list = Array.isArray(ledger) ? ledger : [];
+    var inv = {
+      id: entry.id || ("ha_" + Date.now() + "_" + Math.floor(Math.random() * 1000)),
+      accountName: String(entry.accountName || "House Account"),
+      orderId: entry.orderId || "",
+      orderNo: entry.orderNo || "",
+      amountCents: Math.max(0, Number(entry.amountCents || 0)),
+      paidCents: Math.max(0, Number(entry.paidCents || 0)),
+      status: "open",
+      createdAt: entry.createdAt || Date.now(),
+      dueAt: entry.dueAt || (Date.now() + 30 * 86400000)
+    };
+    if (inv.paidCents >= inv.amountCents) inv.status = "paid";
+    list.unshift(inv);
+    return inv;
+  }
+
+  function payHouseAccountInvoice(ledger, invoiceId, payCents) {
+    for (var i = 0; i < (ledger || []).length; i++) {
+      var inv = ledger[i];
+      if (inv.id === invoiceId) {
+        inv.paidCents = Math.min(inv.amountCents, Number(inv.paidCents || 0) + Math.max(0, Number(payCents || 0)));
+        inv.status = inv.paidCents >= inv.amountCents ? "paid" : "partial";
+        inv.paidAt = Date.now();
+        return inv;
+      }
+    }
+    return null;
+  }
+
+  function houseAccountSummary(ledger) {
+    var openCents = 0, paidCents = 0, openCount = 0;
+    for (var i = 0; i < (ledger || []).length; i++) {
+      var inv = ledger[i];
+      var bal = Math.max(0, Number(inv.amountCents || 0) - Number(inv.paidCents || 0));
+      paidCents += Number(inv.paidCents || 0);
+      if (bal > 0) { openCents += bal; openCount++; }
+    }
+    return { openCents: openCents, paidCents: paidCents, openCount: openCount, totalCount: (ledger || []).length };
+  }
+
+  // Item 5: Shift-Change Bulk Table Handoff & KDS RUSH / VIP
+  function bulkShiftHandoff(orders, fromEmpId, toEmpId) {
+    var moved = [];
+    if (!fromEmpId || !toEmpId || fromEmpId === toEmpId) return moved;
+    for (var i = 0; i < (orders || []).length; i++) {
+      var o = orders[i];
+      if (!o || o.status === "closed" || o.status === "void") continue;
+      if (o.table && o.server === fromEmpId) {
+        o.server = toEmpId;
+        o.handoffAt = Date.now();
+        o.handoffFrom = fromEmpId;
+        moved.push(o.id);
+      }
+    }
+    return moved;
+  }
+
+  /* =========================================================================
+   * 2. DRIVE-THRU (Items 6-13)
+   * ========================================================================= */
+
+  // Item 6: Queue reordering & station role
+  function dtReorder(orders, orderId, direction) {
+    var active = (orders || []).filter(function (o) {
+      return o && o.dt && !o.dt.handed && !o.dt.parkedSpot && o.status !== "closed" && o.status !== "void";
+    });
+    active.sort(function (a, b) {
+      var sa = typeof a.dt.seq === "number" ? a.dt.seq : a.opened;
+      var sb = typeof b.dt.seq === "number" ? b.dt.seq : b.opened;
+      return sa - sb;
+    });
+    for (var i = 0; i < active.length; i++) active[i].dt.seq = (i + 1) * 10;
+    var idx = -1;
+    for (var j = 0; j < active.length; j++) if (active[j].id === orderId) { idx = j; break; }
+    if (idx < 0) return false;
+    var target = direction === "up" ? idx - 1 : direction === "front" ? 0 : idx + 1;
+    if (target < 0 || target >= active.length || target === idx) return false;
+    var moved = active.splice(idx, 1)[0];
+    active.splice(target, 0, moved);
+    for (var k = 0; k < active.length; k++) active[k].dt.seq = (k + 1) * 10;
+    return true;
+  }
+
+  // Item 7: Vehicle Tagging (Color, Type, Make, Plate, Position #)
+  function dtVehicleCallout(order, positionNum) {
+    if (!order || !order.dt) return "";
+    var lane = Number(order.dt.lane || 1);
+    var parts = ["Lane " + lane];
+    if (positionNum) parts.push("Car #" + positionNum);
+    var veh = [order.dt.color, order.dt.type].filter(Boolean).join(" ");
+    if (veh) parts.push(veh);
+    if (order.dt.make) parts.push(order.dt.make);
+    if (order.dt.plate) parts.push("[" + String(order.dt.plate).toUpperCase() + "]");
+    return parts.join(" · ");
+  }
+
+  // Item 8: Pull-Forward / Parked-Car Queue (Spot 1..N)
+  function dtParkCar(order, spotNum, nowMs) {
+    if (!order || !order.dt) return false;
+    order.dt.parkedSpot = Number(spotNum || 1);
+    order.dt.parkedAt = nowMs || Date.now();
+    return true;
+  }
+
+  function dtUnparkCar(order, nowMs) {
+    if (!order || !order.dt) return false;
+    if (order.dt.parkedAt) {
+      order.dt.parkedTotalMs = (order.dt.parkedTotalMs || 0) + Math.max(0, (nowMs || Date.now()) - order.dt.parkedAt);
+    }
+    order.dt.parkedSpot = 0;
+    order.dt.parkedAt = 0;
+    return true;
+  }
+
+  // Item 9: Speed-of-Service (SOS) Segmented Timers & Green/Yellow/Red SLA
+  function dtSosMetrics(order, cfg, nowMs) {
+    var c = getCfg(cfg);
+    var now = nowMs || Date.now();
+    var opened = Number((order && order.opened) || now);
+    var dt = (order && order.dt) || {};
+    var sentAt = Number(dt.orderTakenAt || order.sentAt || 0);
+    var windowAt = Number(dt.windowAt || sentAt || 0);
+    var doneAt = Number(dt.handed || 0);
+    var end = doneAt || now;
+    var orderTakeSec = sentAt ? Math.max(0, Math.round((sentAt - opened) / 1000)) : Math.max(0, Math.round((end - opened) / 1000));
+    var windowSec = windowAt ? Math.max(0, Math.round((end - windowAt) / 1000)) : 0;
+    var parkSec = dt.parkedAt ? Math.max(0, Math.round((now - dt.parkedAt) / 1000)) : Math.round((dt.parkedTotalMs || 0) / 1000);
+    var totalSec = Math.max(0, Math.round((end - opened) / 1000));
+
+    function slaTone(sec, warn, crit) {
+      if (sec >= crit) return "red";
+      if (sec >= warn) return "yellow";
+      return "green";
+    }
+    return {
+      orderTakeSec: orderTakeSec,
+      windowSec: windowSec,
+      parkSec: parkSec,
+      totalSec: totalSec,
+      orderTakeTone: slaTone(orderTakeSec, c.dtSla.orderTakeWarn, c.dtSla.orderTakeCrit),
+      windowTone: slaTone(windowSec, c.dtSla.windowWarn, c.dtSla.windowCrit),
+      totalTone: slaTone(totalSec, c.dtSla.totalWarn, c.dtSla.totalCrit)
+    };
+  }
+
+  function dtSosReport(orders, cfg) {
+    var dtOrders = (orders || []).filter(function (o) { return o && o.dt; });
+    if (!dtOrders.length) return { count: 0, avgOrderTakeSec: 0, avgWindowSec: 0, avgTotalSec: 0, slaPassPct: 100 };
+    var sumOT = 0, sumW = 0, sumT = 0, pass = 0;
+    for (var i = 0; i < dtOrders.length; i++) {
+      var m = dtSosMetrics(dtOrders[i], cfg);
+      sumOT += m.orderTakeSec;
+      sumW += m.windowSec;
+      sumT += m.totalSec;
+      if (m.totalTone === "green") pass++;
+    }
+    return {
+      count: dtOrders.length,
+      avgOrderTakeSec: Math.round(sumOT / dtOrders.length),
+      avgWindowSec: Math.round(sumW / dtOrders.length),
+      avgTotalSec: Math.round(sumT / dtOrders.length),
+      slaPassPct: Math.round((pass / dtOrders.length) * 100)
+    };
+  }
+
+  // Item 13: Car-Level KDS Expo Bag-Check
+  function toggleBagCheck(order, lineIdx) {
+    if (!order) return { checked: 0, total: 0, ready: false };
+    if (!order.dt) order.dt = { lane: 1 };
+    if (!order.dt.bagChecks) order.dt.bagChecks = {};
+    var key = String(lineIdx);
+    order.dt.bagChecks[key] = !order.dt.bagChecks[key];
+    return bagCheckStatus(order);
+  }
+
+  function bagCheckStatus(order) {
+    var lines = [];
+    var checks = (order && order.checks) || [];
+    for (var ci = 0; ci < checks.length; ci++) {
+      var ls = checks[ci].lines || [];
+      for (var li = 0; li < ls.length; li++) if (ls[li].status !== "void") lines.push(ls[li]);
+    }
+    var map = (order && order.dt && order.dt.bagChecks) || {};
+    var checked = 0;
+    for (var i = 0; i < lines.length; i++) if (map[String(i)]) checked++;
+    var bags = Math.max(1, Number((order && order.dt && order.dt.bagCount) || 1));
+    return { checked: checked, total: lines.length, bags: bags, ready: lines.length > 0 && checked >= lines.length };
+  }
+
+  /* =========================================================================
+   * 3. BARS & NIGHTLIFE (Items 14-21)
+   * ========================================================================= */
+
+  // Item 14: Mid-Shift Over-Hold Warning & Incremental Re-Auth
+
+  // Kitchen Throttling & Dynamic Prep-Time Quoting
+  function kitchenThrottleStatus(recentOnlineCount15m, activeKdsCount, cfg) {
+    var c = getCfg(cfg);
+    var max15 = Math.max(1, Number(c.throttleMaxOrders15m || 20));
+    var count15 = Math.max(0, Number(recentOnlineCount15m || 0));
+    var active = Math.max(0, Number(activeKdsCount || 0));
+    var throttled = count15 >= max15;
+    var extra = 0;
+    if (c.dynamicPrepEnabled && active > Number(c.backlogThreshold || 5)) {
+      extra = (active - Number(c.backlogThreshold || 5)) * Number(c.extraMinPerTicket || 2);
+    }
+    var quotedPrepMin = Math.min(90, Number(c.basePrepMinutes || 15) + extra);
+    return {
+      throttled: throttled,
+      recentOnlineCount15m: count15,
+      maxOrders15m: max15,
+      activeKdsCount: active,
+      quotedPrepMin: quotedPrepMin,
+      extraDelayMin: extra
+    };
+  }
+
+  var api = {
+    DEFAULT_CFG: DEFAULT_CFG,
+    getCfg: getCfg,
+    // Fine Dining
+    parseAutoRule: parseAutoRule,
+    evalAutoGratuity: evalAutoGratuity,
+    WINE_PAIRINGS: WINE_PAIRINGS,
+    DEFAULT_CELLAR: DEFAULT_CELLAR,
+    stockCountdownInfo: stockCountdownInfo,
+    decrementStockOnLines: decrementStockOnLines,
+    cellarPour: cellarPour,
+    suggestedTipLines: suggestedTipLines,
+    recordHouseAccountCharge: recordHouseAccountCharge,
+    payHouseAccountInvoice: payHouseAccountInvoice,
+    houseAccountSummary: houseAccountSummary,
+    bulkShiftHandoff: bulkShiftHandoff,
+    // Drive-Thru & KDS
+    dtReorder: dtReorder,
+    dtVehicleCallout: dtVehicleCallout,
+    dtParkCar: dtParkCar,
+    dtUnparkCar: dtUnparkCar,
+    dtSosMetrics: dtSosMetrics,
+    dtSosReport: dtSosReport,
+    toggleBagCheck: toggleBagCheck,
+    bagCheckStatus: bagCheckStatus,
+    kitchenThrottleStatus: kitchenThrottleStatus
+  };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.RunnerVertical = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script id="vertical-ui">
+/* Runner POS Vertical UI, Modals & Speaker Board (window.RunnerVerticalUI). */
+(function (root) {
+  "use strict";
+  var CSS = [
+    ".v-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.01em;line-height:1.3;white-space:nowrap}",
+    ".v-pill.ok{background:#dcfce7;color:#166534}.v-pill.warn{background:#fef3c7;color:#92400e}.v-pill.bad{background:#fee2e2;color:#991b1b}.v-pill.info{background:#dbeafe;color:#1e40af}.v-pill.vip{background:#fef08a;color:#854d0e;border:1px solid #eab308}",
+    "body.t-dark .v-pill.ok,body.hh-dark .v-pill.ok{background:#14532d;color:#bbf7d0}",
+    "body.t-dark .v-pill.warn,body.hh-dark .v-pill.warn{background:#78350f;color:#fde68a}",
+    "body.t-dark .v-pill.bad,body.hh-dark .v-pill.bad{background:#7f1d1d;color:#fecaca}",
+    "body.t-dark .v-pill.info,body.hh-dark .v-pill.info{background:#1e3a8a;color:#bfdbfe}",
+    ".v-kds-dt{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:#1e293b;color:#f8fafc;font-size:12px;font-weight:700;flex-wrap:wrap}",
+    ".v-kds-rush{background:#dc2626;color:#fff;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-right:4px}",
+    ".v-kds-vip{background:#eab308;color:#111;padding:2px 6px;border-radius:4px;font-size:11px;font-weight:800;margin-right:4px}",
+    ".v-bag-chk{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:11px;font-weight:700;cursor:pointer}",
+    ".v-bag-chk.on{background:#16a34a;border-color:#16a34a}",
+    ".v-dt-park-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;padding:8px}",
+    ".v-dt-park-card{border:1px solid var(--rule,#d1d5db);border-radius:10px;padding:8px;background:var(--panel,#fff);color:var(--text-1,#111)}",
+    "body.t-dark .v-dt-park-card{background:#232530;border-color:#3f414a;color:#f7f7f7}",
+    ".v-dt-cash{display:flex;gap:6px;flex-wrap:wrap;padding:6px 10px;border-top:1px solid var(--rule,#e5e7eb)}",
+    ".v-speaker{display:flex;flex-direction:column;height:100vh;background:#09090b;color:#fff;padding:28px}",
+    ".v-speaker-hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #22c55e;padding-bottom:16px;margin-bottom:20px}",
+    ".v-speaker-hd h1{font-size:36px;margin:0;color:#4ade80}",
+    ".v-speaker-lines{flex:1;display:flex;flex-direction:column;gap:14px;overflow:auto}",
+    ".v-speaker-ln{display:flex;justify-content:space-between;font-size:28px;font-weight:700;padding:10px 14px;background:#18181b;border-radius:12px}",
+    ".v-speaker-tot{display:flex;justify-content:space-between;align-items:center;border-top:3px solid #3f3f46;padding-top:18px;font-size:34px;font-weight:900;color:#4ade80}",
+    ".v-modal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin:10px 0}",
+    ".v-choice{padding:10px 12px;border-radius:10px;border:1.5px solid var(--rule,#d1d5db);background:var(--panel,#fff);color:var(--text-1,#111);text-align:left;cursor:pointer;font-weight:600}",
+    ".v-choice.on{border-color:var(--primary,#334fb1);background:var(--line-selected,#dfe6f7)}",
+    "body.t-dark .v-choice{background:#262832;border-color:#3f414a;color:#f7f7f7}",
+    "body.t-dark .v-choice.on{background:#394660;border-color:#8caef2}"
+  ].join("\n");
+
+  function injectCss() {
+    if (typeof document === "undefined" || document.getElementById("rp-vertical-css")) return;
+    var st = document.createElement("style");
+    st.id = "rp-vertical-css";
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectCss);
+    else injectCss();
+  }
+
+  function renderSpeakerBoard(ctx) {
+    var d = ctx.dtS(), RV = root.RunnerVertical;
+    var o = (d.sel && ctx.ord(d.sel)) || ctx.dtOrders().find(function (x) { return !x.dt.handed && x.dt.lane === d.lane; }) || null;
+    var c = o && o.checks[0], t = c ? ctx.checkTotals(c) : null, lines = o ? ctx.allLines(o).filter(function (l) { return l.status !== "void"; }) : [];
+    var callout = o && RV ? ctx.esc(RV.dtVehicleCallout(o, o.dt.pos || 1)) : "Welcome — Please Order When Ready";
+    var lineHtml = lines.length ? lines.map(function (l) {
+      var mods = l.mods && l.mods.length ? "<div style=\"font-size:17px;color:#fde047\">" + ctx.esc(l.mods.map(function (m) { return m.name || m; }).join(", ")) + "</div>" : "";
+      return "<div class=\"v-speaker-ln\"><span>" + l.qty + " × " + ctx.esc(l.name) + mods + "</span><span>" + ctx.money(l.price * l.qty) + "</span></div>";
+    }).join("") : "<div style=\"font-size:32px;color:#a1a1aa;text-align:center;margin:auto\">Order items appear here live as you speak</div>";
+    return "<div class=\"v-speaker\"><div class=\"v-speaker-hd\"><div><h1>DRIVE-THRU · LANE " + d.lane + "</h1><div style=\"font-size:20px;color:#e4e4e7\">" + callout + "</div></div><div style=\"display:flex;gap:10px\">" + ctx.B("Lane 1", "dtLane", { n: 1 }, "btn") + ctx.B("Lane 2", "dtLane", { n: 2 }, "btn") + ctx.B("Back to Drive Thru", "open", { to: "drivethru" }, "btn primary") + "</div></div><div class=\"v-speaker-lines\">" + lineHtml + "</div><div class=\"v-speaker-tot\"><span>" + (t ? "Subtotal " + ctx.money(t.sub) + " · Tax " + ctx.money(t.tax) : "") + "</span><span>" + (t ? "TOTAL " + ctx.money(t.total) : "") + "</span></div></div>";
+  }
+
+  function renderModal(ctx, md, _shell, cancel) {
+    var RV = root.RunnerVertical, S = ctx.S, B = ctx.B, money = ctx.money, esc = ctx.esc;
+    if (!RV || !md) return null;
+    var shell = function (title, body, footer) { return _shell(title, body + '<div class="acts">' + (footer || '') + '</div>', true); };
+    switch (md.type) {
+      case "vShiftHandoff": {
+        var servers = ctx.EMPS.filter(function (e) { return e.active !== false; });
+        var fromId = md.fromId || S.user;
+        var toId = md.toId || (servers.find(function (e) { return e.id !== fromId; }) || servers[0] || {}).id;
+        var count = S.orders.filter(function (o) { return ctx.isOpen(o) && o.table && o.server === fromId; }).length;
+        var fromHtml = servers.map(function (e) { return B("From: " + esc(e.name), "vSetModal", { k: "fromId", v: e.id }, "v-choice" + (e.id === fromId ? " on" : "")); }).join("");
+        var toHtml = servers.map(function (e) { return B("To: " + esc(e.name), "vSetModal", { k: "toId", v: e.id }, "v-choice" + (e.id === toId ? " on" : "")); }).join("");
+        return shell("Shift-Change Bulk Table Handoff", "<p>Transfer all <b>" + count + "</b> open table(s) in one tap.</p><div class=\"v-modal-grid\">" + fromHtml + "</div><div class=\"v-modal-grid\">" + toHtml + "</div>", cancel + B("Transfer " + count + " Table(s)", "vDoShiftHandoff", { fromId: fromId, toId: toId }, "primary", { dis: !count || fromId === toId }));
+      }
+      case "vPairingsCellar": {
+        if (!S.cellar) S.cellar = RV.DEFAULT_CELLAR.map(function (x) { return Object.assign({}, x); });
+        var pHtml = RV.WINE_PAIRINGS.map(function (wp) { return B(esc(wp.name) + "<br><small>" + money(wp.price) + "</small>", "vAddWinePairing", { id: wp.id }, "v-choice"); }).join("");
+        var cRows = S.cellar.map(function (b) { return "<div style=\"display:flex;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid var(--rule,#ddd);gap:8px\"><div><b>" + esc(b.name) + "</b><br><small>" + b.bottlesOnHand + " sealed btl · " + b.openBottleGlasses + "/" + b.glassesPerBottle + " open glasses</small></div><div style=\"display:flex;gap:6px\">" + B("Glass " + money(b.glassPrice), "vCellarPour", { id: b.id, mode: "glass" }, "btn sm") + B("Bottle " + money(b.bottlePrice), "vCellarPour", { id: b.id, mode: "bottle" }, "btn sm primary") + "</div></div>"; }).join("");
+        return shell("Wine Pairings & Cellar Inventory", "<div style=\"font-weight:700;margin-bottom:6px\">Tasting Menu Wine Pairings</div><div class=\"v-modal-grid\">" + pHtml + "</div><div style=\"font-weight:700;margin:12px 0 6px\">Bottle-vs-Glass Cellar Inventory</div>" + cRows, cancel);
+      }
+      case "vHouseAccounts": {
+        if (!S.houseAccounts) S.houseAccounts = [];
+        var sum = RV.houseAccountSummary(S.houseAccounts);
+        var rows = S.houseAccounts.map(function (inv) { return "<div style=\"display:flex;justify-content:space-between;align-items:center;padding:8px;border-bottom:1px solid var(--rule,#ddd)\"><div><b>" + esc(inv.accountName) + "</b> · #" + esc(inv.orderNo || inv.id.slice(-4)) + "<br><small>Amount " + money(inv.amountCents) + " · Paid " + money(inv.paidCents) + " · <b>" + inv.status.toUpperCase() + "</b></small></div>" + (inv.status !== "paid" ? B("Mark Paid", "vPayHouseInv", { id: inv.id }, "btn sm primary") : "<span class=\"v-pill ok\">PAID</span>") + "</div>"; }).join("") || "<p class=muted>No house account invoices yet.</p>";
+        return shell("House Accounts AR Ledger", "<div style=\"display:flex;gap:12px;margin-bottom:12px\"><span class=\"v-pill warn\">Open AR: " + money(sum.openCents) + " (" + sum.openCount + ")</span><span class=\"v-pill ok\">Collected: " + money(sum.paidCents) + "</span></div><div style=\"max-height:260px;overflow:auto\">" + rows + "</div>", cancel + B("New Sample Invoice ($150)", "vAddHouseInv", {}, "primary"));
+      }
+      case "vDtPark": {
+        var spots = [1, 2, 3, 4, 5, 6].map(function (sp) { return B("Spot #" + sp, "vDtParkConfirm", { spot: sp }, "v-choice"); }).join("");
+        return shell("Pull Forward / Park Car", "<p>Assign this car to a numbered Pull-Forward spot to clear the drive-thru window.</p><div class=\"v-modal-grid\">" + spots + "</div>", cancel);
+      }
+      case "vDtSos": {
+        var rep = RV.dtSosReport(ctx.dtOrders(), S.vertical);
+        return shell("Drive-Thru Speed-of-Service (SOS) Report", "<div class=\"v-modal-grid\"><div class=\"v-choice\">Cars Served<br><b>" + rep.count + "</b></div><div class=\"v-choice\">Avg Order Take<br><b>" + rep.avgOrderTakeSec + "s</b></div><div class=\"v-choice\">Avg Window<br><b>" + rep.avgWindowSec + "s</b></div><div class=\"v-choice\">Avg Total Lane<br><b>" + rep.avgTotalSec + "s</b></div><div class=\"v-choice\">SLA Pass Rate<br><b>" + rep.slaPassPct + "%</b></div></div>", cancel);
+      }
+      case "vThrottleCfg": {
+        var cfg2 = RV.getCfg(S.vertical);
+        return shell("Online Kitchen Throttling & Dynamic Prep Time", "<div style=\"display:flex;flex-direction:column;gap:10px\"><label>Max online orders per 15-min window: <input type=\"number\" min=\"1\" max=\"200\" data-input=\"vThrottleMax\" value=\"" + cfg2.throttleMaxOrders15m + "\" style=\"width:80px\"></label><label>Base prep time (minutes): <input type=\"number\" min=\"5\" max=\"90\" data-input=\"vBasePrep\" value=\"" + cfg2.basePrepMinutes + "\" style=\"width:80px\"></label><label><input type=\"checkbox\" data-input=\"vDynPrep\" " + (cfg2.dynamicPrepEnabled ? "checked" : "") + "> Enable dynamic prep-time quoting from live KDS backlog</label></div>", cancel + B("Save Throttling", "vSaveThrottleCfg", {}, "primary"));
+      }
+      default: return null;
+    }
+  }
+
+  root.RunnerVerticalUI = {
+    injectCss: injectCss,
+    renderSpeakerBoard: renderSpeakerBoard,
+    renderModal: renderModal
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
 <script>
 "use strict";
 /* Runner POS prototype: a station and a PAX A6630 handheld. Each device has its own UI state; orders, tickets, time,
@@ -20333,9 +20900,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.171";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.172";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 239;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 240;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
@@ -21671,6 +22238,9 @@ function tenderAdjNote(g, c) {
   return `A ${formatPctRate(x || g)}% ${kind === "cash_discount" ? "discount" : "surcharge"} applies to ${on} payments.${tips}`;
 }
 function checkTotals(c) {
+  const RV = typeof window !== "undefined" && window.RunnerVertical;
+  const vOrd = typeof S !== "undefined" && S && S.orders && S.orders.find(o => o && o.checks && o.checks.includes(c));
+  if (RV && vOrd && !vOrd.closed) { try { RV.evalAutoGratuity(vOrd, c, CHARGES); } catch (_e) {} }
   const live = c.lines.filter(l => l.status !== "void" && l.status !== "held");   // M2: held items aren't billed until they're fired
   const sub = live.reduce((s, l) => s + lineGross(l), 0);
   const itemDisc = live.reduce((s, l) => s + lineDisc(l), 0);
@@ -21980,6 +22550,8 @@ function maybeClose(o) {
   return false;
 }
 function sendLines(o, pred, label = "Sent") {
+  if (o && o.dt && !o.dt.orderTakenAt) { o.dt.orderTakenAt = now(); o.dt.windowAt = now(); }
+  if (window.RunnerVertical && o && S && S.e86) { try { const toSend = allLines(o).filter(l => pred(l) && l.status !== "void"); const newlyOut = window.RunnerVertical.decrementStockOnLines(toSend, S.e86); if (newlyOut.length) snack("Auto-86: " + newlyOut.length + " item(s) reached 0 stock.", true); } catch (_e) {} }
   sendLines.gaps = [];
   /* b14 (#4): a line already on a kitchen ticket (sent from another device, merged here) is never sent twice */
   const onTk = new Set(); (S.tickets || []).forEach(t => { if (t.orderId === o.id && !t.isVoid) (t.lineIds || []).forEach(id => onTk.add(id)); });
@@ -27306,7 +27878,7 @@ function run(name, arg) {
   try { const o = curOrder(); if (o && isOpen(o)) { const top = allLines(o).reduce((m, l) => Math.max(m, l.status === "void" ? 0 : l.seat || 0), 0); if (top > (o.guests || 0)) { o.guests = top; logO(o, `Guests changed to ${top} (seat ${top} used)`); } } } catch (e) { /* b168: guests follow the seats used */ }
   try { const o = curOrder(); if (o) syncTaxEx(o); const po = S.pay && ord(S.pay.orderId); if (po && po !== o) syncTaxEx(po); } catch (e) { /* b170: never block an action */ }
   try { const o = curOrder(); if (o) splitTaxBalance(o); const po = S.pay && ord(S.pay.orderId); if (po && po !== o) splitTaxBalance(po); } catch (e) { /* b168 bug 11: never block an action */ }
-  if (S.kdsLock && S.user && !S.locked && !S.modal && S.screen !== "kds") go("kds");   // signing in on a kitchen screen lands on it
+  if (S.kdsLock && S.user && !S.locked && !S.modal && S.screen !== "kds" && S.screen !== "orderboard") go("kds");   // signing in on a kitchen screen lands on it (the Order-Ready Board is part of the kitchen screen)
 }
 /* ===== Shared UI: helpers, icons, dialogs, lock screen, shared screen bodies, render. Both devices use these. ===== */
 const ARG = a => esc(JSON.stringify(a ?? {}));
@@ -28879,8 +29451,9 @@ function kdsCard(t, ro, canBump) {
   const dis = (ro || !canBump) ? " disabled" : "", hl = S.kds.allDay && S.kds.hl, hit = hl && kdsLinesFor(t).some(l => l.name === hl && l.status !== "void");
   return `<div class="ticket card ${lvl}${hl ? (hit ? " kd-hit" : " kd-dim") : ""}${togo ? " togo" : ""}${S.kds.alert === t.id ? " newt" : ""}" data-tid="${esc(t.id)}"${ro ? "" : ` data-kt="${Number(t.sentAt) || 0}"`}><button type="button" class="kt-hd" data-act="${ro ? "kdsRecall" : "kdsDone"}" data-arg="${ARG({ t: t.id })}"${dis}${!ro && !canBump ? ` title="${BUMP_HINT}"` : ""}>
       <span class="kt-meta"><span class="kt-title"><span class="kt-no">${ordHead(o)}</span>${ordHas(o) ? `<span class="kt-ref">${ordRefText(o)}</span>` : ""}${t.isVoid ? '<span class="kt-fire">VOID</span>' : fires.length > 1 ? `<span class="kt-fire">${round} of ${fires.length}</span>` : ""}<span class="kt-lbl">${esc(orderLabel(o))}</span></span><span class="kt-sub">${ro && kdsAutoCleared(t) ? '<span class="kt-sb kt-auto">Auto-cleared</span>' : ""}<span class="kt-sb">${esc(initials(emp(o.server).name))}</span><span class="kt-sb">${o.guests}g</span><span class="kt-sb">${esc(o.dining)}</span>${t.hh || t.kiosk ? `<span class="kt-sb kt-from">${esc(t.from || (t.kiosk ? "Table kiosk" : "Handheld"))}</span>` : ""}${o.test ? '<span class="kt-np kt-test">TEST ORDER</span>' : ""}${t.recalled && !ro ? '<span class="kt-rcl">RECALLED</span>' : ""}${o.closedAt || paid || ((o.mode === "table" || o.mode === "tab") && S.kds.payDine !== true) ? "" : '<span class="kt-np">⊘ NOT PAID</span>'}</span>
-      <span class="kt-badges">${t.isVoid ? '<span class="kt-badge">VOID</span>' : ""}${t.recalled && !ro ? '<span class="kt-badge">RECALLED</span>' : ""}${t.isVoid ? "" : `<span class="kt-badge">${esc(String(t.what || "Sent").toUpperCase())}</span>`}${(o.mode === "table" || o.mode === "tab") && S.kds.payDine !== true ? "" : `<span class="kt-badge">${o.closedAt ? "CHECK CLOSED" : paid ? "PAID" : "NOT PAID"}</span>`}${o.readyText ? '<span class="kt-badge">TEXT WHEN READY</span>' : ""}</span></span>
+      <span class="kt-badges">${o.rush ? '<span class="v-kds-rush">RUSH</span>' : ""}${o.vip || (o.guest && o.guest.vip) ? '<span class="v-kds-vip">VIP</span>' : ""}${t.isVoid ? '<span class="kt-badge">VOID</span>' : ""}${t.recalled && !ro ? '<span class="kt-badge">RECALLED</span>' : ""}${t.isVoid ? "" : `<span class="kt-badge">${esc(String(t.what || "Sent").toUpperCase())}</span>`}${(o.mode === "table" || o.mode === "tab") && S.kds.payDine !== true ? "" : `<span class="kt-badge">${o.closedAt ? "CHECK CLOSED" : paid ? "PAID" : "NOT PAID"}</span>`}${o.readyText ? '<span class="kt-badge">TEXT WHEN READY</span>' : ""}</span></span>
       <span class="kt-time">${ro ? hm(kdsClearAt(t)) : ka.text}</span></button>
+    ${o.dt && window.RunnerVertical ? (function(){ const RV = window.RunnerVertical, bg = RV.bagCheckStatus(o), sos = RV.dtSosMetrics(o, S.vertical); return "<div class='v-kds-dt'><span>CAR: " + esc(RV.dtVehicleCallout(o, o.dt.pos || "")) + "</span><span class='v-pill " + (sos.totalTone === "red" ? "bad" : sos.totalTone === "yellow" ? "warn" : "ok") + "'>" + sos.totalSec + "s</span>" + B("Bags: " + bg.bags, "vDtBagCount", { id: o.id }, "v-bag-chk") + B("Expo " + bg.checked + "/" + bg.total + (bg.ready ? " ✓" : ""), "vDtBagCheckAll", { id: o.id }, "v-bag-chk" + (bg.ready ? " on" : "")) + "</div>"; })() : ""}
     ${groups.map(g => `<div class="kt-grp">${esc(g.g)}</div>` + g.ls.map(l => `<button type="button" class="kt-line${t.struck.includes(l.id) ? " struck" : ""}${hl && l.name === hl ? " kd-hl" : ""}${l.status === "void" ? " voided" : ""}" data-act="kdsStrike" data-arg="${ARG({ t: t.id, l: l.id })}"${l.status === "void" ? " disabled" : dis}>
       <span class="kt-q">${l.status === "void" ? `<s>${l.qty}</s>` : l.qty}</span><span class="kt-b"><span class="kt-n">${esc(l.name)}${l.seat ? ` <span class="muted small">seat ${l.seat}</span>` : ""}</span>${l.status === "void" ? '<span class="kt-vtag">VOID</span>' : ""}${l.mods.map(m => `<span class="kt-m${m.sr ? " req" : ""}${m.ing ? " kt-ing" + (m.pre === "No" ? " kt-no" : "") : ""}${POR_TXT[m.por] ? " pz-m" : ""}">${POR_TXT[m.por] ? pzGlyph(m.por) : ""}${esc(modLabel(m))}</span>`).join("")}${l.special ? `<span class="kt-m req">Request: ${esc(l.special)}</span>` : ""}</span></button>`).join("")).join("")}
     ${ro ? `<div class="kt-ft">${B("Recall", "kdsRecall", { t: t.id }, "block", { dis: !canBump })}</div>` : `<div class="kt-ft">${canBump ? B("Done", "kdsDone", { t: t.id }, "primary block") : B(`${ic("lock", 16)} View only`, "kdsDone", { t: t.id }, "block viewonly", { dis: true, title: BUMP_HINT })}</div>`}</div>`;
@@ -29061,6 +29634,9 @@ function modalHtml() {
   const cancel = B("Cancel", "modalClose", {}, "lg", { back: true });
   const shell = (title, body, wide = false, noX = false) => `<div class="scrim"><div class="modal${wide ? " wide" : ""}" role="dialog" aria-label="${esc(title)}"><div class="modal-hd"><h2>${esc(title)}</h2>${noX ? "" : B(ic("close", 20), "modalClose", {}, "ghost icon", { title: "Close", back: true })}</div>${body}</div></div>`;
   switch (md.type) {
+    case "vShiftHandoff": case "vPairingsCellar": case "vHouseAccounts": case "vDtPark": case "vDtSos": case "vThrottleCfg": {
+      return window.RunnerVerticalUI ? window.RunnerVerticalUI.renderModal(vCtx(), md, shell, cancel) : "";
+    }
     case "fdPacing": {
       const FD = window.RunnerFineDining;
       const rows = (md.courses || []).map(k => {
@@ -30442,7 +31018,7 @@ function homeSections() {
   return [
     ["Mode", [{ label: "Table service", sub: "Floor plan and tables", to: "tables", perm: "ORDER", icon: "table" }, { label: "Quick order", sub: "Counter or to-go check", to: "quick", perm: "ORDER", icon: "quick" },
       { label: "All orders", sub: "Search, reopen, refund", to: "allchecks", act: "openAllChecks", perm: "ORDER", icon: "checks" }, { label: "Bar tabs", sub: `${tabs} open`, to: "tabs", perm: "ORDER", icon: "tabs" },
-      { label: "Orders hub", sub: hubSub(), to: "pending", perm: "ORDER", icon: "clock" }, { label: "Kitchen display", sub: `${tix} ticket${tix === 1 ? "" : "s"} up`, to: "kds", perm: "VIEW_KDS", icon: "kds" },
+      { label: "Orders hub", sub: hubSub(), to: "pending", perm: "ORDER", icon: "clock" }, { label: "Kitchen display", sub: `${tix} ticket${tix === 1 ? "" : "s"} up`, to: "kds", perm: "VIEW_KDS", icon: "kds" }, { label: "Order board", sub: "Preparing & ready for pickup", to: "orderboard", act: "kdsOrderBoard", perm: "VIEW_KDS", icon: "checks" },
       { label: "Gift cards", sub: `${gifts} active`, to: "gifts", perm: "GIFT_CARDS", icon: "gift" }, { label: "Customers", sub: `${loyaltyList().length} with rewards`, to: "customers", perm: "ORDER", icon: "users" }]],
     ["Shift", [{ label: "Time clock", sub: sh ? `In as ${sh.job} since ${hm(sh.in)}` : "Not clocked in", to: "timeclock", icon: "clock" }, { label: "Shift review", sub: "Closeout and report", to: "shift", icon: "shift" },
       { label: "Tip adjust", sub: `${myTips} waiting`, to: "tips", perm: "ADJUST_TIPS_OWN", icon: "tips" }]],
@@ -30994,7 +31570,7 @@ function checksScreen() {   // v1.19 bug 3: All orders (replaces Find closed che
     : S.checks.view === "table" ? acTable(d.rows) : `<div class="ac-cards">${d.rows.map(acCard).join("")}</div>`;
   const keepNote = (d.tab === "closed" || d.tab === "void") && !d.q && (S.checks.date || "24h") === "24h" && d.rows.length ? `<div class="ac-keep muted small">Showing checks closed or voided in the last 24 hours. Use Advanced search to pull any date range.</div>` : "";
   // b4 #2 (Tyler): same header bar as Table service / the order screen: All tables + New order, same size, spacing and fonts (the absolute chrome-r "wide"); title stays on the left
-  return stateBanners() + `<div class="pbody ac-pb">${chromeRight(can("ORDER") ? actBtn("All tables", "table", "open", { to: "tables" }) + actBtn("New order", "plus", "open", { to: "quick" }) : "", "wide")}<div class="chrome ac-chrome"><div class="chrome-l">${backBtn()}<div class="chrome-t"><b>All orders</b><span>${acMineOnly() ? "My checks" : "Everyone's"}</span></div></div></div>` + `<div class="body ac"><div class="ac-left">${S.checks.panel ? acPanelHtml() : acDetails(r)}</div><div class="ac-main">${acHeader(d)}<div class="ac-list">${list}${keepNote}</div></div></div>${acAdvHtml()}</div>`;
+  return stateBanners() + `<div class="pbody ac-pb">${chromeRight(B("House AR", "vOpenHouseAccounts", {}, "act-btn") + (can("ORDER") ? actBtn("All tables", "table", "open", { to: "tables" }) + actBtn("New order", "plus", "open", { to: "quick" }) : ""), "wide")}<div class="chrome ac-chrome"><div class="chrome-l">${backBtn()}<div class="chrome-t"><b>All orders</b><span>${acMineOnly() ? "My checks" : "Everyone's"}</span></div></div></div>` + `<div class="body ac"><div class="ac-left">${S.checks.panel ? acPanelHtml() : acDetails(r)}</div><div class="ac-main">${acHeader(d)}<div class="ac-list">${list}${keepNote}</div></div></div>${acAdvHtml()}</div>`;
 }
 /* ===== All orders: tabs, search, quick filters, closed-check actions, Advanced Search ===== */
 const AC_TABS = [["all", "All"], ["open", "Open"], ["paid", "Paid"], ["closed", "Closed"], ["void", "Voided"]];
@@ -33724,7 +34300,7 @@ function kdsScreen() {
   const stOpts = Object.entries(STATIONS).map(([v, l]) => [v, v === Object.keys(STATIONS)[0] ? "All prep stations" : l.replace(" (all stations)", "")]);
   return `<div class="kds-grid"><div class="kds-top">${LK ? `<span class="kds-lk" title="Locked kitchen screen">${ic("lock", 18)}</span>` : `<button type="button" class="kt-back" data-act="back" data-arg="{}" data-back="1" aria-label="Back">${ic("back", 22)}</button>`}
       <div class="kds-st"><span class="kst sel kds-lkname">${esc(stLbl)}</span>${LK ? `<span class="kds-lksub">Kitchen screen · ${active.length} open</span>` : ""}</div><span class="grow"></span>
-      ${B(`${ic("clock", 20)} Held`, "fdKdsHeld", {}, "ktb" + (fdState().kdsHeldOnly ? " sel" : ""))}${B(`${ic("list", 20)} All day view`, "kdsToggle", { k: "allDay" }, "ktb" + (k.allDay ? " sel" : ""))}${B(`${ic("clock", 20)} Recently fulfilled`, "kdsToggle", { k: "recent" }, "ktb" + (k.recent ? " sel" : ""))}${B(`${ic("sync", 20)} Recall`, "kdsRecall", {}, "ktb", { dis: !canBump })}${B(ic("more", 22), "kdsMenu", {}, "ktb kmore" + (k.menu ? " sel" : ""), { title: "Display options" })}${LK ? B(`${ic("lock", 20)} Exit`, "kdsExit", {}, "ktb") : ""}</div>
+      ${B(`${ic("checks", 20)} Order board`, "kdsOrderBoard", {}, "ktb")}${(function(){ const RV = window.RunnerVertical; if (!RV) return ""; const vt = RV.kitchenThrottleStatus(S.orders.filter(x => x.online && (now() - x.opened) < 900000).length, active.length, S.vertical); return B("Online: " + vt.quotedPrepMin + "m" + (vt.throttled ? " THROTTLED" : "") + " (" + vt.recentOnlineCount15m + "/" + vt.maxOrders15m + ")", "vOpenThrottleCfg", {}, "ktb"); })()}${B(`${ic("clock", 20)} Held`, "fdKdsHeld", {}, "ktb" + (fdState().kdsHeldOnly ? " sel" : ""))}${B(`${ic("list", 20)} All day view`, "kdsToggle", { k: "allDay" }, "ktb" + (k.allDay ? " sel" : ""))}${B(`${ic("clock", 20)} Recently fulfilled`, "kdsToggle", { k: "recent" }, "ktb" + (k.recent ? " sel" : ""))}${B(`${ic("sync", 20)} Recall`, "kdsRecall", {}, "ktb", { dis: !canBump })}${B(ic("more", 22), "kdsMenu", {}, "ktb kmore" + (k.menu ? " sel" : ""), { title: "Display options" })}${LK ? B(`${ic("lock", 20)} Exit`, "kdsExit", {}, "ktb") : ""}</div>
     ${canBump ? "" : `<div class="kds-ro"><b>View only.</b> ${BUMP_HINT} to bump or recall tickets.</div>`}
     ${k.menu ? `<div class="kds-opts"><div class="col small"><b>Prep station</b>${seg(stOpts, stNow, "kdsSet", "station")}</div><div class="col small"><b>Ticket size</b>${seg([["S", "Small"], ["M", "Medium"], ["L", "Large"]], k.size, "kdsSet", "size")}</div><div class="col small"><b>Columns</b>${seg([[3, "3"], [4, "4"], [5, "5"], [6, "6"], [7, "7"], [8, "8"]], k.cols, "kdsSet", "cols")}</div><div class="col small"><b>Layout</b>${seg([["flow", "Flow"], ["grid", "Fixed grid"]], k.layout || "flow", "kdsSet", "layout")}</div><div class="col small"><b>Paid / Not paid on dine-in tickets</b>${seg([[false, "Off"], [true, "On"]], k.payDine === true, "kdsSet", "payDine")}</div>${k.layout === "grid" ? `<div class="col small"><b>Rows</b>${seg([[1, "1"], [2, "2"], [3, "3"], [4, "4"]], k.rows || 2, "kdsSet", "rows")}</div><div class="col small"><b>Long tickets</b>${seg([["scroll", "Scroll in the box"], ["span", "Continue into the next box"]], k.span === "span" ? "span" : "scroll", "kdsSet", "span")}</div>` : ""}${B("Close", "kdsMenu", {}, "sm")}</div>` : ""}
     <div class="kds-body kds-sz-${k.size}">${bodyHtml}</div>${pager}</div>`;
@@ -33735,7 +34311,7 @@ const sPage = (t, sub, body, extra) => () => page(t, typeof sub === "function" ?
 var SCREENS = { home, tables: floor, order: orderScreen, split: splitScreen, pay: payScreen, checks: checksScreen, kds: kdsScreen,
   pending: sPage("Orders hub", () => hubSub(), pendingBody), tabs: sPage("Bar tabs", () => `${S.orders.filter(o => isOpen(o) && o.mode === "tab").length} open`, tabsBody),
   timeclock: sPage("Time clock", "", timeBody), shift: sPage("Shift review", () => { const sh = shiftSteps().sh; return sh ? `${hm(sh.in)} to ${sh.out ? hm(sh.out) : "now"}` : "No shift today"; }, shiftBody),
-  tips: sPage("Tip adjust", () => S.batchClosed ? "Batch closed: tips are locked" : `Card payments today · ${allPayments().filter(({ p }) => p.tender === "card" && !p.voided && !p.adjusted && (!S.tips.mine || p.by === S.user)).length} waiting`, tipsBody), shifts: sPage("Employee shifts", "A reason is required. Edits are logged.", shiftsBody, () => B("Add punch", "timeAdj", {}, "primary b182-add")), empMgr: sPage("Employee manager", () => `${empList().filter(e => !e.archived).length} active · Changes are logged`, empMgrBody),
+  tips: sPage("Tip adjust", () => S.batchClosed ? "Batch closed: tips are locked" : `Card payments today · ${allPayments().filter(({ p }) => p.tender === "card" && !p.voided && !p.adjusted && (!S.tips.mine || p.by === S.user)).length} waiting`, tipsBody), shifts: sPage("Employee shifts", "A reason is required. Edits are logged.", shiftsBody, () => B("Shift handoff", "vOpenShiftHandoff", {}, "b182-add") + B("Add punch", "timeAdj", {}, "primary b182-add")), empMgr: sPage("Employee manager", () => `${empList().filter(e => !e.archived).length} active · Changes are logged`, empMgrBody),
   cash: sPage("Cash drawers", "Expected cash updates with every cash payment", cashBody), e86: sPage("86 / quick edit", "Changes reach every device right away", e86Body),
   reports: sPage("Reports", () => S.reportsMine ? "Just me, today" : "Everyone, today", reportsBody),
   transfer: sPage("Transfer checks", "Change the server on open checks", transferBody), batch: sPage("Close out day", () => S.batchClosed ? "Batch closed" : "Checklist, then batch close", batchBody),
@@ -33780,6 +34356,7 @@ const MODE_TILES = () => [
   { label: "All Orders", hint: "Open, paid, search", to: "allchecks", act: "openAllChecks", perm: "ORDER", icon: "checks" },
   { label: "Bar Tabs", hint: "Pre-auth tabs", to: "tabs", perm: "ORDER", icon: "tabs" },
   { label: "Kitchen Display", hint: "Expo / prep", to: "kds", perm: "VIEW_KDS", icon: "kds" },
+  { label: "Order Board", hint: "Preparing & ready for pickup", to: "orderboard", act: "kdsOrderBoard", perm: "VIEW_KDS", icon: "checks" },
   { label: "Gift Cards", hint: "Sell & balance", to: "gifts", perm: "GIFT_CARDS", icon: "gift" },
   { label: "Orders Hub", hint: "Online, pending, scheduled", to: "pending", perm: "ORDER", icon: "status", badge: hubCount() }].filter(t => modeOn(t.to) && homeModeShown(t.to));
 const MGR_TILES = () => [
@@ -33831,24 +34408,30 @@ const dtVeh = o => { const v = o.dt || {}; return [[v.color, v.type].filter(Bool
 const dtModFor = o => !!(o && S.cur.mod && !S.cur.mod.lineId && S.cur.orderId === o.id);
 function drivethruScreen() {
   if (!modeOn("drivethru")) { blockHiddenMode("drivethru"); return home(); }
-  const d = dtS(), all = dtOrders(), lane = all.filter(o => !o.dt.handed && o.dt.lane === d.lane), done = all.filter(o => o.dt.handed && o.dt.lane === d.lane).sort((a, b) => b.dt.handed - a.dt.handed).slice(0, 8);
-  const hd = all.filter(o => o.dt.handed), avg = hd.length ? hd.reduce((s, o) => s + (o.dt.handed - o.opened), 0) / hd.length : 0;
-  let o = d.sel && ord(d.sel); if (!o || !o.dt || o.dt.handed) { o = lane[0] || null; d.sel = o ? o.id : null; }
-  const card = (x, sel) => { const v = x.dt, pd = dtPaid(x), k = dtKitchen(x);
-    return B(`<span class="dq-r"><b>#${x.no}</b><span>${x.dt.handed ? ago(x.dt.handed) + " ago" : ago(x.opened)}</span></span><span class="dq-v">${v.color ? `<i>${esc(v.color)}</i> ` : ""}${esc([v.type, v.make].filter(Boolean).join(" · ") || "No vehicle yet")}${v.note ? ` · note: ${esc(v.note)}` : ""}</span><span class="dq-b"><span class="pill ${pd ? "ok" : "bad"}">${pd ? "Paid" : "Not paid"}</span>${x.dt.handed ? "" : `<span class="pill ${rCls(k)}">${k}</span>`}</span>`, "dtSel", { id: x.id }, "dq" + (sel ? " on" : ""), {}); };
+  const RV = window.RunnerVertical, vCfg = RV ? RV.getCfg(S.vertical) : {};
+  const d = dtS(), all = dtOrders();
+  const lane = all.filter(o => !o.dt.handed && !o.dt.parkedSpot && o.dt.lane === d.lane).sort((a, b) => ((a.dt.seq ?? a.opened) - (b.dt.seq ?? b.opened)));
+  lane.forEach((x, idx) => { x.dt.pos = idx + 1; });
+  const parked = all.filter(o => !o.dt.handed && o.dt.parkedSpot).sort((a, b) => (a.dt.parkedSpot - b.dt.parkedSpot));
+  const done = all.filter(o => o.dt.handed && o.dt.lane === d.lane).sort((a, b) => b.dt.handed - a.dt.handed).slice(0, 8);
+  const sosRep = RV ? RV.dtSosReport(all, vCfg) : { avgTotalSec: 0, slaPassPct: 100 };
+  let o = d.sel && ord(d.sel); if (!o || !o.dt || o.dt.handed) { o = lane[0] || parked[0] || null; d.sel = o ? o.id : null; }
+  const card = (x, sel, posIdx) => { const v = x.dt, pd = dtPaid(x), k = dtKitchen(x), sos = RV ? RV.dtSosMetrics(x, vCfg) : null;
+    const toneCls = sos ? (sos.totalTone === "red" ? "bad" : sos.totalTone === "yellow" ? "warn" : "ok") : "ok";
+    const badge = posIdx ? ("L" + v.lane + " #" + posIdx) : ("#" + x.no);
+    const reord = posIdx && posIdx > 1 ? "<div style=\"display:flex;gap:4px;margin:-4px 0 6px 0\">" + B("↑ Move up", "vDtReorder", { id: x.id, dir: "up" }, "btn sm") + B("Skip to front", "vDtReorder", { id: x.id, dir: "front" }, "btn sm") + "</div>" : "";
+    return "<div>" + B("<span class=\"dq-r\"><b>" + badge + " · #" + x.no + "</b><span class=\"v-pill " + toneCls + "\">" + (x.dt.handed ? ago(x.dt.handed) + " ago" : (sos ? sos.totalSec + "s" : ago(x.opened))) + "</span></span><span class=\"dq-v\">" + (v.color ? "<i>" + esc(v.color) + "</i> " : "") + esc([v.type, v.make].filter(Boolean).join(" · ") || "No vehicle yet") + (v.plate ? " · <b>[" + esc(v.plate.toUpperCase()) + "]</b>" : "") + (v.note ? " · " + esc(v.note) : "") + "</span><span class=\"dq-b\"><span class=\"pill " + (pd ? "ok" : "bad") + "\">" + (pd ? "Paid" : "Not paid") + "</span>" + (x.dt.handed ? "" : "<span class=\"pill " + rCls(k) + "\">" + k + "</span>") + (sos && !x.dt.handed ? "<span class=\"v-pill info\">Take " + sos.orderTakeSec + "s · Win " + sos.windowSec + "s</span>" : "") + "</span>", "dtSel", { id: x.id }, "dq" + (sel ? " on" : ""), {}) + reord + "</div>"; };
+  const parkCard = x => { const pd = dtPaid(x), pSec = x.dt.parkedAt ? Math.max(0, Math.round((now() - x.dt.parkedAt) / 1000)) : 0;
+    return "<div class=\"v-dt-park-card\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:4px\"><b>Spot " + x.dt.parkedSpot + " · #" + x.no + "</b><span class=\"v-pill " + (pSec > 180 ? "bad" : pSec > 90 ? "warn" : "ok") + "\">" + pSec + "s parked</span></div><div style=\"font-size:12px;margin-bottom:6px\">" + esc(dtVeh(x)) + (x.dt.plate ? " · [" + esc(x.dt.plate.toUpperCase()) + "]" : "") + " · <span class=\"pill " + (pd ? "ok" : "bad") + "\">" + (pd ? "Paid" : "Not paid") + "</span></div><div style=\"display:flex;gap:4px;flex-wrap:wrap\">" + B("Select", "dtSel", { id: x.id }, "btn sm") + B("Return to lane", "vDtUnpark", { id: x.id }, "btn sm") + B("Hand off", "vDtHandSpot", { id: x.id }, "btn sm primary") + "</div></div>"; };
   const cats = CATS.filter(c => ITEMS.some(i => inCat(i, c.id))), cat = d.cat && cats.find(c => c.id === d.cat) ? d.cat : cats[0].id;
   const items = ITEMS.filter(i => inCat(i, cat)), ccol = (cats.find(c => c.id === cat) || {}).color;
   const c = o && o.checks[0], t = c ? checkTotals(c) : null, lines = o ? allLines(o).filter(l => !l.voided) : [];
-  const right = `<div class="dt-cur"><div class="dt-ch">Current order</div><div class="dt-lines">${lines.length ? lines.map(l => `<div class="dt-ln"><span>${l.qty} × ${esc(l.name)}${l.mods && l.mods.length ? `<small>${esc(l.mods.map(m => m.name || m).join(", "))}</small>` : ""}</span><b>${money(l.price * l.qty)}</b></div>`).join("") : `<div class="dt-empty">${o ? "Tap items to add" : "Tap + New order when a car pulls up"}</div>`}</div>
-    ${t ? `<div class="dt-tot"><div><span>Subtotal</span><span>${money(t.sub)}</span></div><div><span>Tax</span><span>${money(t.tax)}</span></div><div class="big"><span>Total</span><span>${money(t.total)}</span></div></div>` : ""}</div>`;
-  const fld = (k, v, act, arg = {}) => B(`<small>${k}</small><b>${esc(v)}</b>`, act, arg, "dt-f");
-  const top = `<div class="chrome"><div class="chrome-l">${backBtn()}<div class="chrome-t"><b>Drive Thru</b></div>${[1, 2].map(n => CH(`Lane ${n}`, "dtLane", { n }, d.lane === n ? "on" : "")).join("")}</div><div class="chrome-r"><span class="dt-avg">${hd.length ? `Avg ${ago(now() - avg)}` : "Avg —"} · ${all.filter(x => !x.dt.handed).length} cars</span>${B("Hand off", "dtHand", {}, "", { dis: !o })}${B("+ New order", "dtNew", {}, "primary")}</div></div>`;
-  return stateBanners() + top + `<div class="dt"><aside class="dt-q"><div class="dt-qh"><span>In lane</span><em>${lane.length} pending</em></div>${lane.map(x => card(x, o && x.id === o.id)).join("") || `<div class="dt-empty">No cars in Lane ${d.lane}</div>`}
-    <div class="dt-qh"><span>Handed off</span><em>today</em></div>${done.map(x => card(x, false)).join("") || `<div class="dt-empty">None yet</div>`}</aside>
-    <div class="dt-main">${o ? `<div class="dt-fs">${fld("Check", "#" + o.no, "dtOpenFull")}${fld("Vehicle", dtVeh(o), "dtVehicle")}${fld("Dining", o.dining, "dtDining")}${fld("Lane", "Lane " + o.dt.lane, "dtMoveLane")}</div>` : ""}
-    <div class="dt-mid"><div class="dt-cats">${cats.map(x => B(esc(x.name), "dtCat", { id: x.id }, "dt-cat" + (x.id === cat ? " on" : ""), { style: x.id === cat ? `background:${x.color};border-color:${x.color}` : "" })).join("")}</div>
-    ${dtModFor(o) ? `<div class="dt-mod">${itemPanelStation()}</div>` : `<div class="dt-items">${items.map(i => B(`<b>${esc(i.name)}</b><small>${money(i.price)}</small>`, "dtItem", { id: i.id }, "dt-it", { style: `background:${ccol}`, dis: S.e86[i.id] === 0 })).join("")}</div>`}${right}</div>
-    <div class="dt-act">${B("Send", "dtSend", {}, "outline", { dis: !o })}${B("Print", "dtPrint", {}, "", { dis: !o })}${B(t ? `Pay ${money(t.balance)}` : "Pay", "dtPay", {}, "primary", { dis: !o })}</div></div></div>`;
+  const right = "<div class=\"dt-cur\"><div class=\"dt-ch\">Current order " + (o && o.dt.parkedSpot ? "<span class=\"v-pill warn\">Spot " + o.dt.parkedSpot + "</span>" : "") + "</div><div class=\"dt-lines\">" + (lines.length ? lines.map(l => "<div class=\"dt-ln\"><span>" + l.qty + " × " + esc(l.name) + (l.mods && l.mods.length ? "<small>" + esc(l.mods.map(m => m.name || m).join(", ")) + "</small>" : "") + "</span><b>" + money(l.price * l.qty) + "</b></div>").join("") : "<div class=\"dt-empty\">" + (o ? "Tap items to add" : "Tap + New order when a car pulls up") + "</div>") + "</div>" + (t ? "<div class=\"dt-tot\"><div><span>Subtotal</span><span>" + money(t.sub) + "</span></div><div><span>Tax</span><span>" + money(t.tax) + "</span></div><div class=\"big\"><span>Total</span><span>" + money(t.total) + "</span></div></div>" : "") + "</div>";
+  const fld = (k, v, act, arg = {}) => B("<small>" + k + "</small><b>" + esc(v) + "</b>", act, arg, "dt-f");
+  const roleLabel = vCfg.dtStationRole === "order_taker" ? "Order Taker" : vCfg.dtStationRole === "window_cashier" ? "Window Cashier" : "All Roles";
+  const top = "<div class=\"chrome\"><div class=\"chrome-l\">" + backBtn() + "<div class=\"chrome-t\"><b>Drive Thru</b></div>" + [1, 2].map(n => CH("Lane " + n, "dtLane", { n }, d.lane === n ? "on" : "")).join("") + B("Role: " + roleLabel, "vDtCycleRole", {}, "btn sm") + B("Speaker Board", "open", { to: "speakerboard" }, "btn sm") + B("SOS Report", "vOpenDtSos", {}, "btn sm") + "</div><div class=\"chrome-r\"><span class=\"dt-avg\">SOS Avg " + sosRep.avgTotalSec + "s · " + sosRep.slaPassPct + "% SLA · " + all.filter(x => !x.dt.handed).length + " cars</span>" + B("Pull Forward", "vOpenDtPark", {}, "btn", { dis: !o || !!o.dt.parkedSpot }) + B("Hand off", "dtHand", {}, "", { dis: !o }) + B("+ New order", "dtNew", {}, "primary") + "</div></div>";
+  const fastCash = o && t && t.balance > 0 && !dtPaid(o) ? "<div class=\"v-dt-cash\">" + B("Exact " + money(t.balance), "vDtFastCash", { amt: t.balance }, "btn ok") + [500, 1000, 2000].map(a => B(money(a), "vDtFastCash", { amt: a }, "btn")).join("") + "</div>" : "";
+  return stateBanners() + top + "<div class=\"dt\"><aside class=\"dt-q\"><div class=\"dt-qh\"><span>In lane " + d.lane + "</span><em>" + lane.length + " pending</em></div>" + (lane.map((x, idx) => card(x, o && x.id === o.id, idx + 1)).join("") || "<div class=\"dt-empty\">No cars in Lane " + d.lane + "</div>") + "<div class=\"dt-qh\"><span>Parked / Pull-Forward</span><em>" + parked.length + " spots</em></div>" + (parked.map(parkCard).join("") || "<div class=\"dt-empty\">No parked cars</div>") + "<div class=\"dt-qh\"><span>Handed off</span><em>today</em></div>" + (done.map(x => card(x, false, 0)).join("") || "<div class=\"dt-empty\">None yet</div>") + "</aside><div class=\"dt-main\">" + (o ? "<div class=\"dt-fs\">" + fld("Check", "#" + o.no, "dtOpenFull") + fld("Vehicle", dtVeh(o) + (o.dt.plate ? " [" + o.dt.plate.toUpperCase() + "]" : ""), "dtVehicle") + fld("Plate", o.dt.plate ? o.dt.plate.toUpperCase() : "Add plate", "dtVehicle", { f: "plate" }) + fld("Lane", "Lane " + o.dt.lane, "dtMoveLane") + "</div>" : "") + "<div class=\"dt-mid\"><div class=\"dt-cats\">" + cats.map(x => B(esc(x.name), "dtCat", { id: x.id }, "dt-cat" + (x.id === cat ? " on" : ""), { style: x.id === cat ? "background:" + x.color + ";border-color:" + x.color : "" })).join("") + "</div>" + (dtModFor(o) ? "<div class=\"dt-mod\">" + itemPanelStation() + "</div>" : "<div class=\"dt-items\">" + items.map(i => B("<b>" + esc(i.name) + "</b><small>" + money(i.price) + "</small>", "dtItem", { id: i.id }, "dt-it", { style: "--cat:" + ccol })).join("") + "</div>") + right + "</div><div class=\"dt-act\">" + B("Send", "dtSend", {}, "outline", { dis: !o }) + B("Print", "dtPrint", {}, "", { dis: !o }) + fastCash + B(t ? "Pay " + money(t.balance) : "Pay", "dtPay", {}, "primary", { dis: !o || !lines.length || dtPaid(o) }) + "</div></div></div>";
 }
 A("dtLane", ({ n }) => { dtS().lane = n; dtS().sel = null; });
 A("dtSel", ({ id }) => { dtS().sel = id; const o = ord(id); if (o && o.dt) dtS().lane = o.dt.lane; });
@@ -33861,7 +34444,7 @@ A("dtVehicle", ({ f, value } = {}) => { const o = dtCur(); if (!o) return;
   if (value === undefined) {
     if (f === "color") { choose("Vehicle color", ["Black", "White", "Silver", "Gray", "Red", "Blue", "Green", "Other"].map(x => ({ label: x, act: "dtVehicle", arg: { f, value: x } }))); return; }
     if (f === "type") { choose("Vehicle type", ["Sedan", "SUV", "Truck", "Van", "Coupe", "Motorcycle"].map(x => ({ label: x, act: "dtVehicle", arg: { f, value: x } }))); return; }
-    askText(f === "make" ? "Vehicle make" : "Car note", "dtVehicle", { f }, o.dt[f] || "", f === "make" ? "Ford, Toyota…" : "Stickers on rear…"); return; }
+    askText(f === "plate" ? "License plate" : f === "make" ? "Vehicle make" : "Car note", "dtVehicle", { f }, o.dt[f] || "", f === "plate" ? "ABC-1234" : f === "make" ? "Ford, Toyota…" : "Stickers on rear…"); return; }
   o.dt[f] = String(value).slice(0, 40); queueEvent();
   if (f === "color" && !o.dt.type) run("dtVehicle", { f: "type" });
 });
@@ -33879,6 +34462,31 @@ A("dtPay", () => { const o = dtCur(); if (!o) return; if (!isOpen(o)) { snack(`#
   if (allLines(o).some(l => l.status === "new")) sendLines(o, l => l.status === "new"); openOrder(o.id); run("pay", {}); });
 A("dtHand", () => { const o = dtCur(); if (!o) return; if (!dtPaid(o)) { snack(`#${o.no} isn't paid yet. Take payment before hand-off.`, true); return; }
   o.dt.handed = now(); logO(o, "Handed off at window"); dtS().sel = null; snack(`#${o.no} handed off.`); queueEvent(); });
+function vCtx() { return { S, B, money, esc, backBtn, dtS, dtOrders, ord, checkTotals, allLines, isOpen, EMPS: (S && S.emps) || EMPS0, TABLES, curOrder, orderLabel }; }
+A("vSetModal", ({ k, v }) => { if (S.modal) S.modal[k] = v; });
+A("vOpenShiftHandoff", () => { if (!can("TRANSFER")) { snack("Manager/transfer permission required.", true); return; } S.modal = { type: "vShiftHandoff", fromId: S.user }; });
+A("vDoShiftHandoff", ({ fromId, toId }) => { const moved = window.RunnerVertical.bulkShiftHandoff(S.orders, fromId, toId); S.modal = null; snack("Transferred " + moved.length + " open table(s) to " + emp(toId).name + "."); queueEvent(); });
+A("vOverrideAutoGrat", () => { const c = curCheck(); if (!c) return; c.autoGratOverride = "removed"; c.charges = (c.charges || []).filter(x => !x.autoApplied); snack("Auto-gratuity overridden & removed."); queueEvent(); });
+A("vRestoreAutoGrat", () => { const o = curOrder(), c = curCheck(); if (!o || !c) return; delete c.autoGratOverride; window.RunnerVertical.evalAutoGratuity(o, c, CHARGES); snack("Auto-gratuity restored."); queueEvent(); });
+A("vToggleRush", () => { const o = curOrder(); if (!o) return; o.rush = !o.rush; snack(o.rush ? "Order #" + o.no + " marked RUSH on KDS." : "Order #" + o.no + " RUSH cleared."); queueEvent(); });
+A("vOpenPairings", () => { S.modal = { type: "vPairingsCellar" }; });
+A("vAddWinePairing", ({ id }) => { const o = curOrder(); if (!o) return; const wp = window.RunnerVertical.WINE_PAIRINGS.find(x => x.id === id); if (!wp) return; o.checks[0].lines.push({ id: uid(), itemId: wp.id, name: wp.name, price: wp.price, qty: 1, mods: [], course: wp.course, status: "new" }); S.modal = null; snack("Added " + wp.name); queueEvent(); });
+A("vCellarPour", ({ id, mode }) => { const o = curOrder(); if (!S.cellar) S.cellar = window.RunnerVertical.DEFAULT_CELLAR.map(x => Object.assign({}, x)); const r = window.RunnerVertical.cellarPour(S.cellar, id, mode, 1); if (!r.ok) { snack(r.error, true); return; } if (o) { o.checks[0].lines.push({ id: uid(), itemId: id, name: r.item.name + " (" + (mode === "bottle" ? "Bottle" : "Glass") + ")", price: mode === "bottle" ? r.item.bottlePrice : r.item.glassPrice, qty: 1, mods: [], course: 4, status: "new" }); } snack("Poured " + mode + " of " + r.item.name + " (" + r.remainingBottles + " btl, " + r.openGlasses + " gl left)"); queueEvent(); });
+A("vOpenHouseAccounts", () => { S.modal = { type: "vHouseAccounts" }; });
+A("vAddHouseInv", () => { if (!S.houseAccounts) S.houseAccounts = []; window.RunnerVertical.recordHouseAccountCharge(S.houseAccounts, { accountName: "Riverside Corporate", orderNo: String(Math.floor(100 + Math.random() * 899)), amountCents: 15000 }); snack("Recorded $150.00 House Account AR invoice."); });
+A("vPayHouseInv", ({ id }) => { const inv = (S.houseAccounts || []).find(x => x.id === id); if (inv) { window.RunnerVertical.payHouseAccountInvoice(S.houseAccounts, id, inv.amountCents - inv.paidCents); snack("Invoice " + inv.accountName + " marked paid."); } });
+A("vOpenDtPark", () => { S.modal = { type: "vDtPark" }; });
+A("vDtParkConfirm", ({ spot }) => { const o = dtCur(); if (!o) return; window.RunnerVertical.dtParkCar(o, spot); S.modal = null; snack("#" + o.no + " pulled forward to Spot #" + spot + "."); queueEvent(); });
+A("vDtUnpark", ({ id }) => { const o = ord(id); if (!o) return; window.RunnerVertical.dtUnparkCar(o); dtS().sel = o.id; snack("#" + o.no + " returned to Drive-Thru lane."); queueEvent(); });
+A("vDtHandSpot", ({ id }) => { const o = ord(id); if (!o) return; if (!dtPaid(o)) { snack("#" + o.no + " isn't paid yet.", true); return; } window.RunnerVertical.dtUnparkCar(o); o.dt.handed = now(); dtS().sel = null; snack("#" + o.no + " handed off from parked spot."); queueEvent(); });
+A("vDtReorder", ({ id, dir }) => { window.RunnerVertical.dtReorder(dtOrders(), id, dir); snack("Drive-Thru queue updated."); queueEvent(); });
+A("vDtCycleRole", () => { const cur = (S.vertical && S.vertical.dtStationRole) || "all"; const nxt = cur === "all" ? "order_taker" : cur === "order_taker" ? "window_cashier" : "all"; S.vertical = Object.assign({}, S.vertical || {}, { dtStationRole: nxt }); snack("Drive-Thru role: " + nxt.replace("_", " ")); });
+A("vOpenDtSos", () => { S.modal = { type: "vDtSos" }; });
+A("vDtFastCash", ({ amt }) => { const o = dtCur(); if (!o) return; const c = o.checks[0], t = checkTotals(c), take = Math.min(amt, t.balance), chg = Math.max(0, amt - t.balance); if (allLines(o).some(l => l.status === "new")) sendLines(o, l => l.status === "new"); c.payments.push({ id: uid(), tender: "cash", amount: take, tip: 0, at: now(), by: S.user }); if (checkTotals(c).balance <= 0) { o.dt.handed = now(); closeOrderAtomic(o); } const nextCar = dtOrders().find(x => !x.dt.handed && !x.dt.parkedSpot && x.dt.lane === dtS().lane && x.id !== o.id); dtS().sel = nextCar ? nextCar.id : null; snack("Window Cash " + money(amt) + (chg ? " · Change " + money(chg) : "") + " — Advanced to next car!"); queueEvent(); });
+A("vDtBagCount", ({ id }) => { const o = ord(id); if (!o || !o.dt) return; o.dt.bagCount = ((o.dt.bagCount || 1) % 6) + 1; snack("#" + o.no + " bags: " + o.dt.bagCount); });
+A("vDtBagCheckAll", ({ id }) => { const o = ord(id); if (!o) return; const lines = allLines(o).filter(l => l.status !== "void"); if (!o.dt.bagChecks) o.dt.bagChecks = {}; const allDone = lines.every((_, i) => o.dt.bagChecks[String(i)]); lines.forEach((_, i) => { o.dt.bagChecks[String(i)] = !allDone; }); snack(allDone ? "Bag check reset." : "Expo bag-check complete (" + lines.length + "/" + lines.length + ")."); });
+A("vOpenThrottleCfg", () => { S.modal = { type: "vThrottleCfg" }; });
+A("vSaveThrottleCfg", () => { const max15 = Number((document.querySelector('[data-input="vThrottleMax"]') || {}).value || 20); const bp = Number((document.querySelector('[data-input="vBasePrep"]') || {}).value || 15); const dyn = !!(document.querySelector('[data-input="vDynPrep"]') || {}).checked; S.vertical = Object.assign({}, S.vertical || {}, { throttleMaxOrders15m: max15, basePrepMinutes: bp, dynamicPrepEnabled: dyn }); S.modal = null; snack("Throttling saved: max " + max15 + "/15m, base " + bp + "m."); });
 /* ---------- Retail ---------- */
 const RT_SPEED0 = [["Bananas", "4011", 69, "lb"], ["Whole milk", "100234", 349], ["White bread", "100881", 299], ["Eggs dozen", "100112", 429], ["Coke 20oz", "200441", 229], ["Water 1L", "200102", 179],
   ["Chips", "300221", 199], ["Candy bar", "300088", 149], ["Hot dog", "M1", 349, "mto"], ["Coffee", "M2", 199, "mto"], ["Lottery", "L1", 0, "open", 18], ["Bag fee", "B1", 0, "open"],
@@ -34287,6 +34895,52 @@ A("fuPrice", ({ g, value } = {}) => {
 ELS.app.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.rtscan) { e.preventDefault(); S.form.rtQ = e.target.value; run("rtScan", {}); render(); } }, true);
 leaveOrder = (orig => function (o) { orig(o); if (o && S.user && !S.locked) { if (o.dt) go("drivethru"); else if (o.retail) { if (rtS().orderId === o.id && !isOpen(o)) rtS().orderId = null; go("retail"); } } })(leaveOrder);
 Object.assign(SCREENS, { drivethru: drivethruScreen, retail: retailScreen, fuel: fuelScreen });
+
+/* Order-Ready Board: a customer-facing pickup board driven by the kitchen display (KDS).
+   Preparing = orders with a ticket still open on the KDS. Ready for Pickup = orders whose tickets were all bumped,
+   newest first, for up to ORB_READY_MS after the bump. Void slips and voided tickets are ignored. */
+const ORB_READY_MS = 30 * 60e3;
+function orbGuest(o) {
+  const c = o.customer && String(o.customer.name || "").trim();
+  if (c) return c;
+  if (o.loyalty && String(o.loyalty.name || "").trim()) return String(o.loyalty.name).trim();
+  if (String(o.tabName || "").trim()) return String(o.tabName).trim();
+  if (o.mode === "table" && o.table) return "Table " + o.table;
+  return String(o.dining || "");
+}
+function orderReadyBoardData() {
+  const at = now(), by = new Map();
+  (S.tickets || []).forEach(t => {
+    if (!t || t.isVoid || t.voided) return;
+    const o = ord(t.orderId); if (!o || o.voided) return;
+    if (!(t.lineIds || []).length) return;
+    let g = by.get(o.id); if (!g) by.set(o.id, g = { o, active: false, bumped: false, sentAt: Infinity, doneAt: 0, auto: true });
+    if (kdsIsActive(t, at)) { g.active = true; g.sentAt = Math.min(g.sentAt, Number(t.sentAt) || at); }
+    else if (t.done) { g.bumped = true; g.doneAt = Math.max(g.doneAt, kdsClearAt(t)); if (!t.autoCleared) g.auto = false; }
+  });
+  const row = g => ({ id: g.o.id, no: ordHas(g.o) ? String(ordText(g.o)) : String(g.o.no), label: orbGuest(g.o) });
+  const all = [...by.values()];
+  const preparing = all.filter(g => g.active).sort((a, b) => a.sentAt - b.sentAt).map(row);
+  const ready = all.filter(g => !g.active && g.bumped && !g.auto && at - g.doneAt <= ORB_READY_MS).sort((a, b) => b.doneAt - a.doneAt).map(row);
+  return { preparing, ready };
+}
+function orderBoardScreen() {
+  const d = orderReadyBoardData();
+  const card = (x, ready) => '<div class="orb-card" data-orb-order="' + esc(x.id) + '" data-orb-state="' + (ready ? "ready" : "preparing") + '"><span class="orb-no">#' + esc(x.no) + '</span>' + (x.label ? '<span class="orb-lbl">' + esc(x.label) + '</span>' : "") + '</div>';
+  const exit = '<button type="button" class="act-btn back-btn" data-act="kdsOrderBoardBack" data-arg="{}" title="' + (S.kdsLock ? "Back to the kitchen" : "Back") + '" aria-label="Back">' + ic("back", 24) + '</button>';
+  return stateBanners() + '<div class="chrome"><div class="chrome-l">' + exit + '<div class="chrome-t"><b>Order-Ready Board</b><span>Live pickup status from the kitchen</span></div></div></div>'
+    + '<div class="orb"><section class="orb-col" aria-label="Preparing"><div class="orb-h"><b>Preparing</b><span class="orb-count">' + d.preparing.length + '</span></div><div class="orb-grid">' + (d.preparing.map(x => card(x, false)).join("") || '<div class="orb-empty">No orders preparing</div>') + '</div></section>'
+    + '<section class="orb-col ready" aria-label="Ready for Pickup"><div class="orb-h"><span><b>Ready for Pickup</b><small>Now Serving</small></span><span class="orb-count">' + d.ready.length + '</span></div><div class="orb-grid">' + (d.ready.map(x => card(x, true)).join("") || '<div class="orb-empty">Orders appear here when the kitchen marks them done</div>') + '</div></section></div>';
+}
+A("kdsOrderBoard", () => { S.orbFrom = S.screen; go("orderboard"); });
+A("kdsOrderBoardBack", () => {   // back to where the board was opened from (the KDS on a locked kitchen screen)
+  const f = S.orbFrom; S.orbFrom = null;
+  if (S.kdsLock || !f || f === "orderboard" || f === "lock") { go("kds"); return; }
+  if (f === "home") { run("home"); return; }
+  go(f);
+});
+Object.assign(SCREENS, { orderboard: orderBoardScreen, speakerboard: () => window.RunnerVerticalUI.renderSpeakerBoard(vCtx()) });
+if (typeof HSCREENS !== "undefined") Object.assign(HSCREENS, { orderboard: orderBoardScreen });
 U1280.add("drivethru"); U1280.add("retail"); U1280.add("fuel");
 /* ===== b210 Waitlist (Tyler pt1125u): Home › Waitlist, and (Back office setting "Show waitlist on table layout", off by default)
    a Waitlist button with the count on Table service. Both open the same screen: the floor plan on the right, party cards on the
@@ -35781,7 +36435,8 @@ function receiptDoc(o, c, opts = {}) {
     d.push({ t: "feed" }, { t: "text", s: "ADD A TIP", align: "center", bold: true }); TIP_PRESETS.slice().sort((a, b) => a - b).forEach(q => d.push({ t: "cols", l: `  ${q}% tip`, r: money(Math.round(base * q / 100)) }));
     d.push({ t: "feed" }, { t: "cols", l: "Tip", r: "____________" }, { t: "feed" }, { t: "cols", l: `Total (${money(base)} + tip)`, r: "____________" }, { t: "feed" }, { t: "text", s: "Signature: ________________" }); }   // b168 polish
   if (dual) d.push({ t: "rule" }, { t: "cols", l: "CASH TOTAL", r: money(dual.cash), bold: true }, { t: "cols", l: "CARD TOTAL", r: money(dual.card), bold: true });
-  if (opts.guestCheck) { if (!dual) d.push({ t: "cols", l: "BALANCE DUE", r: money(t.balance), bold: true }); d.push({ t: "feed" }); TIP_PRESETS.forEach(q => d.push({ t: "cols", l: `  ${q}% tip`, r: money(Math.round(preTaxOf(t.balance, c) * q / 100)) })); d.push({ t: "feed" }, { t: "cols", l: "Tip", r: "____________" }, { t: "feed" }, { t: "cols", l: dual ? "Card total + tip" : "Balance due + tip", r: "____________" }); }   // b168 polish: says which total
+  if (opts.summary) d.push({ t: "text", s: "SUMMARY RECEIPT (" + c.lines.filter(l => l.status !== "void").length + " items)", align: "center", bold: true });
+  if (opts.guestCheck) { if (!dual) d.push({ t: "cols", l: "BALANCE DUE", r: money(t.balance), bold: true }); d.push({ t: "feed" }, { t: "text", s: "SUGGESTED GRATUITY", align: "center", bold: true }); TIP_PRESETS.forEach(q => { const tc = Math.round(preTaxOf(t.balance, c) * q / 100); d.push({ t: "cols", l: "  " + q + "% tip (" + money(tc) + ")", r: "Total " + money(t.balance + tc) }); }); d.push({ t: "feed" }, { t: "cols", l: "Tip", r: "____________" }, { t: "feed" }, { t: "cols", l: dual ? "Card total + tip" : "Balance due + tip", r: "____________" }); }   // b168 polish: says which total
   { const g = tenderAdjCfg(), ta = t.chargeLines.some(q => q.kind === "tender"); if (ta || (opts.guestCheck && g)) d.push({ t: "feed" }, { t: "text", s: tenderAdjNote(g, c), align: "center" }); }   // item 4: disclosure
   if (!opts.guestCheck) loyReceiptLines(o, c).forEach(x => d.push(x));   // pt746u: rewards line
   d.push({ t: "feed" }, { t: "text", s: r.header, align: "center" }, { t: "text", s: r.footer, align: "center" });
