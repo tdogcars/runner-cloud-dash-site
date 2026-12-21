@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.170 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.170">
-<meta name="runner-pos-version-code" content="238">
+<!-- web POS build of POS 1.28.171 (scripts/build-web-pos.mjs) -->
+<meta name="runner-pos-version" content="1.28.171">
+<meta name="runner-pos-version-code" content="239">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -89,7 +89,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   --action-spacing: 48px;    /* between top-right text buttons */
   --icon: 24px;
   --icon-gap: 8px;
-  --kebab-hit: 48px;
+  --kebab-hit: 56px;
   --banner-h: 48px;          /* offline / resume-payment state banners (push layout) */
   --chrome-h: 80px;          /* station chrome row: actions at y16-80; content below starts at --content-top */
 
@@ -382,7 +382,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}
   --qty-box: #ececec;          /* DERIVED */
   --btn-disabled-bg: #e4e4e4;  /* DERIVED */
   --btn-disabled-bg-2: #e4e4e4;/* DERIVED */
-  --text-disabled: #a0a0a0;    /* DERIVED */
+  --text-disabled: #61646d;    /* DERIVED: readable disabled ink on #ececec/#e4e4e4 in bright dining rooms (>=4.5:1) */
   --line-selected: #dfe6f7;    /* DERIVED */
   --surface-1: #f7f7f7;
   --tile-tender: #f9f9f9;
@@ -825,7 +825,7 @@ body.mode-handheld .modal .acts.cust-new{flex-wrap:wrap} body.mode-handheld .mod
 .act-btn:active:not([disabled]){background:var(--surface-1)}
 .act-btn[disabled]{color:var(--text-disabled);cursor:not-allowed}
 .act-btn.kebab{width:var(--kebab-hit);height:64px;padding:0 0 6px;justify-content:center;margin:0 -1px 0 6px}   /* REF: ⋮ centred x1881, Switch user ink ends x1814 */
-.back-btn{width:48px;height:48px;padding:0;justify-content:center;flex:none;margin:0}   /* full-width screens: the 48×48 box at x40, y24 (G3) */
+.back-btn{width:56px;height:56px;min-width:56px;min-height:56px;padding:0;justify-content:center;flex:none;margin:0}   /* full-width screens: the 48×48 box at x40, y24 (G3) */
 .ck-hd .back-btn,.p-head .back-btn{margin-left:-4px}   /* REF open-view-01: ← centred x84, 44 px below the panel top */
 .back-btn .ic{width:var(--icon);height:var(--icon)}
 .render-err{max-width:640px;margin:120px auto;padding:32px;border-radius:16px;background:var(--panel,#262832);color:var(--text-1,#f7f7f7);display:flex;flex-direction:column;gap:12px} .render-err h2{font:500 28px/34px var(--font,system-ui)} .render-err .row{display:flex;gap:12px;margin-top:8px}
@@ -1141,7 +1141,7 @@ canvas.sign{width:100%;height:240px;background:var(--surface2);border:1px dashed
 .ticket{display:flex;flex-direction:column;overflow:hidden}
 .kt-hd{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;background:var(--navy2);color:var(--text-1);border:0;text-align:left;font:inherit;width:100%;cursor:pointer}
 .kt-hd[disabled]{cursor:default}
-.ticket.warn .kt-hd{background:#B07800} .ticket.late .kt-hd{background:var(--bad)} .ticket.done .kt-hd{background:var(--text3)}
+.ticket.warn .kt-hd{background:#fed850;color:#141518} .ticket.late .kt-hd{background:#a81b1b;color:#ffffff} .ticket.done .kt-hd{background:var(--text3)}
 .ticket.togo{outline:3px dashed var(--orange);outline-offset:-3px}
 .ticket.newt{box-shadow:0 0 0 4px var(--orange)}
 .kt-meta{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:2px} .kt-meta b,.kt-title,.kt-no{font-size:16px} .kt-title{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:0;min-width:0;max-width:100%} .kt-no{flex:none;font-weight:700} .kt-lbl{min-width:0;flex:1 1 6ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .kt-meta>span:not(.kt-badges):not(.kt-title){font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1443,9 +1443,9 @@ body.mode-station #stage .mhome .mt-ico .ic{width:23.4px;height:23.4px}
 #stage .fl-main{position:relative;display:flex;flex-direction:column;gap:24px;min-width:0;min-height:0}
 .fl-pane{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--panel);border-radius:var(--r-panel)}
 .fl-pane .p-head{flex:none;height:90px;min-height:90px;padding:6px 20px 0 24px;background:var(--panel-raised)}   /* REF: content centred 3px below the block's middle */
-.btn.fl-hide{flex:none;width:112px;height:41px;min-height:41px;padding:0 12px;gap:6px;border-radius:var(--r-btn);background:var(--chip);color:var(--text-1);font:500 20px/24px var(--font)}
+.btn.fl-hide{flex:none;width:112px;height:56px;min-height:56px;padding:0 12px;gap:6px;border-radius:var(--r-btn);background:var(--chip);color:var(--text-1);font:500 20px/24px var(--font)}
 .btn.fl-hide .ic{width:24px;height:24px}
-.fl-showrow{position:absolute;left:0;top:-71px;z-index:3;display:flex;height:41px}   /* b188 #8: in the top bar row, straight above the back arrow; the floor below keeps its place and size */.btn.fl-show .ic{transform:scaleX(-1)}
+.fl-showrow{position:absolute;left:0;top:-78px;z-index:3;display:flex;height:56px}   /* b188 #8: in the top bar row, straight above the back arrow; the floor below keeps its place and size */.btn.fl-show .ic{transform:scaleX(-1)}
 .btn.fl-hide{position:relative;overflow:visible} .btn.fl-hide::before{content:"";position:absolute;inset:-12px 0}   /* the reference POS's 41px chip; the tap area extends to 65px */
 .fl-list-b{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:0;padding:0 16px 16px 15px}
 .fl-sec{flex:none;font:400 18px/24px var(--font);color:var(--text-mod);margin:29px 0 18px}
@@ -1453,10 +1453,11 @@ body.mode-station #stage .mhome .mt-ico .ic{width:23.4px;height:23.4px}
 .fl-empty{margin:0;font:var(--t-body);color:var(--text-2)}
 .btn.frow{flex:none;height:112px;min-height:112px;padding:0;border:0;border-radius:var(--r-tile);background:var(--fr-mine);display:grid;grid-template-columns:144px minmax(0,1fr);justify-content:stretch;align-items:stretch;text-align:left;font:inherit;gap:0}
 .btn.frow+.btn.frow{margin-top:12px}
-.btn.frow.other{background:var(--fr-other)} .btn.frow.other>*{opacity:.6}
+.btn.frow.other{background:var(--fr-other)} .btn.frow.other>.fr-r{opacity:.65} .btn.frow.other .fr-srv{opacity:.72}
 .btn.frow.sel{box-shadow:inset 0 0 0 3px var(--primary)}
 .fr-l{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:28px;padding:10px 0 0 6px;min-width:0}   /* REF: glyph centred 28px, server line 84px below the row top */
 .fr-glyph{flex:none;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:500 16px/1 var(--font);color:var(--ft-text);background:var(--ft-other)}
+.fr-glyph.other{background:var(--ft-other);color:var(--ft-other-text)} [data-theme="light"] .fr-glyph.other{background:#c9cacc;color:#25272e} body.t-dark .fr-glyph.other{background:#2e3038;color:#e6e7ec}
 .fr-glyph.ci{border-radius:50%} .fr-glyph.tab{width:52px}
 .fr-glyph.open{background:var(--ft-open-fill);color:var(--ft-open-text)}
 .fr-glyph.st-seated{background:var(--ft-seated)} .fr-glyph.st-ordered{background:var(--ft-ordered)} .fr-glyph.st-check{background:var(--ft-check)}
@@ -1592,13 +1593,14 @@ body.mode-handheld.hh-dark .fmark.door .fm-t,body.mode-handheld.hh-dark .fmark.l
 #stage .floor.pv.R{grid-template-columns:minmax(0,1fr) 520px}
 #stage .floor.pv.R>.fl-pv{order:2;margin-top:calc(var(--content-top) - var(--edge-top))}
 #stage .floor.pv.R>.fl-main{order:1}
-#stage .fl-ck .fl-ck-ro{box-sizing:border-box;height:46px;min-height:46px;padding-top:2px}   /* the order header's seat strip row is 46 (44 + 2; b248 Option A made the chips 44) */
+#stage .fl-ck .fl-ck-ro{box-sizing:border-box;height:58px;min-height:58px;padding-top:2px}   /* the order header's seat strip row is 46 (44 + 2; b248 Option A made the chips 44) */
 #stage .fl-ck span.btn.ck-chip.ro{cursor:default;pointer-events:none}
 #stage .fl-ck .fl-ck-ro .ck-of{white-space:normal;font-size:16px;line-height:20px}
 #stage .fl-ck .sln.ro{cursor:default}
 #stage .fl-ck .fl-ck-h{font-weight:500}
 #stage .fl-ck .fl-ck-empty{padding:16px 24px}
 #stage .fl-ck .ck-six.fl-ck-acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stage .fl-ck .ck-pay:has([data-act=floorPay]){grid-template-columns:auto minmax(0,1fr) minmax(0,1.25fr)}
 
 /* ===================== ORDER ENTRY MENU (station, Screen 04) =====================
    Side = pos-open-view-01 (a true 1920×1080 capture): panel 520, menus column at x584, group columns 268 + 24 from x868,
@@ -1703,12 +1705,12 @@ body.mode-handheld .cv-grid .btn{min-height:52px;height:100%;font-size:12px;line
    two price columns (right edges 415 and 536), 17px modifiers; selected #394660 with a 2px #a8aeb9 ring. */
 #stage .order .ck{display:flex;flex-direction:column;gap:4px;padding:0;background:transparent;border:0;border-radius:var(--r-panel);box-shadow:none;overflow:hidden;position:relative}
 .ck-top{flex:none;display:flex;flex-direction:column;gap:8px;padding:24px;background:var(--panel-raised)}
-.ck-r{display:flex;align-items:center;gap:8px;min-width:0;height:44px} .ck-r.wrap{height:auto;flex-wrap:wrap}
-.ck-top .back-btn{margin-left:-4px;height:52px;min-height:52px}   /* b248: height only; width stays 48 */
+.ck-r{display:flex;align-items:center;gap:8px;min-width:0;min-height:56px;height:auto} .ck-r.wrap{height:auto;flex-wrap:wrap}
+.ck-top .back-btn{margin-left:-4px;width:56px;min-width:56px;height:56px;min-height:56px}
 .ck-no{flex:none;font:500 26px/30px var(--font);color:var(--text-1);margin:0 4px 0 -3px}
 .ck-of{font:400 18px/22px var(--font);color:var(--text-2);white-space:nowrap}
 .ck-rule{height:2px;background:var(--ck-rule)}
-.btn.ck-chip{flex:none;height:44px;min-height:44px;max-width:100%;padding:0 16px;gap:12px;border:0;border-radius:var(--r-btn);background:var(--chip);color:var(--text-1);font:400 22px/26px var(--font)}
+.btn.ck-chip{flex:none;height:56px;min-height:56px;min-width:56px;max-width:100%;padding:0 16px;gap:12px;border:0;border-radius:var(--r-btn);background:var(--chip);color:var(--text-1);font:400 22px/26px var(--font)}
 .btn.ck-chip .ic{flex:none;color:var(--primary)} .btn.ck-chip .ellip{min-width:0}
 .ck-r>.grow~.btn.ck-chip:not(.ck-kebab){padding:0 12px} .ck-r>.btn.ck-chip:first-child{padding:0 12px 0 14px;gap:8px}   /* text-only chips on the right: keeps the server name readable in the 520 panel */
 .ck-r>.btn.ck-chip:first-child,.ck-r>.btn.ck-chip:first-of-type{flex-shrink:1;min-width:0}
@@ -1824,7 +1826,7 @@ html body #app:has(.pay-bottom) .snack{position:fixed;top:6px;bottom:auto!import
 html body .lkx-who .lkx-wn{font-size:min(1em,20px);font-weight:600} html body .hh .lkx-who .lkx-wn{font-size:14px} /* b168: who is signed in, by initials and first name (keypad unchanged) */
 #hh-app .h-map{isolation:isolate;z-index:0} .set-row.set-hit{box-shadow:inset 0 0 0 2px var(--accent,#2f6fed);border-radius:8px} #hh-app .scrim:not(.mm-scrim){z-index:400}
 .h-world{position:absolute;left:0;top:0;transform-origin:0 0}
-.h-world .table{border:0;border-radius:calc(8px * var(--inv,1));padding:calc(2px * var(--inv,1)) calc(3px * var(--inv,1));gap:calc(1px * var(--inv,1));color:var(--ft-text);box-shadow:none}
+.h-world .table{border:0;min-width:calc(44px * var(--inv,1));min-height:calc(44px * var(--inv,1));border-radius:calc(8px * var(--inv,1));padding:calc(2px * var(--inv,1)) calc(3px * var(--inv,1));gap:calc(1px * var(--inv,1));color:var(--ft-text);box-shadow:none}
 .h-world .table.open{background:var(--ft-open-fill);border:calc(1px * var(--inv,1)) dashed var(--ft-open-line);color:var(--ft-open-text)}
 .h-world .table.st-seated{background:var(--ft-seated)} .h-world .table.st-ordered{background:var(--ft-ordered)} .h-world .table.st-check{background:var(--ft-check)}
 .h-world .table.other{background:var(--ft-other);color:var(--ft-other-text)}
@@ -2070,7 +2072,7 @@ body.t-dark .kt-cont,body.t-dark .kt-cont-hd{color:var(--kds-text,#ececee)}
 .kds-grid .ticket{break-inside:avoid;margin-bottom:6px;background:var(--kds-ticket,#fff);border:3px solid #9fc5f0;border-radius:4px;box-shadow:none;display:flex;flex-direction:column}
 .kds-grid .ticket.togo{border:3px solid #f7be6e;outline:0}
 .kds-grid .kt-hd{background:var(--kds-hd,#c0c0c0);color:var(--kds-hd-text,#252525);padding:4px 8px;gap:4px;align-items:flex-start}
-.kds-grid .ticket.fresh .kt-hd{background:var(--kds-ticket,#fff);border-bottom:1px solid var(--kds-bg,#dcdcdc)} .kds-grid .ticket.warn .kt-hd{background:#fed850} .kds-grid .ticket.late .kt-hd{background:#f07166} .kds-grid .ticket.done .kt-hd{background:#c0c0c0}
+.kds-grid .ticket.fresh .kt-hd{background:var(--kds-ticket,#fff);border-bottom:1px solid var(--kds-bg,#dcdcdc)} .kds-grid .ticket.warn .kt-hd,body.t-dark .kds-grid .ticket.warn .kt-hd,body.mode-handheld .ticket.warn .kt-hd{background:#fed850!important;color:#141518!important} .kds-grid .ticket.warn .kt-hd *,body.t-dark .kds-grid .ticket.warn .kt-hd *,body.mode-handheld .ticket.warn .kt-hd *{color:#141518!important;opacity:1} .kds-grid .ticket.warn .kt-badge,.ticket.warn .kt-badge{background:rgba(20,21,24,.14)} .kds-grid .ticket.late .kt-hd,body.t-dark .kds-grid .ticket.late .kt-hd,body.mode-handheld .ticket.late .kt-hd{background:#a81b1b!important;color:#ffffff!important} .kds-grid .ticket.late .kt-hd *,body.t-dark .kds-grid .ticket.late .kt-hd *,body.mode-handheld .ticket.late .kt-hd *{color:#ffffff!important;opacity:1} .kds-grid .ticket.late .kt-badge,.ticket.late .kt-badge{background:rgba(255,255,255,.22)} .kds-grid .ticket.done .kt-hd{background:#c0c0c0;color:#141518}
 .kds-grid .kt-meta b,.kds-grid .kt-title,.kds-grid .kt-no{font-size:17px;font-weight:700} .kt-lbl{font-weight:500;font-size:13px}
 .kds-grid .kt-meta>span:not(.kt-badges){font-size:12px;color:var(--kds-text,#252525);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .kt-np{background:#fff;color:#d0262b;border:1px solid #d0262b;border-radius:10px;padding:0 6px;font-size:11px;font-weight:700}
@@ -2476,7 +2478,7 @@ body.mode-handheld .ln.sent .ln-m,body.mode-handheld .ln.fired .ln-m{color:#3c4a
 .ln-q{display:flex;align-items:flex-start}
 
 .set-pk .set-pick{display:flex;width:100%;align-items:center;gap:12px;background:transparent;border:0;padding:0;text-align:left;min-height:52px;justify-content:flex-start}
-.set-pk .set-pick .h{flex:1;display:flex;flex-direction:column}.set-pk .sp-v{font-size:14px;color:#8caef2}.set-pk .sp-c{font-size:22px;opacity:.6}
+.set-pk .set-pick .h{flex:1;display:flex;flex-direction:column}.set-pk .sp-v{font-size:14px;color:#c8dcff}.set-pk .sp-c{font-size:22px;opacity:.6}
 body.mode-station:not(.t-dark) .set-pk .sp-v{color:#334fb1}
 body.mode-handheld .set-pk .set-pick{display:grid;grid-template-columns:1fr;gap:0}body.mode-handheld .set-pk .sp-c{display:none}
 body.mode-handheld .set-pk .sp-v{color:#6b7078;font-size:14px;margin-top:-4px}
@@ -2566,7 +2568,7 @@ body.mode-handheld .h-body:has(.set-sec) .set-sec{display:flex!important;flex-di
 body.mode-handheld .h-body:has(.set-sec) .set-row{border-radius:10px!important;border-bottom:0!important;margin:0;background:#f6f7f8}
 .kds-grid .ticket{border:4px solid #9fc5f0!important}
 .kds-grid .ticket.togo{border-color:#f7be6e!important}
-.kds-grid .ticket.late{border-color:#f07166!important}.kds-grid .ticket.warn{border-color:#fed850!important}
+.kds-grid .ticket.late{border-color:#a81b1b!important}.kds-grid .ticket.warn{border-color:#fed850!important}
 
 body.mode-station:not(.t-dark) .pay-tenders{gap:6px!important}
 body.mode-station:not(.t-dark) .pay-tenders .btn{min-height:50px!important;font-size:15px!important;background:#fff!important}
@@ -2639,7 +2641,7 @@ body.mode-handheld .cw-key{background:#2f50b5!important;color:#fff!important}
 body.u1280 #stage .chrome,body.u1280 #stage .chrome-r,body.u1280 #stage .state-banner,body.u1280 #stage .mm{zoom:.6667}
 /* merge v1.7: 1280-unit screens get the same tokens at 2/3 (Geeb tokens are in 1920 units) */
 body.u1280 #stage{--t-display:500 26.7px/32px var(--font);--t-prompt:400 26.7px/32px var(--font);--t-key-pay:400 29.3px/1 var(--font);--t-key-pin:500 24px/1 var(--font);--t-quickcash:600 29.3px/1 var(--font);--t-tip-pct:400 29.3px/1 var(--font);--t-tip-amt:500 18.7px/1 var(--font);--t-setup-title:500 21.3px/26.7px var(--font);--t-check-no:500 17.3px/21.3px var(--font);--t-setup:400 16px/18.7px var(--font);--t-tile:500 14.7px/17.3px var(--font);--t-action:500 14.7px/17.3px var(--font);--t-chip:400 13.3px/16px var(--font);--t-total:400 13.3px/16px var(--font);--t-body:400 12px/16px var(--font);--t-line:700 12px/14.7px var(--font);--t-mod:400 11.3px/14.7px var(--font);--t-section:500 10.7px/13.3px var(--font);--t-legal:400 10.7px/14.7px var(--font);--ls-section:.3.3px;--edge-x:26.7px;--edge-top:10.7px;--edge-bottom:26.7px;--toprow-top:10.7px;--pill-h:38.7px;--pill-gap:5.3px;--content-top:65.3px;--action-spacing:32px;--icon:16px;--icon-gap:5.3px;--kebab-hit:32px;--banner-h:32px;--chrome-h:53.3px;--panel-w:346.7px;--panel-gap:16px;--hdr-h:129.3px;--hdr-row1-h:37.3px;--chip-h:26.7px;--chip-gap:5.3px;--chip-inset:10.7px;--ftr-h:184px;--ftr-pad:16px;--action-h:42.7px;--ftr-btn-w:74.7px;--btn-gap:5.3px;--col-w:178.7px;--group-gap:10.7px;--col-gap:16px;--col-hdr-h:37.3px;--tile-h:59.3px;--tile-gap:2.7px;--sel-ring:2.7px;--mod-hdr-h:34.7px;--mod-hdr-rule:2.7px;--mod-pair-gap:5.3px;--focus-tile-w:157.3px;--focus-tile-h:55.3px;--focus-gap:5.3px;--edit-btn-w:101.3px;--edit-btn-gap:10.7px;--pager-btn-w:53.3px;--pager-btn-h:26.7px;--pager-dot:4px;--pager-dot-gap:6.7px;--key-w:100px;--key-h:96px;--key-gap:8px;--pay-field-h:42.7px;--tender-w:168px;--tender-h:58.7px;--tender-gap:8px;--tip-w:342px;--tip-h:109.3px;--tip2-w:506.7px;--tip2-h:64px;--tip-gap:8px;--continue-w:1020px;--continue-h:64px;--lock-key-w:165.3px;--lock-key-h:100px;--lock-gap:16px;--setup-tile-w:375.3px;--setup-tile-h:77.3px;--setup-gap:8px;--list-row-h:58.7px;--r-panel:10.7px;--r-sheet:10.7px;--r-tile:4px;--r-key:4px;--r-lock-key:5.3px;--r-btn:5.3px;--r-chip:5.3px;--r-pill:666px;--touch-min:42.7px;--snack-w:373.3px;--snack-bottom:26.7px;--kds-ring-w:2px}
-body.u1280 #stage .chrome,body.u1280 #stage .chrome-r,body.u1280 #stage .state-banner,body.u1280 #stage .mm{--t-display:500 40px/48px var(--font);--t-prompt:400 40px/48px var(--font);--t-key-pay:400 44px/1 var(--font);--t-key-pin:500 36px/1 var(--font);--t-quickcash:600 44px/1 var(--font);--t-tip-pct:400 44px/1 var(--font);--t-tip-amt:500 28px/1 var(--font);--t-setup-title:500 32px/40px var(--font);--t-check-no:500 26px/32px var(--font);--t-setup:400 24px/28px var(--font);--t-tile:500 22px/26px var(--font);--t-action:500 22px/26px var(--font);--t-chip:400 20px/24px var(--font);--t-total:400 20px/24px var(--font);--t-body:400 18px/24px var(--font);--t-line:700 18px/22px var(--font);--t-mod:400 17px/22px var(--font);--t-section:500 16px/20px var(--font);--t-legal:400 16px/22px var(--font)}   body.u1280 #stage .chrome .chrome-r{zoom:var(--chrome-z,1)} /* vc140 (Tyler pt717u): the whole top bar, not just its right side, draws at the 1920 grid's size on 1280-unit screens (Orders hub, All orders, Bar tabs, Time clock, Device status page...), so the back arrow, title, Switch user and ⋮ match home, tables and the order screen */ body.u1280 #stage .chrome,body.u1280 #stage .mm{zoom:calc(.6667 * var(--chrome-z, 1))} body.u1280 #stage .chrome .chrome-r{zoom:1} body.u1280 #stage .chrome,body.u1280 #stage .chrome-r,body.u1280 #stage .mm{--edge-x:40px;--edge-top:16px;--toprow-top:16px;--kebab-hit:48px;--chrome-h:80px;--action-spacing:48px;--icon:24px;--icon-gap:8px} body.u1280 #stage .chrome-r{--icon:24px;--icon-gap:8px} body.u1280 #stage .pbody>.chrome-r{zoom:calc(.6667 * var(--chrome-z, 1))} body.u1280 #stage .ac-pb>.chrome-r{top:var(--edge-top)}   /* Oct 22: Switch user is one size on every screen (the zoomed top row draws 24px icons) */   /* v1.17 QA-12: these are zoomed .6667, so they take the 1920-unit tokens (the 1280-unit ones shrank twice, to ~8px) */
+body.u1280 #stage .chrome,body.u1280 #stage .chrome-r,body.u1280 #stage .state-banner,body.u1280 #stage .mm{--t-display:500 40px/48px var(--font);--t-prompt:400 40px/48px var(--font);--t-key-pay:400 44px/1 var(--font);--t-key-pin:500 36px/1 var(--font);--t-quickcash:600 44px/1 var(--font);--t-tip-pct:400 44px/1 var(--font);--t-tip-amt:500 28px/1 var(--font);--t-setup-title:500 32px/40px var(--font);--t-check-no:500 26px/32px var(--font);--t-setup:400 24px/28px var(--font);--t-tile:500 22px/26px var(--font);--t-action:500 22px/26px var(--font);--t-chip:400 20px/24px var(--font);--t-total:400 20px/24px var(--font);--t-body:400 18px/24px var(--font);--t-line:700 18px/22px var(--font);--t-mod:400 17px/22px var(--font);--t-section:500 16px/20px var(--font);--t-legal:400 16px/22px var(--font)}   body.u1280 #stage .chrome .chrome-r{zoom:var(--chrome-z,1)} /* vc140 (Tyler pt717u): the whole top bar, not just its right side, draws at the 1920 grid's size on 1280-unit screens (Orders hub, All orders, Bar tabs, Time clock, Device status page...), so the back arrow, title, Switch user and ⋮ match home, tables and the order screen */ body.u1280 #stage .chrome,body.u1280 #stage .mm{zoom:calc(.6667 * var(--chrome-z, 1))} body.u1280 #stage .chrome .chrome-r{zoom:1} body.u1280 #stage .chrome,body.u1280 #stage .chrome-r,body.u1280 #stage .mm{--edge-x:40px;--edge-top:16px;--toprow-top:16px;--kebab-hit:56px;--chrome-h:80px;--action-spacing:48px;--icon:24px;--icon-gap:8px} body.u1280 #stage .chrome-r{--icon:24px;--icon-gap:8px} body.u1280 #stage .pbody>.chrome-r{zoom:calc(.6667 * var(--chrome-z, 1))} body.u1280 #stage .ac-pb>.chrome-r{top:var(--edge-top)}   /* Oct 22: Switch user is one size on every screen (the zoomed top row draws 24px icons) */   /* v1.17 QA-12: these are zoomed .6667, so they take the 1920-unit tokens (the 1280-unit ones shrank twice, to ~8px) */
 /* v1.8 Device Status dialog: REF research/network/refs/Device-Status-on-POS-01/02 (station 1920 grid) and -04 (reference handheld). Always the dark dialog, as in both refs. */
 .ds-scrim{align-items:center;justify-content:center}
 .ds{width:1200px;max-width:calc(100% - 48px);max-height:calc(100% - 48px);display:flex;flex-direction:column;background:#42444d;color:#fff;border-radius:6px;box-shadow:0 12px 40px rgba(0,0,0,.5);padding:0 24px;font-family:var(--font,Roboto,system-ui,sans-serif)}
@@ -3136,13 +3138,13 @@ html body #stage .btn.cm-row[disabled]{color:var(--text-disabled);background:tra
 .btn.lk-kebab .ic{width:40px;height:40px;opacity:.85} .btn.hh-kebab .ic{width:22px;height:22px}
 .mm.lk-menu .lk-dl>span{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.mm.lk-menu .mm-sub{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:2px}.mm.lk-menu .mm-sep{height:1px;background:#3a3c45;margin:4px 0}.mm.lk-menu .mm-h{padding:8px 16px 2px;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#9a9ca6}
 .ck-who{gap:12px}.ck-who .who-dash{flex:none;color:var(--text-2,#9a9ca6)}
-.ck-r.ck-who>.btn.ck-chip{padding:0 12px;gap:8px;min-width:0}
+.ck-r.ck-who>.btn.ck-chip{padding:0 12px;gap:8px;min-width:56px}
 .ck-who .who-srv{flex:0 1 auto;max-width:38%}.ck-who .who-g{flex:none}.ck-who .who-tab{flex:1 1 0;min-width:0;justify-content:flex-start}
 /* the customer on the check (rewards, card recognition, checkout name, another device): a full-width bar under the who chips */
 .cust-bar{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:48px;padding:6px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ok,#1f9d55) 45%,transparent);border-left-width:4px;background:color-mix(in srgb,var(--ok,#1f9d55) 12%,transparent);color:inherit;text-align:left;justify-content:flex-start;font:inherit}
 .cust-bar>svg{flex:none;color:var(--ok,#1f9d55)}.cust-bar .cb-m{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .cust-bar .cb-m b{font-size:17px;font-weight:700}.cust-bar .cb-m span{font-size:13px;opacity:.75}
-.ck-chip.who-cust{flex:0 1 auto;min-width:0;max-width:52%}.ck-chip.who-cust .ellip,.h-chips .who-cust .ellip{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn.ck-chip.ck-assign{padding:0 10px;gap:6px}.btn.ck-chip.who-cust,.ck-chip.who-cust{flex:0 1 auto;min-width:56px;max-width:48%;padding:0 10px;gap:6px;overflow:hidden}.ck-chip.who-cust .ellip,.h-chips .who-cust .ellip{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .h-chips .who-cust{max-width:46%;min-width:0;display:inline-flex;align-items:center;gap:4px}.who-cust.ck-cust-add{border-style:dashed;opacity:.9}
 .cust-bar.ro{cursor:default}.ck-cust{margin-top:6px}.h-cust{margin:6px 0 2px;min-height:44px}.fl-cust{margin-top:6px;min-height:40px}
 .li-cust{font-weight:600;color:var(--ok,#1f9d55)}
@@ -3237,7 +3239,7 @@ html body .ds .ds-setup .set-row{background:#51535b!important;color:#fff!importa
 html body .ds .ds-setup .set-row:last-child{border-bottom:0!important}
 html body .ds .ds-setup .set-row .h b{color:#fff!important} html body .ds .ds-setup .set-row .h span,html body .ds .ds-setup .muted,html body .ds .ds-setup .small,html body .ds .ds-setup .set-none{color:#c7c8cb!important}
 html body .ds .ds-setup .set-row>div:last-child::after{color:#c7c8cb!important}
-html body .ds .ds-setup .set-pk .sp-v{background:#5b5d65!important;color:#8caef2!important} html body .ds .ds-setup .set-pk .sp-c{color:#c7c8cb!important;opacity:1}
+html body .ds .ds-setup .set-pk .sp-v{background:#343742!important;color:#d6e4ff!important} html body .ds .ds-setup .set-pk .sp-c{color:#c7c8cb!important;opacity:1}
 html body .ds .ds-setup .btn:not(.set-pick){min-height:44px;padding:0 16px;border:2px solid #8caef2!important;border-radius:6px;background:transparent!important;color:#8caef2!important;font-weight:500;box-shadow:none!important}
 html body .ds .ds-setup .btn.primary:not(.set-pick){background:#8caef2!important;color:#252525!important}
 html body .ds .ds-setup .btn.danger:not(.set-pick){border-color:#f28b82!important;color:#f28b82!important}
@@ -3541,7 +3543,7 @@ body.mode-station #stage .menu.side.qe-mode .ms-cols.strip .mtile{touch-action:p
 .ac-adv-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .ac-adv-df{display:flex;flex-direction:column;gap:3px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-1)}
 .ac-adv-df label{font-size:11px;font-weight:600;color:var(--text-2)}
-.ac-adv-df input,.ac-adv-df select{border:0;outline:0;background:transparent;color:var(--text-1);font:500 15px/20px var(--font);width:100%}
+.ac-adv-df input,.ac-adv-df select{border:0!important;box-shadow:none!important;outline:0;background:transparent;color:var(--text-1);font:500 15px/20px var(--font);width:100%}
 .ac-adv-df select option{background:var(--surface-1);color:var(--text-1)}
 .ac-adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ac-adv-note{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:var(--surface-1);border:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--text-2)}
@@ -3838,14 +3840,14 @@ html body.mode-handheld.hh-dark .h-body.h-floorbox{background:#000!important}
 html body.mode-handheld .h-map{background:transparent!important;border:0!important;border-radius:0!important}
 body.mode-handheld .h-fltop{flex:none;display:flex;align-items:center;gap:6px}
 body.mode-handheld .h-fltop .h-areas{flex:0 1 auto;width:fit-content;max-width:100%;min-width:0;margin-right:auto}
-html body.mode-handheld .h-areas{background:var(--seg-track)!important;border:0!important;border-radius:18px!important;height:36px!important;min-height:36px!important;padding:3px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;position:relative!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:none}
+html body.mode-handheld .h-areas{background:var(--seg-track)!important;border:0!important;border-radius:24px!important;height:48px!important;min-height:48px!important;padding:2px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;position:relative!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:none}
 html body.mode-handheld .h-areas::-webkit-scrollbar{display:none}
-html body.mode-handheld .h-areas .area-pill{top:3px;height:30px;border-radius:15px}
-html body.mode-handheld .h-areas .btn{position:relative;z-index:1;flex:none!important;height:30px!important;min-height:30px!important;border-radius:15px!important;background:transparent!important;color:var(--fl-seg-text)!important;border:0!important;box-shadow:none!important;padding:0 9px!important;font-size:12.5px!important;font-weight:500;transition:color .18s ease}
+html body.mode-handheld .h-areas .area-pill{top:2px;height:44px;border-radius:22px}
+html body.mode-handheld .h-areas .btn{position:relative;z-index:1;flex:none!important;height:44px!important;min-height:44px!important;min-width:44px;border-radius:22px!important;background:transparent!important;color:var(--fl-seg-text)!important;border:0!important;box-shadow:none!important;padding:0 12px!important;font-size:13.5px!important;font-weight:500;transition:color .18s ease}
 html body.mode-handheld .h-areas .btn.sel{background:transparent!important;color:var(--seg-sel-text)!important;box-shadow:none!important;cursor:grab;touch-action:none}
 html body.mode-handheld .h-areas.has-drag .btn.sel:not(.drag-hi){color:var(--fl-seg-text)!important}
 html body.mode-handheld .h-areas .btn.drag-hi{color:var(--seg-sel-text)!important}
-html body.mode-handheld .btn.h-flbtn{flex:none;width:36px;height:36px;min-height:36px;padding:0;border:0!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+html body.mode-handheld .btn.h-flbtn{flex:none;width:44px;height:44px;min-height:44px;padding:0;border:0!important;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 html body.mode-handheld:not(.hh-dark) .btn.h-flbtn{background:#dfe4f2!important;color:#274098!important}
 html body.mode-handheld.hh-dark .btn.h-flbtn{background:#1b243f!important;color:#9db8f6!important}
 html body.mode-handheld .btn.h-flbtn.on{background:var(--seg-sel)!important;color:var(--seg-sel-text)!important}
@@ -3903,7 +3905,7 @@ html body.mode-handheld.hh-dark .h-items .btn.h-item.no-color{border-top-color:#
 body.mode-handheld .h-msheet{flex:1;min-height:0;display:flex;flex-direction:column;will-change:transform}
 body.mode-handheld .h-msheet.enter{animation:hsheetin .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes hsheetin{from{transform:translateY(48px);opacity:.4}to{transform:none;opacity:1}}
-body.mode-handheld .h-grab-row{flex:none;display:flex;justify-content:center;align-items:center;height:22px;margin-top:4px;border:0;background:transparent;padding:0;cursor:grab;touch-action:none;width:100%}
+body.mode-handheld .h-grab-row{flex:none;display:flex;justify-content:center;align-items:center;height:44px;min-height:44px;margin-top:0;border:0;background:transparent;padding:0;cursor:grab;touch-action:none;width:100%}
 body.mode-handheld .h-grab-row .grab{width:40px;height:5px;border-radius:3px;background:#b9bec6}
 html body.mode-handheld.hh-dark .h-grab-row .grab,html body.mode-handheld.hh-dark .h-addbar .grab{background:#5c5c5c}
 body.mode-handheld .h-addbar{touch-action:none}body.mode-handheld .h-addbar .grab{width:40px;height:5px}
@@ -4395,7 +4397,7 @@ window.RUNNER_STATION_WEB = true;
 window.RUNNER_WEB_POS = true;
 window.RUNNER_WEB_LIVE = true;
 var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.170", versionCode: 238, cloud: location.origin };
+window.RUNNER_STATION_META = { versionName: "1.28.171", versionCode: 239, cloud: location.origin };
 </script>
 <script src="runner-bridge-web.js"></script>
 <script src="live-gate.js"></script>
@@ -15235,7 +15237,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.170", versionCode: 238, cloud:
         const m = String(a.message || ''), sc = String(a.status_code || a.statusCode || '');
         const timedOut = /timed?\s*out|timeout/i.test(m) || sc === 'TIMEOUT';
         const reason = reasonOf({ state: 'cancelled', errorCode: a.error_code, statusCode: a.status_code, actor: a.cancel_actor, message: m });
-        return timedOut ? { result: 'error', cancelled: true, timedOut: true, reason, msg: 'Timed out. No card was presented. Nothing was charged.' } : { result: 'error', cancelled: true, reason, msg: /voided/i.test(m) ? m : sc === 'POS-CANCEL' || /^Cancelled\. Nothing/.test(m) ? 'Cancelled. Nothing was charged.' : 'Canceled on the terminal. Nothing was charged.' };
+        return timedOut ? { result: 'error', cancelled: true, timedOut: true, reason, msg: 'Timed out. No card was presented. Nothing was charged.' } : { result: 'error', cancelled: true, reason, msg: /voided/i.test(m) ? m : sc === 'POS-CANCEL' || /^(Canceled|Cancelled)\. Nothing/.test(m) ? 'Canceled. Nothing was charged.' : 'Canceled on the terminal. Nothing was charged.' };
       }
       case 'error': return { result: 'error', reason: reasonOf({ state: 'error', errorCode: a.error_code, statusCode: a.status_code, message: a.message }), msg: a.message || 'The terminal returned an error. Nothing was charged.' };
       default: return { result: 'unknown', msg: a.message || null };
@@ -15962,7 +15964,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.170", versionCode: 238, cloud:
             else {
               const st = parseResponse(statusJob, r.xml);
               if (st.not_found) {
-                if ((sawBusy || a.cancel) && ++idleNotFound >= (a.cancel ? 1 : 2)) return !a.cancel && Date.now() - s0 >= pS * 1000 - 2000 ? TIMEOUT_OUT : a.cancel ? { state: 'cancelled', message: 'Cancelled. Nothing was charged.', statusCode: 'POS-CANCEL' } : { state: 'cancelled', message: 'Cancelled on the card reader. Nothing was charged.', statusCode: 'READER-IDLE' };
+                if ((sawBusy || a.cancel) && ++idleNotFound >= (a.cancel ? 1 : 2)) return !a.cancel && Date.now() - s0 >= pS * 1000 - 2000 ? TIMEOUT_OUT : a.cancel ? { state: 'cancelled', message: 'Canceled. Nothing was charged.', statusCode: 'POS-CANCEL' } : { state: 'cancelled', message: 'Canceled on the card reader. Nothing was charged.', statusCode: 'READER-IDLE' };
               } else {
                 idleNotFound = 0;
                 const out = parseResponse({ kind: job.kind, request: job.request }, r.xml);
@@ -15982,7 +15984,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.170", versionCode: 238, cloud:
         if (res && res.ok && res.xml && (job.kind === 'sale' || job.kind === 'auth')) {
           const o = parseResponse(job, res.xml);
           // vc123: Cancel was pressed and the card went through on the connection at that moment: Cancel wins, void at once
-          if (a.cancel && (o.state === 'approved' || o.state === 'partial')) { const v = await voidNow(job, c, o); lateReport(job, c, o, v); return { settled: v.state === 'approved' || v.voided ? { state: 'cancelled', message: 'Cancelled. The card was approved at that moment and has been voided. Nothing was charged.', statusCode: 'POS-CANCEL-VOID' } : o }; }
+          if (a.cancel && (o.state === 'approved' || o.state === 'partial')) { const v = await voidNow(job, c, o); lateReport(job, c, o, v); return { settled: v.state === 'approved' || v.voided ? { state: 'cancelled', message: 'Canceled. The card was approved at that moment and has been voided. Nothing was charged.', statusCode: 'POS-CANCEL-VOID' } : o }; }
           if (o.state !== 'approved' && o.state !== 'partial' && o.state !== 'declined' && (isTimeoutMsg(field(res.xml, 'RespMSG') || field(res.xml, 'Message')) || o.state === 'unknown')) return { settled: await confirmTimeout(job, c, stl, s0) };
         }
         // vc122: the socket ended with no answer (HTTP error, read cap, reset): the Status on the RefId decides, never "unknown"
@@ -15996,7 +15998,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.170", versionCode: 238, cloud:
         // the card went through just as Cancel was pressed: Cancel wins, the approval is voided at once and reported
         const v = await voidNow(job, c, settled);
         lateReport(job, c, settled, v);
-        if (v.state === 'approved' || v.voided) return { settled: { state: 'cancelled', message: 'Cancelled. The card was approved at that moment and has been voided. Nothing was charged.', statusCode: 'POS-CANCEL-VOID' } };
+        if (v.state === 'approved' || v.voided) return { settled: { state: 'cancelled', message: 'Canceled. The card was approved at that moment and has been voided. Nothing was charged.', statusCode: 'POS-CANCEL-VOID' } };
       }
       return { settled };
     }
@@ -16071,8 +16073,8 @@ window.RUNNER_STATION_META = { versionName: "1.28.170", versionCode: 238, cloud:
       let sr; try { sr = await withCap(deps.native.send(c, buildRequest(sj, c), 'status'), FAST_CAP_MS); } catch (e) { sr = null; }
       const st = sr && sr.ok && sr.xml ? parseResponse({ kind: (a.job || job).kind, request: (a.job || job).request }, sr.xml) : null;
       tl.push({ saleStatus: st && st.state, t: Date.now() - t0 });
-      if (st && (st.state === 'approved' || st.state === 'partial')) { a.kickNow && a.kickNow(); report('late-approval'); return { state: 'cancelled', message: 'Cancelling. The approved card is being voided.', statusCode: 'POS-CANCEL-VOID', ladder: tried, ms: Date.now() - t0 }; }
-      a.freed = { state: 'cancelled', message: 'Cancelled. Nothing was charged.', statusCode: 'POS-CANCEL' };
+      if (st && (st.state === 'approved' || st.state === 'partial')) { a.kickNow && a.kickNow(); report('late-approval'); return { state: 'cancelled', message: 'Canceling. The approved card is being voided.', statusCode: 'POS-CANCEL-VOID', ladder: tried, ms: Date.now() - t0 }; }
+      a.freed = { state: 'cancelled', message: 'Canceled. Nothing was charged.', statusCode: 'POS-CANCEL' };
       a.kickNow && a.kickNow(); report((label || 'freed') + '@' + (Date.now() - t0) + 'ms');
       return Object.assign({ ladder: tried, ms: Date.now() - t0 }, a.freed);
     }
@@ -16116,9 +16118,9 @@ window.RUNNER_STATION_META = { versionName: "1.28.170", versionCode: 238, cloud:
       if (got) {
         const x = got.x, o = x && x.ok && x.xml ? parseResponse(a.job, x.xml) : null;
         tl.push({ ev: 'sale-answer', t: at(), state: o && o.state, msg: x && x.xml ? safe(field(x.xml, 'RespMSG') || field(x.xml, 'Message')) : undefined, err: x && x.error });
-        if (o && (o.state === 'approved' || o.state === 'partial')) { report('late-approval@' + at() + 'ms'); return { state: 'cancelled', message: 'Cancelling. The approved card is being voided.', statusCode: 'POS-CANCEL-VOID', ladder: tried, ms: at() }; }
+        if (o && (o.state === 'approved' || o.state === 'partial')) { report('late-approval@' + at() + 'ms'); return { state: 'cancelled', message: 'Canceling. The approved card is being voided.', statusCode: 'POS-CANCEL-VOID', ladder: tried, ms: at() }; }
         report('answered@' + at() + 'ms');
-        return { state: 'cancelled', message: 'Cancelled. Nothing was charged.', statusCode: 'POS-CANCEL', ladder: tried, ms: at() };
+        return { state: 'cancelled', message: 'Canceled. Nothing was charged.', statusCode: 'POS-CANCEL', ladder: tried, ms: at() };
       }
       a.giveUp = true; a.kickNow && a.kickNow();
       report('no-answer@' + at() + 'ms');
@@ -20331,9 +20333,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.170";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.171";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 238;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 239;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
@@ -22516,7 +22518,7 @@ function clockArmExpire() {
 function clockAs(e) {
   pinOk();
   clockArm(false);
-  S.user = e.id; S.job = openShift(e.id)?.job || e.jobs[0]; S.locked = false; S.pin = ""; S.lockMsg = ""; S.lockErr = false;
+  S.user = e.id; S.job = openShift(e.id)?.job || e.jobs[0]; S.locked = false; S.pin = ""; S.lockMsg = ""; S.lockErr = false; S.checks.mine = !can("VIEW_OTHERS"); S.checks.mineInitFor = S.user + ":" + S.job;
   go("timeclock");
 }
 A("pinClock", () => {
@@ -22694,7 +22696,8 @@ A("open", ({ to, canvasLeave }) => {
   if (to === "quick") { const o = newOrder("quick"); openOrder(o.id); return; }
   if (to === "tipsAll") { go("tips"); S.tips.mine = false; S.tips.sel = null; return; }
   if (to === "tips") { go("tips"); S.tips.mine = true; S.tips.sel = null; return; }
-  if (to === "checksAll") { go("checks"); S.checks.mine = false; return; }
+  if (to === "checksAll") { go("checks"); S.checks.mine = false; S.checks.mineInitFor = S.user + ":" + S.job; return; }
+  if (to === "checks") { go("checks"); const mk = S.user + ":" + S.job; if (S.checks.mineInitFor !== mk) { S.checks.mineInitFor = mk; S.checks.mine = !can("VIEW_OTHERS"); } return; }
   if (to === "kds") { go("kds"); S.kds.station = S.settings.kdsStation; return; }
   if (to === "shift") { go("shift"); S.shiftMenu = false; S.otherShifts = false; return; }
   if (to === "reports") { go("reports"); S.reportsMine = false; return; }
@@ -23339,6 +23342,7 @@ function freshTableCheck(oid, t) {
   }).catch(() => { /* offline: the in-use notice covers it */ });
 }
 A("floorOpen", () => { const o = S.floorSel && S.orders.find(x => isOpen(x) && x.table === S.floorSel); if (o && guardOrder(o, "floorOpen", {})) openOrder(o.id); });
+A("floorPay", () => { const o = S.floorSel && S.orders.find(x => isOpen(x) && x.table === S.floorSel); if (!o || !guardOrder(o, "floorPay", {})) return; openOrder(o.id); run("pay"); });
 A("floorPick", ({ t, o: oid, c: cid }) => {   // v1.18 bug 6: every open check at the table, across orders and split checks
   const all = S.orders.filter(x => isOpen(x) && x.table === t).flatMap(o => o.checks.map(c => ({ o, c })));
   const pick = oid ? all.find(x => x.o.id === oid && x.c.id === cid) : all.length === 1 ? all[0] : null;
@@ -25231,7 +25235,7 @@ function cardResult(payId, r, orderId, checkId) {
   if (r.result === "declined") { p.state = "declined"; p.msg = r.msg || (p.reason && p.reason.action) || "Declined: insufficient funds."; return; }
   if (r.result === "failed" && (r.duplicate || r.code === "already_paid" || r.code === "overpayment_blocked")) { p.state = "failed"; p.duplicate = true; p.hppNext = false; p.msg = r.msg || "This check was already paid on another device. Nothing was charged."; snack(p.msg, true); return; }
   if (r.result === "failed" && p.hppNext && !p.hpp) { p.hppNext = false; keyedGo(p); return; }   // vc93: any let-go (cancel, or the PaymentIntent canceled under it) moves on to the keyed page   // 1.28: the terminal let go: key it on the page
-  if (r.result === "failed" && r.cancelled) { p.state = "failed"; p.aborting = false; p.hppNext = false; p.msg = p.hpp ? "Canceled on the payment page. Nothing was charged." : /^(Timed out|Cancelled)\b/.test(r.msg || "") ? r.msg : "Canceled on the terminal. Nothing was charged."; return; }   // vc121: Timed out / Cancelled
+  if (r.result === "failed" && r.cancelled) { p.state = "failed"; p.aborting = false; p.hppNext = false; p.msg = p.hpp ? "Canceled on the payment page. Nothing was charged." : /^(Timed out|Canceled|Cancelled)\b/.test(r.msg || "") ? r.msg : "Canceled on the terminal. Nothing was charged."; return; }   // vc121: Timed out / Cancelled
   if (r.result === "failed" && !p.hpp && !p.keyed && !p.cof && !p.onFile && !p.saved && (m2NotReady() || (payM2Cached() && m2Uses() && !payReaderReady()))) { p.state = "choose"; p.msg = ""; S.modal = { type: "m2Down", amt: p.portion || p.amount }; audit("Card reader: not connected at payment, reconnect screen"); return; }   // b242: a saved card is charged with no reader; never this reconnect screen   // vc95
   if (r.result === "failed") { p.state = "failed"; p.msg = r.msg || "The payment gateway returned an error. Nothing was charged."; return; }
   if (r.result === "unknown" && payTerm()) { p.state = "unknown"; p.msg = "The terminal didn't answer in time. Check status before trying again so the guest isn't charged twice."; return; }
@@ -25928,7 +25932,7 @@ function onlineCloseLeftoversForEod() {
   return n;
 }
 
-const onlineStepLabel = { received: "In progress", ready: "Ready for pickup", completed: "Picked up", cancelled: "Cancelled" };
+const onlineStepLabel = { received: "In progress", ready: "Ready for pickup", completed: "Picked up", cancelled: "Canceled" };
 // A line's item: the catalog item whose cloud id matches, else (a station that hasn't synced that item yet) the one with the same name.
 function onlineFind(a, name) { if (ITEM[a]) return a; const lc = String(name || "").trim().toLowerCase();
   return Object.keys(ITEM).find(k => ITEM[k] && ITEM[k]._c && ITEM[k]._c.id === a) || (lc && Object.keys(ITEM).find(k => ITEM[k] && String(ITEM[k].name).toLowerCase() === lc)) || null; }
@@ -26022,8 +26026,8 @@ function onlineCancelledElsewhere(o, b) {
   if (!isOpen(o)) return;
   o.online.step = "cancelled"; o.online.sent = "cancelled";
   o.checks.forEach(c => c.payments.forEach(p => { if (p.online) p.refunded = p.amount + (p.tip || 0); }));
-  o.voided = true; o.closedAt = now(); logO(o, `Cancelled and refunded in Runner Cloud${b && b.refund_state === "manual_required" ? " (refund it in Runner Payments)" : ""}`);
-  snack(isDeliveryOrder(o) ? `${o.online.appName} order #${o.online.appNo || o.online.number} was cancelled.` : `Online order #${o.online.number} was cancelled and refunded from Back office.`, true);
+  o.voided = true; o.closedAt = now(); logO(o, `Canceled and refunded in Runner Cloud${b && b.refund_state === "manual_required" ? " (refund it in Runner Payments)" : ""}`);
+  snack(isDeliveryOrder(o) ? `${o.online.appName} order #${o.online.appNo || o.online.number} was canceled.` : `Online order #${o.online.number} was canceled and refunded from Back office.`, true);
 }
 // Every 5 s: retry reports Runner Cloud hasn't confirmed; a fully bumped order is ready; a closed one is picked up.
 // vc196: a held (scheduled) delivery order goes to the kitchen at its time, or when staff tap Send now.
@@ -26046,7 +26050,7 @@ function onlineTick() {
     if (on.step === "received" && isOpen(o)) { const tk = S.tickets.filter(t => t.orderId === o.id && !t.isVoid); if (tk.length && tk.every(t => t.done)) { logO(o, "Every ticket bumped: ready for pickup"); on.readyAt = on.readyAt || now(); onlineReport(o, "ready"); return; } }
     const autoWhy = onlineAutoCloseDue(o, now()); if (autoWhy) { closeOnlinePickup(o, "auto_closed", autoWhy); return; }
     if (!isOpen(o) && !o.voided && on.step !== "completed") { onlineReport(o, "completed"); return; }
-    if (on.sent !== on.step) onlineReport(o, on.step, on.step === "cancelled" ? { reason: on.reason || "Cancelled at the store" } : undefined);
+    if (on.sent !== on.step) onlineReport(o, on.step, on.step === "cancelled" ? { reason: on.reason || "Canceled at the store" } : undefined);
   });
 }
 function onlineReconcile() {
@@ -26087,12 +26091,12 @@ function onlineAppCancel(a) {
   const o = S.orders.find(x => x.online && x.online.cloudId === String(a.online_order_id));
   if (!o) return { ok: true, unknown: true };
   if (!isOpen(o)) return { ok: true, closed: true, pos_order_id: o.id };
-  const app = (o.online && o.online.appName) || appLabel(a.app), r = String(a.reason || "Cancelled on the app").slice(0, 200);
+  const app = (o.online && o.online.appName) || appLabel(a.app), r = String(a.reason || "Canceled on the app").slice(0, 200);
   o.online.step = "cancelled"; o.online.sent = "cancelled"; if (o.online.acc === "pending") o.online.acc = o.online.accSent = "cancelled";
   o.voided = true; o.closedAt = now(); o.checks.forEach(c => c.payments.forEach(p => { if (p.online) p.refunded = p.amount + (p.tip || 0); }));
   S.tickets.filter(t => t.orderId === o.id && !t.done).forEach(t => { t.done = true; t.doneAt = now(); t.voided = true; });
-  logO(o, `Cancelled on ${app}: ${r}`); audit(`${app} cancelled order #${o.online.appNo || o.online.number}: ${r}`); queueEvent();
-  snack(`${app} cancelled order #${o.online.appNo || o.online.number} (${r}). Stop making it.`, true);
+  logO(o, `Canceled on ${app}: ${r}`); audit(`${app} canceled order #${o.online.appNo || o.online.number}: ${r}`); queueEvent();
+  snack(`${app} canceled order #${o.online.appNo || o.online.number} (${r}). Stop making it.`, true);
   return { ok: true, pos_order_id: o.id };
 }
 A("onlineReady", ({ id }) => { const o = ord(id); if (!o || !o.online || !o.online.cloudId) return; S.tickets.filter(t => t.orderId === o.id && !t.done).forEach(t => { t.done = true; t.doneAt = now(); }); o.online.readyAt = o.online.readyAt || now(); logO(o, "Marked ready for pickup"); onlineReport(o, "ready"); queueEvent(); snack(isDeliveryOrder(o) ? `#${o.online.appNo || o.online.number} is ready. ${o.online.appName} lets the driver know.` : `#${o.online.number} is ready. ${o.online.name} gets a text.`); });
@@ -26123,11 +26127,11 @@ A("onlineCancel", ({ id }) => { const o = ord(id); if (!o || !o.online || !o.onl
 A("onlineCancelGo", ({ r }) => {
   const md = S.modal, o = md && ord(md.id); if (!o) return; S.modal = null;
   o.online.step = "cancelled"; o.online.reason = r; o.online.sent = null;
-  o.voided = true; o.closedAt = now(); logO(o, `Cancelled online order: ${r}. Refund requested in Runner Cloud`); audit(`Cancelled online order #${o.online.number}: ${r}`);
+  o.voided = true; o.closedAt = now(); logO(o, `Canceled online order: ${r}. Refund requested in Runner Cloud`); audit(`Canceled online order #${o.online.number}: ${r}`);
   S.tickets.filter(t => t.orderId === o.id && !t.done).forEach(t => { t.done = true; t.doneAt = now(); t.voided = true; });
   queueEvent();
   onlineReport(o, "cancelled", { reason: r }).then(x => {
-    if (x && x.status === 200 && isDeliveryOrder(o)) { o.checks.forEach(c => c.payments.forEach(p => { if (p.online) p.refunded = p.amount + (p.tip || 0); })); snack(`#${o.online.appNo || o.online.number} cancelled. ${o.online.appName} lets the guest know.`); }
+    if (x && x.status === 200 && isDeliveryOrder(o)) { o.checks.forEach(c => c.payments.forEach(p => { if (p.online) p.refunded = p.amount + (p.tip || 0); })); snack(`#${o.online.appNo || o.online.number} canceled. ${o.online.appName} lets the guest know.`); }
     else if (x && x.status === 200) { o.checks.forEach(c => c.payments.forEach(p => { if (p.online) p.refunded = p.amount + (p.tip || 0); })); snack(x.body && x.body.refund_state === "manual_required" ? `#${o.online.number} cancelled. Refund it in Runner Payments.` : `#${o.online.number} cancelled and refunded. ${o.online.name} gets a text.`, x.body && x.body.refund_state === "manual_required"); }
     else snack(`#${o.online.number} cancelled here. Runner Cloud didn't answer yet; the refund is retried automatically.`, true);
     render();
@@ -30260,7 +30264,7 @@ function hFloor() {
   else if (sel) {
     const bal = orderBalance(sel);
     body += mayOpen(sel) ? `<div class="h-card pad col h-selsheet"><div class="row"><b class="grow">${esc(orderLabel(sel))} · #${sel.no}</b><span class="tag h-st-tag ${tblClass(sel, tableStatus(sel))}">${TSTATUS[tableStatus(sel)]}</span></div><span class="small muted">${esc(emp(sel.server).name)} · ${sel.guests} guest${sel.guests > 1 ? "s" : ""} · ${mins(sel.opened)} min${sel.checks.length > 1 ? ` · ${sel.checks.length} checks` : ""}</span>${custBarHtml(sel, true, "h-cust")}${hhFloorPreview(sel)}
-      ${B(`Open check${bal > 0 ? ` ${M(bal)}` : ""}`, "floorOpen", {}, "primary lg")}<div class="h-grid2">${B("Split", "hSplitTable", {}, "", { dis: !allLines(sel).length || !!fm })}${B("Move table", "floorMode", { type: "move" }, "", { dis: !!fm })}${B("Merge tables", "floorMode", { type: "merge" }, "", { dis: !!fm })}${B("Transfer to server", "floorMode", { type: "server" })}</div>${B("Clear selection", "floorClear", {}, "ghost")}</div>`
+      <div class="h-grid2">${B("Open check", "floorOpen", {}, bal > 0 && can("TAKE_PAYMENT") ? "outline lg" : "primary lg")}${bal > 0 && can("TAKE_PAYMENT") ? B(`Pay ${M(bal)}`, "floorPay", {}, "primary lg") : ""}</div><div class="h-grid2">${B("Split", "hSplitTable", {}, "", { dis: !allLines(sel).length || !!fm })}${B("Move table", "floorMode", { type: "move" }, "", { dis: !!fm })}${B("Merge tables", "floorMode", { type: "merge" }, "", { dis: !!fm })}${B("Transfer to server", "floorMode", { type: "server" })}</div>${B("Clear selection", "floorClear", {}, "ghost")}</div>`
     : `<div class="h-card pad col h-selsheet"><b>${esc(orderLabel(sel))} · #${sel.no}</b><span class="small muted">This is ${esc(firstName(sel.server))}'s table; your job can't see or change other servers' checks.</span>${B("Open with manager approval", "floorOpen", {}, "primary")}${B("Clear selection", "floorClear", {}, "ghost")}</div>`;
   }
   /* vc100 (Tyler): a + on Table service starts a new quick order (no table); hidden while moving/merging a check */
@@ -30320,7 +30324,7 @@ function hOrder() {
 }
 function hSplit() {
   const { cols, acts, set } = splitParts();
-  return `<div class="sp2 hh"><div class="sp2-top">${B(ic("close", 22), "splitCancel", {}, "sp2-x", { title: "Cancel split", back: true })}<h1>Split Checks and Items</h1><span class="grow"></span>${B(`${ic("check", 18)}<span>Done</span>`, "splitDone", {}, "sp2-done")}</div><div class="sp2-acts">${acts}${set.length ? B("Clear", "splitClear", {}, "sp2-tb") : ""}</div><div class="sp2-cols">${cols}</div></div>`;
+  return `<div class="sp2 hh"><div class="sp2-top">${B(ic("back", 22), "splitCancel", {}, "sp2-x back-btn", { title: "Cancel split", back: true })}<h1>Split Checks and Items</h1><span class="grow"></span>${B(`${ic("check", 18)}<span>Done</span>`, "splitDone", {}, "sp2-done")}</div><div class="sp2-acts">${acts}${set.length ? B("Clear", "splitClear", {}, "sp2-tb") : ""}</div><div class="sp2-cols">${cols}</div></div>`;
 }
 function hCashPay(p, o, c) {   // 1.28: same as the station cash pad: amount tendered, quick amounts, change due
   const want = Math.min(p.hhCashFor || due(), checkTotals(c).balance), given = +p.entry || 0, chg = given - want, key = k => B(k, "hhCashKey", { k }, "hc-k");
@@ -30544,7 +30548,7 @@ function floor() {
   const k = Math.min(cw / b.w, chh / b.h, 1.4), ox = Math.max(0, (cw - b.w * k) / 2), oy = Math.max(0, (chh - b.h * k) / 2);
   // the reference POS shows a selected table's details in the side pane; with the pane hidden they float at the bottom of the floor
   const detail = sel ? `<div class="fl-dhead"><span class="fr-glyph ${tblClass(sel, tableStatus(sel))}">${esc(sel.table)}</span><div class="grow"><b>${esc(orderLabel(sel))} · #${sel.no}</b><div class="fl-selsub">${esc(emp(sel.server).name)} · ${sel.guests} guest${sel.guests > 1 ? "s" : ""} · ${mins(sel.opened)} min${mayOpen(sel) ? ` · ${money(orderBalance(sel))} due` : ""}</div>${custBarHtml(sel, true, "fl-cust")}</div></div>
-      ${mayOpen(sel) ? `${floorPreview(sel)}<div class="fl-dacts">${B("Open check", "floorOpen", {}, "primary") + B("Split", "hSplitTable", {}, "", { dis: !allLines(sel).length || !!fm }) + B("Move table", "floorMode", { type: "move" }, "", { dis: !!fm }) + B("Merge tables", "floorMode", { type: "merge" }, "", { dis: !!fm }) + B("Transfer to server", "floorMode", { type: "server" })}${B("Clear selection", "floorClear", {}, "ghost")}</div>`
+      ${mayOpen(sel) ? `${floorPreview(sel)}<div class="fl-dacts">${B("Open check", "floorOpen", {}, "primary") + (orderBalance(sel) > 0 && can("TAKE_PAYMENT") ? B(`Pay ${M(orderBalance(sel))}`, "floorPay", {}, "primary") : "") + B("Split", "hSplitTable", {}, "", { dis: !allLines(sel).length || !!fm }) + B("Move table", "floorMode", { type: "move" }, "", { dis: !!fm }) + B("Merge tables", "floorMode", { type: "merge" }, "", { dis: !!fm }) + B("Transfer to server", "floorMode", { type: "server" })}${B("Clear selection", "floorClear", {}, "ghost")}</div>`
         : `<p class="fl-selsub">This is ${esc(firstName(sel.server))}'s table; your job can't see or change other servers' checks.</p><div class="fl-dacts">${B("Open with manager approval", "floorOpen", {}, "primary")}${B("Clear selection", "floorClear", {}, "ghost")}</div>`}`
     : fm ? `<div class="fl-dhead"><span class="grow">${fm.type === "merge" ? "Tap the table to merge into this check." : fm.type === "server" ? "Pick the server who takes over this check." : ord(fm.orderId) && !ord(fm.orderId).table ? `Tap an open table for ${esc(orderLabel(ord(fm.orderId)))}. Cancel keeps it a quick order.` : "Tap an open table to move the check there."}</span></div><div class="fl-dacts">${B("Cancel", "floorCancel", {}, "")}</div>` : S.floorSel && TABLES.some(t => t.id === S.floorSel) ? `<div class="fl-dhead"><span class="fr-glyph">${esc(S.floorSel)}</span><div class="grow"><b>Table ${esc(S.floorSel)} · Available</b><div class="fl-selsub">${TABLES.find(t => t.id === S.floorSel).seats || ""} seats · tap it again or Start check</div></div></div><div class="fl-dacts">${B("Start check", "startTableAsk", { t: S.floorSel }, "primary")}${B("Clear selection", "floorClear", {}, "ghost")}</div>` : "";
   const selBar = detail && hide ? `<div class="fl-selbar">${detail}</div>` : "";
@@ -30926,7 +30930,7 @@ function splitParts() {   // "Split Checks and Items": shared by station + handh
 }
 function splitScreen() {
   const { cols, acts, set } = splitParts();
-  return stateBanners() + `<div class="sp2"><div class="sp2-top">${B(ic("close", 24), "splitCancel", {}, "sp2-x", { title: "Cancel split", back: true })}<h1>Split Checks and Items</h1><span class="grow"></span>${set.length ? B("Clear selection", "splitClear", {}, "sp2-tb") : ""}${acts}${B(`${ic("check", 22)}<span>Done</span>`, "splitDone", {}, "sp2-done")}</div><div class="sp2-cols">${cols}</div></div>`;
+  return stateBanners() + `<div class="sp2"><div class="sp2-top">${B(ic("back", 24), "splitCancel", {}, "sp2-x back-btn", { title: "Cancel split", back: true })}<h1>Split Checks and Items</h1><span class="grow"></span>${set.length ? B("Clear selection", "splitClear", {}, "sp2-tb") : ""}${acts}${B(`${ic("check", 22)}<span>Done</span>`, "splitDone", {}, "sp2-done")}</div><div class="sp2-cols">${cols}</div></div>`;
 }
 
 /* ---------- payment ---------- */
@@ -33767,7 +33771,7 @@ function modePinNote() {
 const MODE_TILES = () => [
   { label: "Table Service", hint: "Floor plan & checks", to: "tables", perm: "ORDER", icon: "table" },
   { label: "Quick Order", hint: "Counter / to-go", to: "quick", perm: "ORDER", icon: "quick" },
-  { label: "Waitlist", hint: wlHint(), to: "waitlist", perm: "ORDER", icon: "groups", isNew: true },   // b210 (Tyler pt1125u)
+  { label: "Waitlist", hint: wlHint(), to: "waitlist", perm: "ORDER", icon: "groups" },   // b210 (Tyler pt1125u)
   { label: "Drive Thru", hint: "Lane queue · vehicles", to: "drivethru", perm: "ORDER", icon: "quick" },
   { label: "Retail", hint: "Scan · PLU · scale", to: "retail", perm: "ORDER", icon: "find" },
   { label: "Fuel", hint: "Pumps · prepay", to: "fuel", perm: "ORDER", icon: "status" },
@@ -34454,18 +34458,20 @@ function hWlSeatList(id, more) {
   const fit = free.filter(t => !wlSeatsOf(t) || wlSeatsOf(t) >= p.size);
   const tight = free.filter(t => wlSeatsOf(t) && wlSeatsOf(t) < p.size);
   const row = (t, force) => ({ label: `Table ${t.id}${wlSeatsOf(t) ? ` · seats ${wlSeatsOf(t)}` : ""}${AREAS[t.area] ? ` · ${AREAS[t.area]}` : ""}${force ? " · too small — Force seat" : ""}`, act: force ? "hWlForceAsk" : "hWlSeatGo", arg: { t: t.id, id: p.id } });
+  const noTbl = { label: "Seat without table (quick check)", act: "wlSeatNoTable", arg: { id: p.id } };
   if (!wlCfg().suggest) {
-    if (!free.length) { snack("No open table fits this party right now.", true); return; }
     S.wlSeat = id;
-    choose(`Seat ${p.name} (${p.size})`, free.slice(0, 24).map(t => row(t, false)));
+    const opts = free.slice(0, 23).map(t => row(t, false));
+    opts.push(noTbl);
+    choose(`Seat ${p.name} (${p.size})`, opts, free.length ? "Pick an available table, or seat without a table." : "No open tables right now. You can still seat without a table.");
     return;
   }
-  const opts = fit.slice(0, 23).map(t => row(t, false));
+  const opts = fit.slice(0, 22).map(t => row(t, false));
   if (tight.length && !more) opts.push({ label: "Show smaller tables", act: "hWlSeatMore", arg: { id: p.id } });
-  if (more) tight.slice(0, 24).forEach(t => opts.push(row(t, true)));
-  if (!opts.length) { snack("No open table fits this party right now.", true); return; }
+  if (more) tight.slice(0, 23).forEach(t => opts.push(row(t, true)));
+  opts.push(noTbl);
   S.wlSeat = id;
-  const note = !fit.length && tight.length && !more ? "No open table fits this party right now. You can show smaller tables and force seat with a manager's permission." : (more ? "Too-small tables need the Force seat from waitlist permission." : "");
+  const note = !fit.length && tight.length && !more ? "No open table fits this party right now. You can show smaller tables (requires Force seat permission) or seat without a table." : (more ? "Too-small tables need the Force seat from waitlist permission." : "Pick an available table, or seat without a table.");
   choose(`Seat ${p.name} (${p.size})`, opts, note);
 }
 function wlRow(p) {
@@ -34540,6 +34546,19 @@ A("wlSeat", ({ id }) => {
   if (!can("ORDER")) { snack("Your job can't start checks.", true); return; }
   S.wlSeat = id; S.floorSel = null; S.floorMode = null;
   if (S.screen !== "waitlist") go("waitlist");
+  hWlSeatList(id, false);
+});
+A("wlSeatNoTable", ({ id }) => {
+  const p = wlGet(id); if (!p || !wlLive(p)) return;
+  if (!can("ORDER")) { snack("Your job can't start checks.", true); return; }
+  S.wlSeat = null; S.modal = null;
+  if (!wlSave({ ...p, status: "seated", seated_at: wlIso(now()), table: "" })) return;
+  audit(`Waitlist: seated ${p.name} without a table`);
+  const o = newOrder("quick");
+  o.guests = Math.min(40, Math.max(1, +p.size || 1));
+  if (p.name) o.tabName = String(p.name).slice(0, 40);
+  openOrder(o.id);
+  snack(`${p.name} seated (quick check).`);
 });
 A("wlSeatCancel", () => { S.wlSeat = null; });
 A("wlSeatTable", ({ t }) => {
@@ -34780,7 +34799,8 @@ function floorCart(o, fm) {
   const acts = `<div class="ck-six fl-ck-acts">${B(`${ring("split")}<span>Split</span>`, "hSplitTable", {}, "ck-act", { dis: !allLines(o).length || !!fm, title: "Split this table's check" })}${B(`${ring("table")}<span>Move table</span>`, "floorMode", { type: "move" }, "ck-act", { dis: !!fm, title: "Move the check to another table" })}${B(`${ring("groups")}<span>Merge tables</span>`, "floorMode", { type: "merge" }, "ck-act", { dis: !!fm, title: "Merge another table into this check" })}${B(`${ring("transfer")}<span>Transfer</span>`, "floorMode", { type: "server" }, "ck-act", { title: "Transfer to server" })}</div>`;
   const tr = (k, v) => `<div class="kv"><span>${k}:</span>${M(v)}</div>`;
   const tots = `${tr("Subtotal", t.sub)}${t.disc ? tr("Discounts", -t.disc) : ""}${svcRows(t, tr, "pre")}${tr(taxLbl(t, "Tax"), t.tax)}${svcRows(t, tr, "post")}${t.paid ? tot("Paid", t.paid + t.tips) : ""}${t.tips ? `<div class="kv tipline"><span>Includes tip</span>${M(t.tips)}</div>` : ""}`;
-  const bottom = `<div class="ck-pay">${B("Clear", "floorClear", {}, "ck-out", { title: "Clear selection" })}${B(`Open check${t.balance > 0 ? ` ${M(t.balance)}` : ""}`, "floorOpen", {}, "ck-paybtn", { title: "Open check" })}</div>`;
+  const canPayNow = t.balance > 0 && can("TAKE_PAYMENT");
+  const bottom = `<div class="ck-pay">${B("Clear", "floorClear", {}, "ck-out", { title: "Clear selection" })}${B("Open check", "floorOpen", {}, canPayNow ? "ck-out" : "ck-paybtn", { title: "Open check" })}${canPayNow ? B(`Pay ${M(t.balance)}`, "floorPay", {}, "ck-paybtn", { title: "Pay this check" }) : ""}</div>`;
   return `<div class="fl-pane fl-pv"><div class="ck fl-ck" aria-label="Check preview, read only">${head}<div class="ck-lines">${lines || `<p class="fl-empty fl-ck-empty">No items yet.</p>`}</div><div class="ck-ft">${acts}<div class="ck-tot">${tots}</div>${bottom}</div></div></div>`;
 }
 
@@ -35792,7 +35812,7 @@ const textDoc = (title, lines) => [{ t: "text", s: S.catalog.restaurant.name, al
 const testDoc = p => [{ t: "text", s: "PRINTER TEST", align: "center", size: "large", bold: true }, { t: "text", s: `${p.name}  ${PR_MODELS[p.model]}`, align: "center" }, { t: "rule" },
   { t: "text", s: `${p.cpl} characters per line:` }, { t: "text", s: "1234567890".repeat(5).slice(0, +p.cpl) }, { t: "text", s: "Normal size" }, { t: "text", s: "Double width", size: "dw" },
   { t: "text", s: "Double height", size: "dh" }, { t: "text", s: "Large", size: "large" }, { t: "text", s: "Bold text", bold: true },
-  ...(p.model === "epson-impact" && p.red ? [{ t: "text", s: "Red on a two-colour ribbon", red: true }] : []), { t: "text", s: "Accents: café, jalapeño, crème brûlée" }, { t: "rule" }, { t: "feed", n: 2 }, { t: "cut" }];
+  ...(p.model === "epson-impact" && p.red ? [{ t: "text", s: "Red on a two-color ribbon", red: true }] : []), { t: "text", s: "Accents: café, jalapeño, crème brûlée" }, { t: "rule" }, { t: "feed", n: 2 }, { t: "cut" }];
 
 /* ---------- transport: native Android bridge (RunnerNative) or a simulated printer in the browser ---------- */
 const hasNative = () => nativeApp();
