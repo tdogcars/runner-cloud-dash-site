@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.172 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.172">
-<meta name="runner-pos-version-code" content="240">
+<!-- web POS build of POS 1.28.173 (scripts/build-web-pos.mjs) -->
+<meta name="runner-pos-version" content="1.28.173">
+<meta name="runner-pos-version-code" content="241">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -4416,7 +4416,7 @@ window.RUNNER_STATION_WEB = true;
 window.RUNNER_WEB_POS = true;
 window.RUNNER_WEB_LIVE = true;
 var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud: location.origin };
+window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud: location.origin };
 </script>
 <script src="runner-bridge-web.js"></script>
 <script src="live-gate.js"></script>
@@ -5783,8 +5783,21 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
 
     // ---- lifecycle
 
+    /** Back online: clear network backoff so the outbox push, config pull and lease run on the next tick. */
+    networkBack() {
+      this.failures = {};
+      this.next.push = 0;
+      this.next.pull = 0;
+      this.next.self = 0;
+      this.next.roster = 0;
+      if (this.lease) this.lease.backoffUntil = 0;
+      if (this.timer) return this.tick();
+      return Promise.resolve();
+    }
+
     start() {
       if (this.timer) return;
+      this.watchNetwork();
       this.startedAt = this.now();
       this.role = this.hostRunning() ? 'hub' : 'device';
       const loop = () => {
@@ -5792,6 +5805,21 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
         this.tick();
       };
       this.timer = this.setTimer(loop, 0);
+    }
+
+    watchNetwork() {
+      if (this.netWatched) return;
+      try {
+        if (typeof window === 'undefined' || !window || typeof window.addEventListener !== 'function') return;
+        this.netWatched = true;
+        window.addEventListener('online', () => {
+          Promise.resolve()
+            .then(() => this.networkBack())
+            .catch((e) => this.log('warn', 'reconnect sync failed', e));
+        });
+      } catch (e) {
+        /* not a browser */
+      }
     }
 
     stop() {
@@ -6360,9 +6388,22 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
       return h;
     }
 
+    /** The browser says this device has no network: cloud calls would only fail, so they are not sent. */
+    browserOffline() {
+      try {
+        const n = typeof navigator !== 'undefined' ? navigator : null;
+        return !!n && n.onLine === false;
+      } catch (e) {
+        return false;
+      }
+    }
+
     async cloud(method, path, opts) {
       const o = opts || {};
       if (!this.id) return { status: 0, body: {}, error: 'not_paired' };
+      // Offline gating: answer like a network failure without sending, so background polls, token refresh and
+      // the outbox push make no doomed requests. The outbox keeps every change and sends it on reconnect.
+      if (this.browserOffline()) return { status: 0, body: {}, error: 'offline' };
       if (o.auth !== false) {
         const ok = await this.ensureToken();
         if (!ok || !this.id || !this.id.token) return { status: 0, body: {}, error: 'no_token' };
@@ -16911,6 +16952,37 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
     let holdUntil = 0;
     let lateSupported = null;
     const hubOk = function () { try { return typeof deps.hubOk === 'function' ? !!deps.hubOk() : true; } catch (e) { return false; } };
+    /* Offline polling backoff: while the browser reports no network (navigator.onLine === false) the floor
+       client sends no background cloud polls, and consecutive network failures space the retries out
+       (1 s, 2 s, 4 s ... capped at 30 s). A successful poll, or the browser coming back online, resets it
+       and polls again at once. */
+    const OFFLINE_RETRY_MIN_MS = 1000, OFFLINE_RETRY_MAX_MS = 30000;
+    let failStreak = 0;
+    let wakeSleep = null;
+    const browserOffline = function () {
+      try { const n = typeof navigator !== 'undefined' ? navigator : (typeof deps.navigator === 'function' ? deps.navigator() : null); return !!n && n.onLine === false; }
+      catch (e) { return false; }
+    };
+    function retryDelay() {
+      failStreak++;
+      return Math.min(OFFLINE_RETRY_MAX_MS, OFFLINE_RETRY_MIN_MS * Math.pow(2, failStreak - 1));
+    }
+    function pollOk() { failStreak = 0; }
+    function waitRetry(ms) {
+      if (typeof deps.sleep === 'function') return sleep(ms);
+      return new Promise(function (resolve) {
+        const t = setTimeout(function () { wakeSleep = null; resolve(); }, ms);
+        wakeSleep = function () { clearTimeout(t); wakeSleep = null; resolve(); };
+      });
+    }
+    function onBrowserOnline() {
+      failStreak = 0;
+      if (wakeSleep) wakeSleep();
+      if (loopOn && supported !== false && phase !== 'live') { try { start({ force: true }); } catch (e) { /* next tick */ } }
+    }
+    try {
+      if (typeof window !== 'undefined' && window && typeof window.addEventListener === 'function') window.addEventListener('online', onBrowserOnline);
+    } catch (e) { /* not a browser */ }
 
     function label() {
       if (supported === false) return 'Table sync needs a Runner Cloud update';
@@ -16953,6 +17025,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
 
     async function bootstrap() {
       phase = 'syncing';
+      if (browserOffline()) { phase = 'offline'; lastErr = 'offline'; return status(); }
       const r = await call('GET', SNAPSHOT);
       if (!r || !r.status) { phase = 'offline'; lastErr = (r && r.error) || 'network'; return status(); }
       if (UNSUPPORTED[r.status]) { markUnsupported(r.status); return status(); }
@@ -16966,6 +17039,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
       lastOk = now();
       lastErr = '';
       phase = 'live';
+      pollOk();
       late().catch(function (e) { log('warn', 'floor late', e); });
       try { await reconcile(r.body.orders || []); } catch (e) { log('warn', 'floor reconcile', e); }
       return status();
@@ -17027,6 +17101,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
 
     async function pollOnce() {
       if (supported === false) return status();
+      if (browserOffline()) { phase = 'offline'; lastErr = 'offline'; return status(); }
       // b188 (t1068u/t1072u): hub_aware only while this device has the hub's live order stream (deps.hubOk). Without it the
       // cloud long-polls this device as usual; asking hub_aware anyway got wait=0 + a 60 s hold, so other devices' opens,
       // payments and closes reached it a minute late (or, with the hold ended at once, in a tight 100 ms poll loop).
@@ -17055,6 +17130,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
       lastOk = now();
       lastErr = '';
       phase = 'live';
+      pollOk();
       return status();
     }
 
@@ -17068,6 +17144,8 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
 
     async function publishNow() {
       if (supported === false || !pending.size) return status();
+      // Offline: keep the queued checks here (nothing dropped) and publish them on reconnect.
+      if (browserOffline()) { lastErr = 'offline'; return status(); }
       const orders = [];
       pending.forEach(function (o) { orders.push(o); });
       pending.clear();
@@ -17223,7 +17301,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
         catch (e) { phase = 'reconnecting'; lastErr = String((e && e.message) || e); }
         if (gen !== myGen || supported === false) return;
         const elapsed = now() - t0;
-        if (phase !== 'live') await sleep(1000);
+        if (phase !== 'live') await waitRetry(retryDelay());
         else if (hubServing) { await holdForHub(myGen); if (!hubServing && now() - t0 < MIN_GAP_MS) await sleep(MIN_GAP_MS); }   // b188: never a tight loop
         else if (elapsed < MIN_GAP_MS) await sleep(MIN_GAP_MS - elapsed);
       }
@@ -17276,6 +17354,8 @@ window.RUNNER_STATION_META = { versionName: "1.28.172", versionCode: 240, cloud:
       openTable: openTable,
       status: status,
       applying: function () { return applying; },
+      browserOnline: onBrowserOnline,
+      retryState: function () { return { failStreak: failStreak, offline: browserOffline() }; },
     };
   }
 
@@ -20900,9 +20980,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.172";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.173";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 240;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 241;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
