@@ -4,27 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Runner POS</title>
-<!-- web POS build of POS 1.28.173 (scripts/build-web-pos.mjs) -->
-<meta name="runner-pos-version" content="1.28.173">
-<meta name="runner-pos-version-code" content="241">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Runner POS">
-<meta name="theme-color" content="#000000">
-<style>
-#webRotate{display:none}
-@media (orientation: portrait) and (pointer: coarse) {
-  #webRotate{display:flex;position:fixed;inset:0;z-index:2147483600;background:#000;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font:600 22px/1.3 -apple-system,system-ui,sans-serif;padding:24px}
-  #webRotate svg{width:84px;height:84px}
-  #webRotate small{font-weight:400;font-size:16px;color:#bbb;max-width:420px}
-}
-html,body{overscroll-behavior:none;-webkit-touch-callout:none}
-</style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1E2836">
-<link rel="apple-touch-icon" href="icon.png">
-
 <style>
 /* ===== Runner POS v1.6: one stylesheet. the reference POS-parity tokens (Dark and Light) scoped to the device roots; the back office
    keeps the light :root values. The station lays out on a 1920×1080 grid and the handheld on a 360-wide column;
@@ -1750,6 +1729,135 @@ body.mode-handheld .cv-grid .btn{min-height:52px;height:100%;font-size:12px;line
 .kv.tsw-off .tsw-v{display:inline-flex;align-items:center;gap:10px}
 .kv.tsw-off s{color:var(--text-2,var(--text2))}
 .kv.tsw-off .btn.tsw-rs{min-height:30px!important;height:auto!important;min-width:0!important;padding:0 14px!important;border-radius:999px!important;font:600 15px/26px var(--font,Roboto,system-ui,sans-serif)!important;border:1.5px solid var(--primary)!important;background:transparent!important;color:var(--primary)!important;box-shadow:none!important;white-space:nowrap;text-decoration:none}
+.tsw-hint{font:500 13px/18px var(--font,Roboto,system-ui,sans-serif);color:var(--text-2,var(--text2));margin:-2px 0 6px;letter-spacing:.01em}
+.ss-scrim,.ss-welcome{--ss-bg:#fff;--ss-text:#252525;--ss-muted:#6b6b6b;--ss-line:#c9c9c9;--ss-track:#e6e6e6;--ss-primary:#334fb1;--ss-on:#fff;--ss-ok:#267905;--ss-warn:#965a00;color-scheme:light}
+.ss-scrim[data-theme="dark"],.ss-welcome[data-theme="dark"]{--ss-bg:#000;--ss-text:#f7f7f7;--ss-muted:#a1a1a6;--ss-line:#4a4c55;--ss-track:#2a2c34;--ss-primary:#8caef2;--ss-on:#0a0a0a;--ss-ok:#8ed36c;--ss-warn:#ffb020;color-scheme:dark}
+.ss-scrim{position:fixed;inset:0;background:var(--ss-bg);color:var(--ss-text);z-index:9200;display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);font:400 16px/1.35 var(--font,Roboto,sans-serif);text-align:left;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+.ss-scrim *, .ss-scrim *::before,.ss-scrim *::after{box-sizing:border-box}
+.ss-scrim .ss-app{width:100%;max-width:520px;height:100%;min-height:0;display:flex;flex-direction:column}
+.ss-scrim .ss-top{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:14px;flex:none}
+.ss-scrim button{margin:0;cursor:pointer;font-family:inherit;box-shadow:none;text-shadow:none}
+.ss-scrim button:disabled{opacity:.55;cursor:default}
+.ss-scrim button:focus-visible{outline:2px solid var(--ss-primary);outline-offset:2px}
+.ss-scrim .ss-back{width:24px;height:44px;padding:0;border:0;background:transparent;color:var(--ss-text);display:flex;align-items:center;justify-content:center;overflow:visible}
+.ss-scrim .ss-brand{margin-left:auto;font-size:16px;font-weight:700;letter-spacing:-.2px;color:#ff5a1f}
+.ss-scrim .ss-progress{height:2px;background:var(--ss-track);margin:0 20px;flex:none}
+.ss-scrim .ss-progress i{display:block;height:2px;background:var(--ss-primary)}
+.ss-scrim .ss-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:30px 24px 12px;min-height:0;display:flex;flex-direction:column;width:100%}
+.ss-scrim .ss-wrap>*{flex:none}
+.ss-scrim .ss-h1{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.5px;margin:0 0 8px;padding:0;color:var(--ss-text)}
+.ss-scrim .ss-sub{font-size:16px;line-height:23px;color:var(--ss-muted);margin:0 0 30px;padding:0}
+.ss-scrim .ss-f{margin:0 0 24px;min-width:0}
+.ss-scrim .ss-lbl{display:block;font-size:13px;line-height:16px;font-weight:400;color:var(--ss-muted);margin:0 0 2px}
+.ss-scrim .ss-u{height:40px;border-bottom:1.5px solid var(--ss-line);display:flex;align-items:center;justify-content:space-between;font-size:18px}
+.ss-scrim .ss-u:focus-within{border-bottom-color:var(--ss-primary);box-shadow:0 1px 0 var(--ss-primary)}
+.ss-scrim .ss-in,.ss-scrim .ss-code-in{appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ss-text);font:400 18px/24px var(--font,Roboto,sans-serif);box-shadow:none;outline:none}
+.ss-scrim select.ss-in{background:var(--ss-bg);cursor:pointer}
+.ss-scrim select.ss-in option{background:var(--ss-bg);color:var(--ss-text)}
+.ss-scrim .ss-scrim input.ss-in,
+html body .ss-scrim input.ss-in,html body .ss-scrim input.ss-in:focus,html body .ss-scrim input.ss-in:focus-visible,
+html body .ss-scrim select.ss-in,html body .ss-scrim select.ss-in:focus,
+html body .ss-scrim input.ss-code-in,html body .ss-scrim input.ss-code-in:focus{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;padding:0!important;margin:0!important;color:var(--ss-text)!important;min-height:0!important;max-width:100%;letter-spacing:normal!important}
+html body .ss-scrim .ss-ref .ss-in:not(:focus){color:var(--ss-muted)!important}
+.ss-scrim .ss-in::placeholder{color:var(--ss-muted);opacity:1}
+.ss-scrim .ss-in:-webkit-autofill{-webkit-text-fill-color:var(--ss-text);transition:background-color 99999s;caret-color:var(--ss-text)}
+.ss-scrim .ss-icon{display:flex;color:var(--ss-muted);flex:none;border:0;background:transparent;padding:0 0 0 8px;align-items:center;height:100%}
+.ss-scrim .ss-grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.ss-scrim .ss-grid3{display:grid;grid-template-columns:1.4fr .7fr .9fr;gap:16px}
+.ss-scrim .ss-hint{font-size:13px;line-height:18px;color:var(--ss-muted);margin:6px 0 0}
+.ss-scrim .ss-sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;gap:10px}
+.ss-scrim .ss-link{border:0;background:transparent;padding:0;color:var(--ss-primary);font-size:13px;font-weight:500;line-height:18px;text-align:center}
+.ss-scrim .ss-code{position:relative;display:flex;gap:10px;margin-top:6px;width:max-content;max-width:100%}
+.ss-scrim .ss-code>span{width:44px;height:50px;border-bottom:1.5px solid var(--ss-line);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500;flex:0 1 44px;min-width:0}
+.ss-scrim .ss-code>span.on{border-bottom:2px solid var(--ss-primary)}
+.ss-scrim .ss-code input.ss-code-in{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px;caret-color:transparent}
+.ss-scrim .ss-personal .ss-f{margin-bottom:18px}
+.ss-scrim .ss-personal .ss-sub{margin-bottom:24px}
+.ss-scrim .ss-chk{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:19px;color:var(--ss-muted);margin:4px 0 0}
+.ss-scrim .ss-chk input{width:18px;height:18px;min-width:18px;margin:1px 0 0;flex:none;accent-color:var(--ss-primary)}
+.ss-scrim .ss-business{padding-top:24px}
+.ss-scrim .ss-business .ss-sub{margin-bottom:22px}
+.ss-scrim .ss-business .ss-f{margin-bottom:16px}
+.ss-scrim .ss-business .ss-u{height:36px}
+.ss-scrim .ss-taxes{margin-top:24px}
+.ss-scrim .ss-taxhead{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:8px}
+.ss-scrim .ss-taxhead strong{font-size:18px;font-weight:500}
+.ss-scrim .ss-tax-row{display:flex;justify-content:space-between;align-items:center;height:48px;border-bottom:1px solid var(--ss-line);font-size:17px;gap:8px}
+.ss-scrim .ss-tax-row .ss-in{font-size:17px;flex:1}
+.ss-scrim .ss-taxrate{display:flex;align-items:center;gap:2px;flex:none}
+.ss-scrim .ss-tax-row .ss-taxrate .ss-in{width:44px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.ss-scrim .ss-taxx{width:32px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--ss-muted);font-size:24px;line-height:1;border:0;background:transparent;padding:0;margin-left:6px}
+.ss-scrim .ss-addtax{height:44px;display:flex;align-items:center;font-size:16px;border:0;background:transparent;padding:0;color:var(--ss-primary);font-weight:500}
+.ss-scrim .ss-ref{margin-top:16px}
+.ss-scrim .ss-business .ss-ref .ss-u{height:34px;border-bottom-width:1px}
+.ss-scrim .ss-ref .ss-in{font-size:15px;color:var(--ss-muted)}
+.ss-scrim .ss-ref .ss-in:focus{color:var(--ss-text)}
+.ss-scrim .ss-emb{border-top:1px solid var(--ss-line);padding-top:16px;margin-top:4px}
+.ss-scrim .ss-secure{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ss-muted);margin-bottom:22px}
+.ss-scrim .ss-secure div{display:flex;align-items:center;gap:6px}
+.ss-scrim .ss-substeps{display:flex;gap:18px;font-size:13px;color:var(--ss-muted);margin-bottom:24px}
+.ss-scrim .ss-substeps .done{color:var(--ss-ok)}
+.ss-scrim .ss-substeps .cur{color:var(--ss-text);font-weight:500}
+.ss-scrim .ss-emb h3{font-size:21px;line-height:27px;font-weight:500;margin:0 0 6px;padding:0;color:var(--ss-text)}
+.ss-scrim .ss-emb>p{font-size:15px;line-height:21px;color:var(--ss-muted);margin:0 0 18px}
+.ss-scrim .ss-opt{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--ss-line)}
+.ss-scrim .ss-opt strong{display:block;font-size:17px;font-weight:500;line-height:22px}
+.ss-scrim .ss-opt span{display:block;font-size:14px;line-height:20px;color:var(--ss-muted);margin-top:2px}
+.ss-scrim .ss-plan{padding:20px;margin-bottom:16px;border:1px solid var(--ss-line);border-radius:12px;display:flex;gap:14px;align-items:flex-start;background:transparent;color:var(--ss-text);text-align:left;width:100%;white-space:normal}
+.ss-scrim .ss-plan.on{border:2px solid var(--ss-primary);padding:19px}
+.ss-scrim .ss-plan .ss-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--ss-line);flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center;color:transparent}
+.ss-scrim .ss-plan.on .ss-check{background:var(--ss-primary);border-color:var(--ss-primary);color:var(--ss-on)}
+.ss-scrim .ss-plan .ss-pt{flex:1;min-width:0}
+.ss-scrim .ss-plan strong{display:block;font-size:19px;font-weight:500;line-height:24px}
+.ss-scrim .ss-plan p{font-size:15px;line-height:21px;color:var(--ss-muted);margin:6px 0 0;padding:0}
+.ss-scrim .ss-plan p.ss-price{font-size:22px;line-height:29px;color:var(--ss-text);font-weight:500;margin-top:4px}
+.ss-scrim .ss-plan .ss-price span{font-size:15px;color:var(--ss-muted);font-weight:400}
+.ss-scrim .ss-plan p.ss-pnote{font-size:13.5px;line-height:19px;color:var(--ss-text);margin-top:10px}
+.ss-scrim .ss-center{align-items:flex-start;text-align:left;padding-top:56px}
+.ss-scrim .ss-big{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:28px;border:3px solid var(--ss-ok);color:var(--ss-ok)}
+.ss-scrim .ss-big.warn{border-color:var(--ss-warn);color:var(--ss-warn)}
+.ss-scrim .ss-big.neutral{border-color:var(--ss-muted);color:var(--ss-muted)}
+.ss-scrim .ss-center .ss-h1{font-size:32px;line-height:38px}
+.ss-scrim .ss-center .ss-sub{margin-bottom:22px}
+.ss-scrim .ss-meter{width:100%;margin-top:34px;text-align:left}
+.ss-scrim .ss-meter .ss-ml{font-size:13px;color:var(--ss-muted);margin-bottom:10px}
+.ss-scrim .ss-bar{height:8px;border-radius:8px;background:var(--ss-track);overflow:hidden}
+.ss-scrim .ss-bar i{display:block;height:8px;background:var(--ss-primary);border-radius:8px}
+.ss-scrim .ss-nums{display:flex;justify-content:space-between;margin-top:10px;font-size:15px}
+.ss-scrim .ss-nums b{font-weight:500}
+.ss-scrim .ss-muted{color:var(--ss-muted)}
+.ss-scrim .ss-hold{margin-top:30px;font-size:15px;line-height:22px;color:var(--ss-muted);text-align:left;width:100%;padding-top:18px;border-top:1px solid var(--ss-line)}
+.ss-scrim .ss-err{color:var(--ss-warn);font-size:14px;line-height:20px;margin:-12px 0 18px;background:transparent;border:0;padding:0}
+.ss-scrim .ss-foot{padding:12px 24px 30px;flex:none}
+.ss-scrim .ss-primary,.ss-welcome button.ss-primary{width:100%;height:52px;min-height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500;line-height:20px;background:var(--ss-primary);color:var(--ss-on);border:0;padding:0 16px}
+.ss-scrim .ss-footlink{display:block;width:100%;text-align:center;color:var(--ss-primary);font-size:15px;font-weight:500;line-height:20px;margin:16px 0 0;padding:0;border:0;background:transparent}
+.ss-scrim .ss-footlink+.ss-footlink{margin-top:12px}
+.ss-welcome{width:min(400px,calc(100% - 32px));background:var(--ss-bg);color:var(--ss-text);padding:24px;border-radius:16px;box-sizing:border-box;font-family:var(--font,Roboto,sans-serif)}
+.ss-welcome button{font-family:inherit;cursor:pointer;box-shadow:none}
+.ss-welcome .ss-whead{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.ss-welcome .ss-brand{font-size:16px;font-weight:700;letter-spacing:-.2px;color:#ff5a1f}
+.ss-welcome .ss-wclose{border:0;background:transparent;color:var(--ss-muted);font-size:15px;padding:4px 0}
+.ss-welcome h1{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.5px;margin:0 0 8px;padding:0;color:var(--ss-text)}
+.ss-welcome p{font-size:16px;line-height:23px;color:var(--ss-muted);margin:0 0 24px}
+.ss-welcome .ss-wlist{display:flex;flex-direction:column;gap:12px}
+.ss-welcome button.ss-wsecondary{width:100%;height:52px;border:1px solid var(--ss-line);border-radius:10px;background:transparent;color:var(--ss-text);font-size:16px;font-weight:500;padding:0 16px}
+.ss-welcome button.ss-wskip{border:0;background:transparent;color:var(--ss-primary);font-size:15px;font-weight:500;padding:8px;margin-top:4px}
+.link-scrim.center .link-sheet.ss-welcome{width:min(400px,calc(100% - 32px));padding:22px 24px;border-radius:16px;background:var(--ss-bg);color:var(--ss-text)}
+.ss-welcome .link-head{margin-bottom:8px}
+.ss-welcome .link-head b{font-size:24px;line-height:30px;letter-spacing:-.3px}
+.ss-welcome .link-form{gap:12px}
+.ss-welcome .link-form p{margin:0 0 10px}
+@media (max-height:760px){
+.ss-scrim .ss-personal{padding-top:20px}
+.ss-scrim .ss-personal .ss-f{margin-bottom:12px}
+.ss-scrim .ss-personal .ss-sub{margin-bottom:18px}
+.ss-scrim .ss-personal .ss-u{height:34px}
+.ss-scrim .ss-business{padding-top:18px}
+.ss-scrim .ss-business .ss-sub{margin-bottom:14px}
+.ss-scrim .ss-business .ss-f{margin-bottom:10px}
+.ss-scrim .ss-business .ss-tax-row{height:42px}
+.ss-scrim .ss-foot{padding-bottom:16px}
+}
 .sln .ln-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .sln-sent{font:400 16px/20px var(--font);color:var(--text-2);padding:0 24px 12px 89px}
 .sln-sent.np{color:var(--bad);font-weight:600}
@@ -4402,7 +4510,6 @@ body.mode-station.t-dark .orb-col.ready .orb-no,body.mode-station.t-dark .orb-co
 </style>
 </head>
 <body>
-<div id="webRotate" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 3h6M17 3l2 2-2 2"/></svg>Turn your iPad sideways<small>The POS runs in landscape. For full screen, tap Share, then Add to Home Screen.</small></div>
 <div id="bo"></div>
 <div id="stage"><div id="app"></div><div id="simbar"></div></div>
 <div id="hh-col"><div id="hh-app"></div><div id="hh-simbar"></div></div>
@@ -4411,15 +4518,6 @@ body.mode-station.t-dark .orb-col.ready .orb-no,body.mode-station.t-dark .orb-co
 <div id="rp-mode"></div>
 <div id="pv-home" data-theme="dark" data-size="station"></div>
 <!-- runner-link:begin (generated by web/link/inline.py from web/link/*.js; do not edit) -->
-<script>
-window.RUNNER_STATION_WEB = true;
-window.RUNNER_WEB_POS = true;
-window.RUNNER_WEB_LIVE = true;
-var RUNNER_CLOUD_URL = location.origin;
-window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud: location.origin };
-</script>
-<script src="runner-bridge-web.js"></script>
-<script src="live-gate.js"></script>
 <script id="brand">
 /* POS display names. Change these values to rename the product on POS screens.
  * Protocol names, package ids, storage keys, and API paths must not read this object. */
@@ -5681,7 +5779,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
         this.saveSt();
         return;
       }
-      const h = { 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() };
+      const h = Object.assign({ 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() }, typeof window !== 'undefined' && window.RUNNER_APP_KIND === 'terminal' ? { 'X-Runner-App-Kind': 'terminal' } : {});
       const ms = T.WAKE_TIMEOUT_MS;
       this.cloudError = 'moving';
       this.emitStatus();
@@ -5982,7 +6080,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
       if (opts.replaces) body.replaces_device_id = opts.replaces;
 
       const r = await this.http('POST', cloud + '/v1/device/pair', {
-        headers: { 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() },
+        headers: Object.assign({ 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() }, typeof window !== 'undefined' && window.RUNNER_APP_KIND === 'terminal' ? { 'X-Runner-App-Kind': 'terminal' } : {}),
         body,
       });
       if (r.status !== 200) {
@@ -5998,6 +6096,43 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
       return this.adoptIdentity(cloud, r.body, prev, nextOseq);
     }
 
+    /** Self-signup: collect the same device details as pair()/login() for a new handheld store. */
+    async prepareSignupDevice() {
+      let publicKey;
+      try {
+        const prev = this.id;
+        // A new merchant needs a new key; an existing key stays bound to its previous device record.
+        if (prev && !this._signupKeyReset && typeof this.deps.keys.reset === 'function') {
+          if (!this.st.signedOut && this.ob && this.ob.entries.length) await this.flushBeforeMove();
+          await this.deps.keys.reset();
+          this.emit({ type: 'keyReset' });
+          this._signupKeyReset = true;
+        }
+        publicKey = await this.deps.keys.publicKey();
+      } catch (e) {
+        return { ok: false, error: 'no_device_key' };
+      }
+      const prev = this.id;
+      const nextOseq = this.ob ? this.ob.meta.acked + 1 : 1;
+      const d = this.deps.device;
+      const body = { public_key: publicKey, kind: 'handheld', label: 'Handheld 1', app_version: this.appVersion(), outbox_next_oseq: nextOseq };
+      if (d.serial) body.serial = String(d.serial).slice(0, 128);
+      if (d.model) body.model = String(d.model).slice(0, 128);
+      this._signupDevice = { prev, nextOseq };
+      return { ok: true, body, headers: Object.assign({ 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() }, typeof window !== 'undefined' && window.RUNNER_APP_KIND === 'terminal' ? { 'X-Runner-App-Kind': 'terminal' } : {}) };
+    }
+
+    adoptSignupDevice(cloud, b) {
+      if (!b || typeof b.device_id !== 'string' || !b.token) return { ok: false, error: 'no_device' };
+      const prepared = this._signupDevice || { prev: this.id, nextOseq: 1 };
+      this._signupDevice = null;
+      this._signupKeyReset = false;
+      return this.adoptIdentity(cloud, b, prepared.prev, prepared.nextOseq, {
+        locationName: typeof b.location_name === 'string' ? b.location_name : null,
+        merchantName: typeof b.merchant_name === 'string' ? b.merchant_name : null,
+        accountEmail: b.account && typeof b.account.email === 'string' ? b.account.email : null,
+      });
+    }
     /** Signs this device out of Runner Cloud. Its unsent changes stay for a later sign-in here. */
     async signOut() {
       if (!this.id) return { ok: true };
@@ -6376,7 +6511,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
     }
 
     cloudHeaders(opts) {
-      const h = { 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() };
+      const h = Object.assign({ 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() }, typeof window !== 'undefined' && window.RUNNER_APP_KIND === 'terminal' ? { 'X-Runner-App-Kind': 'terminal' } : {});
       if (opts.auth !== false && this.id && this.id.token) h.Authorization = 'Bearer ' + this.id.token;
       if (this.ob) {
         const s = this.ob.stats();
@@ -7530,7 +7665,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
       let r;
       try {
         r = await this.http('POST', cloud + '/v1/device/login', {
-          headers: { 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() },
+          headers: Object.assign({ 'X-Runner-Protocol': String(PROTOCOL), 'X-Runner-App': this.appVersion() }, typeof window !== 'undefined' && window.RUNNER_APP_KIND === 'terminal' ? { 'X-Runner-App-Kind': 'terminal' } : {}),
           body,
         });
       } finally {
@@ -9789,6 +9924,24 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
         cat.tables = cat.tables.filter(t => backed(t.area));
         cat.landmarks = (cat.landmarks || []).filter(m => backed(m.area));
       }
+      // Self-signup stores start empty. Clear the built-in demo data once, before applying this store's cloud data.
+      // Later feeds keep the merchant's own items and tables, including local edits.
+      const signupLocation = feed.filter(x => x.e === "location").pop();
+      if (signupLocation && signupLocation.data.signup_source === "mobile_self_signup" && !C.selfSignup) {
+        ["menus", "cats", "items", "discounts", "itemDiscounts", "charges", "tables", "landmarks"].forEach(k => {
+          if (k === "items") cat.items.filter(i => !i || !i._c).forEach(i => { if (i) removedItems.push(i.id); });
+          cat[k] = cat[k].filter(x => x && x._c);
+        });
+        Object.keys(cat.groups).forEach(k => { if (!cat.groups[k] || !cat.groups[k]._c) delete cat.groups[k]; });
+        const floor = {};
+        Object.keys(cat.areas).forEach(k => { if (C.floorIds[k]) floor[k] = cat.areas[k]; });
+        cat.areas = floor;
+        C.selfSignup = true;
+        linksTouched = true;
+      } else if (signupLocation && signupLocation.data.signup_source !== "mobile_self_signup" && C.selfSignup) {
+        delete C.selfSignup;
+      }
+
       const index = reverseIndex(st, ctx);
       const posId = (kind, eid) => { const k = index.get(kind + ">" + String(eid).toLowerCase()); return k === undefined ? String(eid).toLowerCase() : k; };
       const note = (kind, key, eid) => { index.set(kind + ">" + eid, key); seen.add(kind + ":" + key); };
@@ -10347,7 +10500,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
             else cat.groups[g].opts = cat.groups[g].opts.filter(o => keep("modifier_option", g + ":" + o.id));
           });
           cat.items.forEach(i => { if (Array.isArray(i.groups)) i.groups = i.groups.filter(g => cat.groups[g]); });
-        } else warnings.push("The cloud has no menu for this store yet; this station keeps its own.");
+        } else if (!C.selfSignup) warnings.push("The cloud has no menu for this store yet; this station keeps its own.");
         if (present.has("discount")) {
           cat.discounts = cat.discounts.filter(x => keep("discount", "check:" + x.id));
           cat.itemDiscounts = cat.itemDiscounts.filter(x => keep("discount", "item:" + x.id));
@@ -15297,7 +15450,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
         const m = String(a.message || ''), sc = String(a.status_code || a.statusCode || '');
         const timedOut = /timed?\s*out|timeout/i.test(m) || sc === 'TIMEOUT';
         const reason = reasonOf({ state: 'cancelled', errorCode: a.error_code, statusCode: a.status_code, actor: a.cancel_actor, message: m });
-        return timedOut ? { result: 'error', cancelled: true, timedOut: true, reason, msg: 'Timed out. No card was presented. Nothing was charged.' } : { result: 'error', cancelled: true, reason, msg: /voided/i.test(m) ? m : sc === 'POS-CANCEL' || /^(Canceled|Cancelled)\. Nothing/.test(m) ? 'Canceled. Nothing was charged.' : 'Canceled on the terminal. Nothing was charged.' };
+        return timedOut ? { result: 'error', cancelled: true, timedOut: true, reason, msg: 'Timed out. No card was presented. Nothing was charged.' } : { result: 'error', cancelled: true, reason, msg: /voided/i.test(m) ? m : sc === 'POS-CANCEL' || /^Cancelled\. Nothing/.test(m) ? 'Cancelled. Nothing was charged.' : 'Canceled on the terminal. Nothing was charged.' };
       }
       case 'error': return { result: 'error', reason: reasonOf({ state: 'error', errorCode: a.error_code, statusCode: a.status_code, message: a.message }), msg: a.message || 'The terminal returned an error. Nothing was charged.' };
       default: return { result: 'unknown', msg: a.message || null };
@@ -15573,6 +15726,10 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
       if (r.status >= 400) {
         const code = r.body && (r.body.error || r.body.code);
         if (code === 'payment_unverified') return { result: 'unknown' };
+        if (code === 'payout_hold_limit_reached') {
+          const lim = r.body && r.body.limit_cents != null && Number.isFinite(Number(r.body.limit_cents)) ? ('$' + (Number(r.body.limit_cents) / 100).toLocaleString('en-US', { minimumFractionDigits: Number(r.body.limit_cents) % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })) : '$10,000';
+          return { result: 'error', code: 'payout_hold_limit_reached', hold: r.body || null, msg: (r.body && r.body.message) || ('You reached the ' + lim + ' card payment limit while deposits are on hold. Finish verification to lift it.') };
+        }
         const cf = conflictResult(r); if (cf) return cf;
         return { result: 'error', msg: (r.body && r.body.message) || 'Runner Cloud refused the payment. Nothing was charged.' };
       }
@@ -16024,7 +16181,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
             else {
               const st = parseResponse(statusJob, r.xml);
               if (st.not_found) {
-                if ((sawBusy || a.cancel) && ++idleNotFound >= (a.cancel ? 1 : 2)) return !a.cancel && Date.now() - s0 >= pS * 1000 - 2000 ? TIMEOUT_OUT : a.cancel ? { state: 'cancelled', message: 'Canceled. Nothing was charged.', statusCode: 'POS-CANCEL' } : { state: 'cancelled', message: 'Canceled on the card reader. Nothing was charged.', statusCode: 'READER-IDLE' };
+                if ((sawBusy || a.cancel) && ++idleNotFound >= (a.cancel ? 1 : 2)) return !a.cancel && Date.now() - s0 >= pS * 1000 - 2000 ? TIMEOUT_OUT : a.cancel ? { state: 'cancelled', message: 'Cancelled. Nothing was charged.', statusCode: 'POS-CANCEL' } : { state: 'cancelled', message: 'Cancelled on the card reader. Nothing was charged.', statusCode: 'READER-IDLE' };
               } else {
                 idleNotFound = 0;
                 const out = parseResponse({ kind: job.kind, request: job.request }, r.xml);
@@ -16044,7 +16201,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
         if (res && res.ok && res.xml && (job.kind === 'sale' || job.kind === 'auth')) {
           const o = parseResponse(job, res.xml);
           // vc123: Cancel was pressed and the card went through on the connection at that moment: Cancel wins, void at once
-          if (a.cancel && (o.state === 'approved' || o.state === 'partial')) { const v = await voidNow(job, c, o); lateReport(job, c, o, v); return { settled: v.state === 'approved' || v.voided ? { state: 'cancelled', message: 'Canceled. The card was approved at that moment and has been voided. Nothing was charged.', statusCode: 'POS-CANCEL-VOID' } : o }; }
+          if (a.cancel && (o.state === 'approved' || o.state === 'partial')) { const v = await voidNow(job, c, o); lateReport(job, c, o, v); return { settled: v.state === 'approved' || v.voided ? { state: 'cancelled', message: 'Cancelled. The card was approved at that moment and has been voided. Nothing was charged.', statusCode: 'POS-CANCEL-VOID' } : o }; }
           if (o.state !== 'approved' && o.state !== 'partial' && o.state !== 'declined' && (isTimeoutMsg(field(res.xml, 'RespMSG') || field(res.xml, 'Message')) || o.state === 'unknown')) return { settled: await confirmTimeout(job, c, stl, s0) };
         }
         // vc122: the socket ended with no answer (HTTP error, read cap, reset): the Status on the RefId decides, never "unknown"
@@ -16058,7 +16215,7 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
         // the card went through just as Cancel was pressed: Cancel wins, the approval is voided at once and reported
         const v = await voidNow(job, c, settled);
         lateReport(job, c, settled, v);
-        if (v.state === 'approved' || v.voided) return { settled: { state: 'cancelled', message: 'Canceled. The card was approved at that moment and has been voided. Nothing was charged.', statusCode: 'POS-CANCEL-VOID' } };
+        if (v.state === 'approved' || v.voided) return { settled: { state: 'cancelled', message: 'Cancelled. The card was approved at that moment and has been voided. Nothing was charged.', statusCode: 'POS-CANCEL-VOID' } };
       }
       return { settled };
     }
@@ -16133,8 +16290,8 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
       let sr; try { sr = await withCap(deps.native.send(c, buildRequest(sj, c), 'status'), FAST_CAP_MS); } catch (e) { sr = null; }
       const st = sr && sr.ok && sr.xml ? parseResponse({ kind: (a.job || job).kind, request: (a.job || job).request }, sr.xml) : null;
       tl.push({ saleStatus: st && st.state, t: Date.now() - t0 });
-      if (st && (st.state === 'approved' || st.state === 'partial')) { a.kickNow && a.kickNow(); report('late-approval'); return { state: 'cancelled', message: 'Canceling. The approved card is being voided.', statusCode: 'POS-CANCEL-VOID', ladder: tried, ms: Date.now() - t0 }; }
-      a.freed = { state: 'cancelled', message: 'Canceled. Nothing was charged.', statusCode: 'POS-CANCEL' };
+      if (st && (st.state === 'approved' || st.state === 'partial')) { a.kickNow && a.kickNow(); report('late-approval'); return { state: 'cancelled', message: 'Cancelling. The approved card is being voided.', statusCode: 'POS-CANCEL-VOID', ladder: tried, ms: Date.now() - t0 }; }
+      a.freed = { state: 'cancelled', message: 'Cancelled. Nothing was charged.', statusCode: 'POS-CANCEL' };
       a.kickNow && a.kickNow(); report((label || 'freed') + '@' + (Date.now() - t0) + 'ms');
       return Object.assign({ ladder: tried, ms: Date.now() - t0 }, a.freed);
     }
@@ -16178,9 +16335,9 @@ window.RUNNER_STATION_META = { versionName: "1.28.173", versionCode: 241, cloud:
       if (got) {
         const x = got.x, o = x && x.ok && x.xml ? parseResponse(a.job, x.xml) : null;
         tl.push({ ev: 'sale-answer', t: at(), state: o && o.state, msg: x && x.xml ? safe(field(x.xml, 'RespMSG') || field(x.xml, 'Message')) : undefined, err: x && x.error });
-        if (o && (o.state === 'approved' || o.state === 'partial')) { report('late-approval@' + at() + 'ms'); return { state: 'cancelled', message: 'Canceling. The approved card is being voided.', statusCode: 'POS-CANCEL-VOID', ladder: tried, ms: at() }; }
+        if (o && (o.state === 'approved' || o.state === 'partial')) { report('late-approval@' + at() + 'ms'); return { state: 'cancelled', message: 'Cancelling. The approved card is being voided.', statusCode: 'POS-CANCEL-VOID', ladder: tried, ms: at() }; }
         report('answered@' + at() + 'ms');
-        return { state: 'cancelled', message: 'Canceled. Nothing was charged.', statusCode: 'POS-CANCEL', ladder: tried, ms: at() };
+        return { state: 'cancelled', message: 'Cancelled. Nothing was charged.', statusCode: 'POS-CANCEL', ladder: tried, ms: at() };
       }
       a.giveUp = true; a.kickNow && a.kickNow();
       report('no-answer@' + at() + 'ms');
@@ -20980,9 +21137,9 @@ const BRAND = window.RP_BRAND;   // POS display names (web/link/brand.js)
 const BRAND_BO = { productName: "Runner POS", supportName: "Runner Tech" };   // b189: back office keeps the Runner name
 // b8: the label comes from the installed APK (versionName/versionCode), so it can never go stale; the constants are the web/demo fallback.
 const APP_NATIVE = (() => { try { const n = window.RunnerNative && typeof window.RunnerNative.updateInfo === "function" ? JSON.parse(window.RunnerNative.updateInfo()) : null; return n && n.versionCode ? n : null; } catch (e) { return null; } })();
-const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.173";
+const APP_VERSION = (APP_NATIVE && APP_NATIVE.versionName) || "1.28.174";
 const APP_VERSION_WIRE = APP_VERSION.replace(/[^0-9.].*$/, "").replace(/\.$/, "");   // 1.27.0: Runner Cloud takes dotted numbers only (X-Runner-App); "1.27.0-pre" got 426 upgrade_required
-const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 241;   // = the APK versionCode
+const APP_BUILD = (APP_NATIVE && Number(APP_NATIVE.versionCode)) || 242;   // = the APK versionCode
 /* Hosted station (web/station/build.py). The shim sets RunnerNative.web so hardware calls
    answer "not available on web" without the page treating this browser as the APK. */
 const STATION_WEB = typeof window !== "undefined" && !!window.RUNNER_STATION_WEB;
@@ -22309,6 +22466,30 @@ function ensureAutoFee(c) {
   c.feeDone = true; const post = feePostTax(f);   // b167: post = a percent of the total after tax, never taxed
   c.charges.push({ id: uid("F"), name: f.name, ...chargeRate(f), taxable: !post && !!f.taxable, auto: "fee", ...(post ? { post: true } : {}) }); return true;
 }
+// Preview only: price a detached check with the same totals and rounding as the payment. No order is created.
+function kpFullChargeCents(base) {
+  if (!(base > 0)) return kpChargeCents(base);
+  const f = autoFeeCfg(), t = tenderAdjCfg(), cardAdj = !!(t && t.tenders.includes("card"));
+  if (!f && !cardAdj) return kpChargeCents(base);
+  const k = kpS(), cur = KP_MATH.cents(k.entry), amounts = [...k.adds, ...(cur ? [cur] : [])], tax = openTaxSnap(kpTaxIds());
+  const c = { id: "", no: 1, lines: amounts.map(price => ({ item: "open", price, qty: 1, mods: [], status: "sent", comp: null, disc: null, taxRates: tax })),
+    discounts: [], charges: [], payments: [], taxDef: defTaxSnap() };
+  const o = { mode: "quick", guests: 1, dining: "Take out", keypad: true, checks: [c], log: [] };
+  if (!kpFeeOn() || k.feeOff) { o.kpFeeOff = true; c.feeDone = true; }
+  else if (f) {
+    const post = feePostTax(f);
+    c.feeDone = true;
+    c.charges.push({ id: "", name: f.name, ...chargeRate(f), taxable: !post && !!f.taxable, auto: "fee", ...(post ? { post: true } : {}) });
+  }
+  const g = autoGratCfg();
+  if (g && o.guests >= g.min_guests) c.charges.push({ id: "", name: gratLabel(g), ...chargeRate(g), taxable: !!g.taxable, auto: "grat" });
+  if (window.RunnerVertical && typeof window.RunnerVertical.evalAutoGratuity === "function") {
+    try { window.RunnerVertical.evalAutoGratuity(o, c, CHARGES); } catch (_e) {}
+  }
+  const total = checkTotals(c).total;
+  const q = cardAdj ? tenderAdjQuote(c, total, "card") : null;
+  return total + (q ? q.delta : 0);
+}
 // Receipt disclosure for a tender adjustment, from the merchant's note if set.
 function tenderAdjNote(g, c) {
   if (g && g.receipt_note) return g.receipt_note;
@@ -22384,11 +22565,19 @@ function tswTax(o, c) { return c && c.taxEx && c.taxEx.via === "swipe" ? totalsI
 function swTotRows(o, c, t, row, taxLabel, sep) {   // sep: the station's totals rows end their label with ":"
   const on = totSwOn(o, c), all = (t.chargeLines || []).filter(q => q.amt), off = (c && c.chargesOff) || [];
   const chg = ph => { const L = all.filter(q => !!q.post === (ph === "post"));
-    const rows = L.map(q => q.kind === "tender" || !on ? row(q.name || "Service charge", q.amt) : tswRow(row(q.name || "Service charge", q.amt), "chg", q.id)).join("");
+    const rows = L.map(q => {
+      if (q.kind === "tender" || !on) return row(q.name || "Service charge", q.amt);
+      const hint = q.kind === "fee" && isHH ? '<div class="tsw-hint">← Swipe left to remove the service fee</div>' : "";
+      return tswRow(row(q.name || "Service charge", q.amt), "chg", q.id) + hint;
+    }).join("");
     const gone = off.filter(r => !!(r.q && r.q.post) === (ph === "post")).map(r => tswOff((String(r.q.name || "").trim() || "Service charge") + " removed", r.amt || 0, "chg", r.q.id, on, sep)).join("");
     return (rows || (!all.length && t.svc && ph !== "post" ? row("Service charge", t.svc) : "")) + gone; };
   const was = tswTax(o, c);
-  const tax = was !== null ? tswOff("Tax removed", was, "tax", "", on, sep) : on && !t.taxEx ? tswRow(row(taxLabel, t.tax), "tax", "") : row(taxLabel, t.tax);
+  const tLines = !t.taxEx && t.tax > 0 && c ? receiptTaxLines(c, t) : null;
+  const tax = was !== null ? tswOff("Tax removed", was, "tax", "", on, sep)
+    : tLines && tLines.length > 1
+      ? tLines.map(x => on ? tswRow(row(x.l, x.amt), "tax", "") : row(x.l, x.amt)).join("")
+      : (on && !t.taxEx ? tswRow(row(tLines && tLines.length === 1 ? tLines[0].l : taxLabel, t.tax), "tax", "") : row(taxLabel, t.tax));
   return { pre: chg("pre"), tax, post: chg("post") };
 }
 const ord = id => S.orders.find(o => o.id === id);
@@ -22898,7 +23087,12 @@ function choose(title, options, note = "") { parkFloorMode(); S.modal = { type: 
 function confirmBox(title, text, label, act, arg = {}, danger = true) { parkFloorMode(); S.modal = { type: "confirm", title, text, label, act, arg, danger }; }
 function landing() {
   if (clockOnly()) return "timeclock";   // vc139
-  if (kpStandalone()) return S.settings.kpWelcomed ? "keypad" : "kpWelcome";   // b218: Keypad settings › Open the app to Keypad
+  if (S.ssKeypadAfterPin) {
+    S.ssKeypadAfterPin = null;
+    if (ssSignupStore() && can("ORDER")) return "keypad";
+  }
+  if (ssEmptyKeypad() && !kpStandalone()) return "keypad";
+  if (kpStandalone()) return (isTerminalApp() || S.settings.kpWelcomed) ? "keypad" : "kpWelcome";   // b218: Keypad settings › Open the app to Keypad
   const p = S.settings.primary;
   if (p === "kds" && can("VIEW_KDS")) return "kds";
   if (!can("ORDER")) return can("VIEW_KDS") ? "kds" : "home";
@@ -23004,10 +23198,20 @@ function inUseLost(key, label, act, arg, orderId, h) {
 }
 function leaseRelease(o) { if (o) HAUTH.release(leaseKey(o), HAUTH.dev(KIND), KIND); }
 function leaseReleaseAll() { HAUTH.release(null, HAUTH.dev(KIND), KIND); }
+function ssOpenEmptyKeypad(o, discard) {
+  if (!ssEmptyKeypad() || !o || !isOpen(o)) return false;
+  if ((o.checks || []).some(c => (c.lines || []).length || (c.payments || []).length) || o.prepay || o.preauth || o.retail) return false;
+  if (discard) discardEmptyQuick(o);
+  S.cur = Object.assign({}, S.cur, { orderId: null, checkId: null, sel: null, mod: null });
+  S.h.menu = false;
+  go("keypad");
+  return true;
+}
 function openOrder(id) { S.form.oq = ""; S.form.hq = ""; S.cur.mpage = 0;   // each check starts with a clear menu search on the first menu page (like the reference POS)
   const o = ord(id);
   if (!o) return;
   if (!isOpen(o)) { openClosedInChecks(o); return; }
+  if (ssOpenEmptyKeypad(o, true)) return;
   if (!inUseGate(leaseKey(o), leaseLabel(o), "openId", { id: o.id }, o.id)) return;
   { const was = S.cur.orderId && S.cur.orderId !== o.id && ord(S.cur.orderId); if (was && leaseKey(was) !== leaseKey(o)) leaseRelease(was); }
   go("order"); if (isHH) { S.h.menu = true; S.h.sheetIn = "open"; }   // 1.28: a check opens ready to ring in (menu up, live check above)
@@ -23345,6 +23549,7 @@ A("open", ({ to, canvasLeave }) => {
   }
   if (canvasLeave) S.canvas = null;
   dropEmptyCur();
+  if (to === "quick" && ssEmptyKeypad()) { go("keypad"); return; }
   if (to === "quick") { const o = newOrder("quick"); openOrder(o.id); return; }
   if (to === "tipsAll") { go("tips"); S.tips.mine = false; S.tips.sel = null; return; }
   if (to === "tips") { go("tips"); S.tips.mine = true; S.tips.sel = null; return; }
@@ -25788,7 +25993,7 @@ function cardCharge(p) {
     render(); afterAction(false); return;
   }
   if (p.saveCardFor && !p.cof && !p.hpp) { p.saveRequested = true; p.cofSavePending = p.saveCardFor; }
-    cards.charge({ payId, order: o.id, check: c.id, amount: p.amount, tip: p.tipPre || 0, adjFee: p.adj && p.adj.charge.tenderAdj.kind === "surcharge" ? p.adj.charge.amt : null, by: S.user, appr, caps: cc.caps, pendingCents: cc.pending, tipHold: p.tipHold, saveCardFor: p.saveCardFor && !p.cof && !p.hpp ? p.saveCardFor : null,
+    cards.charge({ payId, order: o.id, check: c.id, amount: p.amount, tip: p.tipPre || 0, adjFee: p.adj && p.adj.charge.tenderAdj.kind === "surcharge" ? p.adj.charge.amt : (autoFeeCfg() && autoFeeCfg().runner_fee === "adjustment" ? ((checkTotals(c).chargeLines || []).find(q => q.kind === "fee" && q.amt > 0)?.amt || null) : null), by: S.user, appr, caps: cc.caps, pendingCents: cc.pending, tipHold: p.tipHold, saveCardFor: p.saveCardFor && !p.cof && !p.hpp ? p.saveCardFor : null,
     card: p.cof ? { cof: p.cof.id, brand: p.cof.brand, last4: p.cof.last4, keyed: true } : p.hpp ? { keyed: true, hpp: true, label: o.no != null ? `Order ${ordText(o)}` : null } : p.keyed ? { brand: p.keyed.brand, last4: p.keyed.last4, keyed: true } : null })
     .catch(e => ({ result: "unknown", msg: String((e && e.message) || e).slice(0, 200) }))
     .then(r => { cardResult(payId, r, o.id, c.id); render(); afterAction(false); });
@@ -28090,6 +28295,7 @@ const emptyState = (icon, title, hint = "") => `<div class="empty">${ic(icon, 30
 const demoOn = () => typeof document !== "undefined" && document.body.classList.contains("demo-tools");
 const modLabel = m => m.ing ? ingText(m) : m.sr ? `Request: ${m.name}` : `${m.pg ? "- " : ""}${porTxt(m)}${m.pre ? m.pre + " " : ""}${m.name}${m.qty > 1 ? ` ×${m.qty}` : ""}`;   // "- ": a nested choice (phase 3); pizza part first ("LEFT ½: Pepperoni")   // "- ": a nested choice (phase 3)
 const isHH = KIND === "handheld";
+const isTerminalApp = () => typeof window !== "undefined" && window.RUNNER_APP_KIND === "terminal";
 
 /* ---------- lock screen: the real lock screen for sign-in, Switch user and the idle timeout ---------- */
 /* b167 (Tyler t877u #1): the ⋮ menu's Test mode button is Training mode (servers practice with no real sales, stock or printing).
@@ -30326,6 +30532,18 @@ function linkPanelHtml() {
   const err = L.error ? `<div class="link-err" role="alert">${esc(L.error)}</div>` : "";
   const wrap = (title, inner) => `<div class="link-scrim center"><div class="link-sheet" role="dialog" aria-label="${esc(title)}"><div class="link-head"><b>${esc(title)}</b>${B("Close", "linkClose", {}, "sm")}</div><div class="link-form">${err}${inner}</div></div></div>`;
   const advanced = L.advanced ? `<div class="link-note">Runner Cloud address (for testing)</div>${linkInput("cloudUrl", RUNNER_CLOUD_DEFAULT)}${B("Save address", "linkCloudSave", {}, "sm")}` : "";
+  if (panel === "signup") return isTerminalApp() ? selfSignupHtml() : "";
+  if (panel === "first" && isHH && isTerminalApp()) {
+    const th = themeNow(S.settings && S.settings.theme) === "light" ? "light" : "dark";
+    const w = (label, cls, pick, act = "linkFirst") => '<button type="button" class="' + cls + '" data-act="' + act + '" data-arg="' + ARG(pick ? { pick } : {}) + '">' + label + '</button>';
+    return '<div class="link-scrim center"><div class="link-sheet ss-welcome" data-theme="' + th + '" role="dialog" aria-label="Welcome to Runner">' +
+      '<div class="link-head"><b>Welcome to Runner Terminal</b>' + w("Close", "ss-wclose", "", "linkClose") + '</div>' +
+      '<div class="link-form">' + err + '<p>Link this handheld now, or later from Settings.</p>' +
+      w("Create a business account", "ss-primary", "signup") +
+      w("Sign in with Runner Cloud", "ss-wsecondary", "signin") +
+      w("Use the station\'s pairing code", "ss-wsecondary", "join") +
+      w("Skip for now", "ss-wskip", "skip") + '</div></div></div>';
+  }
   if (panel === "first") return wrap("Welcome to Runner", `<p>Link this ${isHH ? "handheld" : "station"} now, or later from Settings.</p>
     ${B("Sign in with Runner Cloud", "linkFirst", { pick: "signin" }, "primary")}${B(isHH ? "Use the station's pairing code" : "Join a station on this network", "linkFirst", { pick: "join" }, "")}${B("Skip for now", "linkFirst", { pick: "skip" }, "")}`);
   if (panel === "signin") return wrap("Sign in with Runner Cloud", `<p class="link-note">${isHH ? "An owner or manager signs in. This handheld links to your Runner Cloud account and joins the store hub if one is running, or runs straight from Runner Cloud. No pairing code needed." : "The owner signs in. This station links to your Runner Cloud account."}</p>${linkInput("cloudEmail", "Owner's login", "text")}${linkInput("cloudPass", "Password", "password")}
@@ -30544,10 +30762,478 @@ A("linkSignOut", () => {
   });
 });
 A("linkFirst", ({ pick }) => {
+  if (pick === "signup") { if (!isTerminalApp()) return; ssInit(); S.linkPanel = "signup"; return; }
   if (pick === "signin") { S.linkLogin = { step: "signin" }; S.linkPanel = "signin"; return; }   // first launch: no PIN exists yet
   S.linkPanel = null; S.linkLogin = null;
   if (pick === "join") { goPair(); }
 });
+
+/* ---------- Mobile Stripe Connect self-signup wizard (handheld) ---------- */
+function ssInit(step, patch) {
+  S.selfSignup = Object.assign({
+    step: step || "personal",
+    busy: false,
+    error: "",
+    info: "",
+    codeSent: false,
+    codeVerified: false,
+    fullName: "",
+    email: "",
+    phone: "",
+    password: "",
+    ownerPin: "",
+    verifyCode: "",
+    termsAccepted: false,
+    businessName: "",
+    businessType: "restaurant",
+    addressLine1: "",
+    city: "",
+    state: "",
+    postalCode: "",
+    referralCode: "",
+    taxes: [{ name: "State sales tax", rate: "6" }, { name: "Local tax", rate: "1" }],
+    ownerToken: null,
+    pricing: "standard",
+    status: "onboarding",
+    hold: { on_hold: false, limit_cents: 1000000, used_cents: 0, remaining_cents: 1000000 },
+    due: [],
+    reauthEmail: "",
+    reauthPass: "",
+  }, patch || {});
+}
+function ssBaseUrl() {
+  try {
+    const c = typeof linkCloudUrl === "function" ? linkCloudUrl() : "";
+    if (c) return c.replace(/\/+$/, "");
+  } catch (e) {}
+  return String(typeof RUNNER_CLOUD_DEFAULT === "string" ? RUNNER_CLOUD_DEFAULT : "").replace(/\/+$/, "");
+}
+async function ssFetch(method, path, body, bearer, extraHeaders) {
+  const headers = Object.assign({ "content-type": "application/json", "x-runner-app-kind": "terminal" }, extraHeaders || {});
+  if (bearer) headers.authorization = "Bearer " + bearer;
+  const r = await fetch(ssBaseUrl() + path, {
+    method,
+    headers,
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+  });
+  let data = null;
+  try { data = await r.json(); } catch (e) {}
+  return { status: r.status, body: data };
+}
+function ssDollars(cents) {
+  return "$" + ((Number(cents) || 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+function ssStepIdx(st) {
+  if (st === "personal") return 1;
+  if (st === "business") return 2;
+  if (st === "deposit") return 3;
+  if (st === "pricing") return 4;
+  return 5;
+}
+function selfSignupHtml() {
+  const D = S.selfSignup || (ssInit(), S.selfSignup);
+  const paths = {
+    back: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    hide: '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 4.2A10.5 10.5 0 0 1 12 4c5 0 9 5 10 8a13 13 0 0 1-3 4.4M6.2 6.2C4.1 7.7 2.6 9.8 2 12c1 3 5 8 10 8a10 10 0 0 0 5.8-1.8"/>',
+    lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    down: '<path d="M6 9l6 6 6-6"/>'
+  };
+  const icon = (n, size = 22, sw = 2) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths[n] + '</svg>';
+  const btn = (label, act, cls = "ss-primary", a = {}, dis = false, aria = "") => '<button type="button" class="' + cls + '" data-act="' + act + '" data-arg="' + ARG(a) + '"' + (dis ? " disabled" : "") + (aria ? ' aria-label="' + esc(aria) + '"' : "") + '>' + label + '</button>';
+  const link = (label, act, dis = false) => btn(label, act, "ss-footlink", {}, dis);
+  const field = (k, label, attrs = "", right = "", cls = "") => '<div class="ss-f ' + cls + '"><label class="ss-lbl" for="ss-' + KIND + '-' + k + '">' + label + '</label><div class="ss-u"><input class="ss-in" id="ss-' + KIND + '-' + k + '" data-ss="' + k + '" value="' + esc(D[k] || "") + '" ' + attrs + '>' + right + '</div></div>';
+  const head = (title, sub) => '<h1 class="ss-h1">' + title + '</h1><p class="ss-sub"' + (D.step === "status" && D.status === "deposits_on_hold" ? ' style="margin-bottom:0"' : '') + '>' + sub + '</p>';
+  const err = D.error ? '<div class="ss-err" role="alert">' + esc(D.error) + '</div>' : "";
+  const idx = Math.min(4, ssStepIdx(D.step));
+  const theme = typeof themeNow === "function" ? themeNow(S.settings && S.settings.theme) : (ELS.root && ELS.root.dataset.theme) || "light";
+  let inner = "", foot = "", cls = "";
+
+  if (D.step === "personal") {
+    cls = "ss-personal";
+    const code = String(D.verifyCode || "").replace(/\D/g, "").slice(0, 6);
+    const cells = [0, 1, 2, 3, 4, 5].map(i => '<span class="' + (D.codeSent && i === code.length ? "on" : "") + '" aria-hidden="true">' + esc(code[i] || "") + '</span>').join("");
+    inner = head("Personal info", "Anyone in the US can sign up with Runner.") + err
+      + field("fullName", "Full name", 'autocomplete="name"')
+      + field("email", "Email", 'type="email" autocomplete="email" autocapitalize="none"')
+      + field("phone", "Mobile phone", 'type="tel" autocomplete="tel"')
+      + '<div class="ss-grid2">'
+      + field("password", "Password", 'type="' + (D.showPassword ? "text" : "password") + '" autocomplete="new-password"', btn(icon(D.showPassword ? "hide" : "eye", 20), "ssTogglePassword", "ss-icon", {}, false, D.showPassword ? "Hide password" : "Show password"))
+      + field("ownerPin", "Owner PIN (4–6 digits)", 'type="password" inputmode="numeric" maxlength="6" autocomplete="off"')
+      + '</div>'
+      + '<div class="ss-f"><div class="ss-sechead"><label class="ss-lbl" for="ss-' + KIND + '-verifyCode">Verification code</label>'
+      + (D.codeSent ? btn("Resend code", "ssSendCode", "ss-link", {}, D.busy) : "") + '</div>'
+      + '<div class="ss-hint" style="margin-top:0">' + esc(D.codeSent ? (D.info || ("We emailed a 6-digit code to " + D.email.trim() + ".")) : "Continue to get a 6-digit code by email.") + '</div>'
+      + '<div class="ss-code">' + cells + '<input class="ss-code-in" id="ss-' + KIND + '-verifyCode" aria-label="Verification code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-ss="verifyCode" value="' + esc(code) + '"' + (D.codeSent ? "" : " disabled") + '></div></div>'
+      + '<label class="ss-chk"><input type="checkbox" data-ss-chk="termsAccepted"' + (D.termsAccepted ? " checked" : "") + '><span>I agree to the Runner Terms of Service and Privacy Policy.</span></label>';
+    foot = btn(D.busy ? (D.codeSent ? "Verifying…" : "Sending code…") : "Continue", D.codeSent ? "ssVerifyCode" : "ssSendCode", "ss-primary", {}, D.busy)
+      + link("Already have an account? Sign in", "linkFirst", false).replace('data-arg="' + ARG({}) + '"', 'data-arg="' + ARG({ pick: "signin" }) + '"');
+  } else if (D.step === "business") {
+    cls = "ss-business";
+    const types = [["restaurant", "Restaurant"], ["cafe", "Cafe / Bakery"], ["food_truck", "Food Truck"], ["bar", "Bar / Brewery"], ["quick_service", "Quick Service"], ["retail", "Retail"]];
+    const taxes = D.taxes || [];
+    const taxRows = taxes.map((t, i) => '<div class="ss-tax-row">'
+      + '<input class="ss-in" aria-label="Tax name" data-ss-tax-name="' + i + '" value="' + esc(t.name) + '" placeholder="Tax name">'
+      + '<div class="ss-taxrate"><input class="ss-in" aria-label="Tax rate" inputmode="decimal" data-ss-tax-rate="' + i + '" value="' + esc(t.rate) + '" placeholder="0">%'
+      + btn("×", "ssDelTax", "ss-taxx", { i }, taxes.length <= 1, "Remove " + (t.name || "tax")) + '</div></div>').join("");
+    inner = head("Business info", "Enter your business details and the taxes you collect.") + err
+      + field("businessName", "Business name", 'autocomplete="organization"')
+      + '<div class="ss-f"><label class="ss-lbl" for="ss-' + KIND + '-businessType">Business type</label><div class="ss-u"><select class="ss-in" id="ss-' + KIND + '-businessType" data-ss="businessType">'
+      + types.map(([v, l]) => '<option value="' + v + '"' + (D.businessType === v ? " selected" : "") + '>' + esc(l) + '</option>').join("")
+      + '</select><span class="ss-icon">' + icon("down", 20) + '</span></div></div>'
+      + field("addressLine1", "Street address", 'autocomplete="address-line1"')
+      + '<div class="ss-grid3">' + field("city", "City", 'autocomplete="address-level2"') + field("state", "State", 'maxlength="2" autocapitalize="characters"') + field("postalCode", "ZIP", 'inputmode="numeric" maxlength="10" autocomplete="postal-code"') + '</div>'
+      + '<div class="ss-taxes"><div class="ss-taxhead"><strong>Taxes</strong></div>' + taxRows + btn("+ Add tax", "ssAddTax", "ss-addtax") + '</div>'
+      + field("referralCode", "Partner or referral code (optional)", 'placeholder="Add a code"', "", "ss-ref");
+    foot = btn(D.busy ? "Creating account…" : "Continue", "ssComplete", "ss-primary", {}, D.busy);
+  } else if (D.step === "deposit") {
+    inner = head("Deposit info", "Verify your identity and add the bank account where your sales will be deposited.") + err
+      + '<div class="ss-emb"><div class="ss-secure"><div>' + icon("lock", 15) + ' Secure verification</div></div>'
+      + '<div class="ss-substeps"><span class="cur">Business</span><span>Identity</span><span>Bank</span><span>Review</span></div>'
+      + '<h3>Where should we send your money?</h3><p>Choose the bank account for your deposits in a secure window. It takes about 3 minutes.</p>'
+      + '<div class="ss-opt"><div><strong>Verify your identity and business</strong><span>Have your legal business details and SSN or EIN ready.</span></div></div>'
+      + '<div class="ss-opt"><div><strong>Connect your bank</strong><span>Sign in to your bank to choose an account securely.</span></div></div>'
+      + '<div class="ss-opt"><div><strong>Enter account details manually</strong><span>Use your routing and account numbers.</span></div></div></div>';
+    foot = btn(D.busy ? "Opening secure verification…" : "Continue", "ssOpenDeposit", "ss-primary", {}, D.busy) + link("Save and finish later", "ssFinishLater");
+  } else if (D.step === "pricing") {
+    const plan = (key, name, price, unit, copy, note = "") => '<button type="button" role="radio" aria-checked="' + (D.pricing === key ? "true" : "false") + '" class="ss-plan' + (D.pricing === key ? " on" : "") + '" data-act="ssPickPricing" data-arg="' + ARG({ plan: key }) + '">'
+      + '<span class="ss-check">' + icon("check", 15, 3) + '</span><span class="ss-pt"><strong>' + name + '</strong><p class="ss-price">' + price + ' <span>' + unit + '</span></p><p>' + copy + '</p>'
+      + (note ? '<p class="ss-pnote">' + note + '</p>' : "") + '</span></button>';
+    inner = head("Choose your pricing", "Pick how you'd like your orders to be priced.") + err
+      + plan("standard", "Standard", "2.9% + 20¢", "per payment", "Customers pay the same price whether they use cash or card.")
+      + plan("dual", "Dual pricing", "$0 / 0%", "to you", "A 4% service fee is added to each order's total. Swipe it off the order when a customer pays cash.", "Shows as a Service fee line on receipts.");
+    foot = btn(D.busy ? "Saving pricing…" : "Continue", "ssSavePricing", "ss-primary", {}, D.busy);
+  } else if (D.step === "reauth") {
+    inner = head("Verify owner login", "Sign in with your owner email and password to access deposit and bank settings.") + err
+      + field("reauthEmail", "Owner email", 'type="email" autocomplete="email"')
+      + field("reauthPass", "Password", 'type="password" autocomplete="current-password"');
+    foot = btn(D.busy ? "Signing in…" : "Continue", "ssOwnerReauth", "ss-primary", {}, D.busy);
+  } else {
+    cls = "ss-center";
+    const st = D.status || "deposits_on_hold";
+    const hold = D.hold || { limit_cents: 1000000, used_cents: 0, remaining_cents: 1000000 };
+    const pct = Math.min(100, ((hold.used_cents || 0) / Math.max(1, hold.limit_cents || 1000000)) * 100);
+    const practice = link("Try a practice sale", "ssPracticeSale");
+    if (st === "approved") {
+      inner = '<div class="ss-big">' + icon("check", 48, 2.5) + '</div>'
+        + head("You're ready<br>to take payments", esc(D.businessName || S.catalog.restaurant.name) + " is approved. Tap to Pay is ready on this device, and deposits go to your bank.") + err;
+      foot = btn("Start your first sale", "ssStartSale") + practice;
+    } else if (st === "deposits_on_hold") {
+      inner = '<div class="ss-big warn">' + icon("clock", 46, 2.2) + '</div>'
+        + head("Almost done", "You can take up to " + ssDollars(hold.limit_cents) + " in payments while deposits are on hold.") + err
+        + '<div class="ss-meter"><div class="ss-ml">Payments while deposits are on hold</div><div class="ss-bar"><i style="width:' + pct + '%"></i></div>'
+        + '<div class="ss-nums"><span><b>' + ssDollars(hold.used_cents) + '</b> <span class="ss-muted">used</span></span><span><b>' + ssDollars(hold.remaining_cents) + '</b> <span class="ss-muted">remaining</span></span></div></div>'
+        + '<div class="ss-hold">Deposits to your bank are on hold until verification is complete. We\'ll email you when they\'re released or if we need anything else.</div>';
+      foot = btn("Start your first sale", "ssStartSale") + link(D.busy ? "Opening secure verification…" : "Finish verification", "ssOpenDeposit", D.busy);
+    } else if (st === "under_review") {
+      inner = '<div class="ss-big warn">' + icon("clock", 46, 2.2) + '</div>'
+        + head("Your details are under review", "Verification is in progress. We'll enable card payments automatically as soon as it clears.") + err;
+      foot = btn(D.busy ? "Checking…" : "Refresh status", "ssRefreshStatus", "ss-primary", {}, D.busy) + practice;
+    } else if (st === "needs_more_info") {
+      inner = '<div class="ss-big warn">' + icon("clock", 46, 2.2) + '</div>'
+        + head("A few more details are needed", "Complete the remaining verification items so we can enable card payments and deposits.") + err
+        + ((D.due || []).length ? '<div class="ss-hold" style="margin-top:12px"><div style="color:var(--ss-text);font-weight:500;margin-bottom:6px">Remaining items</div>' + D.due.slice(0, 5).map(x => esc(x)).join("<br>") + '</div>' : "");
+      foot = btn("Continue verification", "ssOpenDeposit", "ss-primary", {}, D.busy) + practice;
+    } else {
+      inner = '<div class="ss-big neutral">' + icon("lock", 42, 2) + '</div>'
+        + head("Card payments could not be enabled", "This account wasn't approved for card processing. You can still ring up cash sales or contact Runner support for help.") + err;
+      foot = btn("Take cash sales", "ssStartSale") + practice;
+    }
+  }
+  const first = D.step === "personal";
+  return '<div class="ss-scrim" data-theme="' + (theme === "light" ? "light" : "dark") + '" role="dialog" aria-label="Create a business account"><div class="ss-app">'
+    + '<div class="ss-top">' + btn(icon("back", 24), first ? "ssBackWelcome" : D.step === "status" || !["business", "deposit", "pricing", "reauth"].includes(D.step) ? "ssClose" : "ssBack", "ss-back", {}, false, "Back")
+    + '<span class="ss-brand">Runner</span></div>'
+    + '<div class="ss-progress" role="progressbar" aria-label="Signup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + (idx * 25) + '"><i style="width:' + (idx * 25) + '%"></i></div>'
+    + '<div class="ss-wrap ' + cls + '">' + inner + '</div><div class="ss-foot">' + foot + '</div></div></div>';
+}
+
+A("ssBackWelcome", () => { S.linkPanel = "first"; });
+A("ssTogglePassword", () => { if (S.selfSignup) S.selfSignup.showPassword = !S.selfSignup.showPassword; });
+
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (!el || !S.selfSignup) return;
+  const k = el.getAttribute("data-ss");
+  if (k) {
+    S.selfSignup[k] = el.value;
+    if (k === "verifyCode") {
+      const code = String(el.value || "").replace(/\D/g, "").slice(0, 6);
+      const cells = el.parentElement ? el.parentElement.querySelectorAll(":scope > span") : [];
+      cells.forEach((cell, i) => { cell.textContent = code[i] || ""; cell.className = i === code.length ? "on" : ""; });
+    }
+    return;
+  }
+  const tn = el.getAttribute("data-ss-tax-name");
+  if (tn != null && S.selfSignup.taxes[+tn]) { S.selfSignup.taxes[+tn].name = el.value; return; }
+  const tr = el.getAttribute("data-ss-tax-rate");
+  if (tr != null && S.selfSignup.taxes[+tr]) { S.selfSignup.taxes[+tr].rate = el.value; return; }
+});
+document.addEventListener("change", e => {
+  const el = e.target;
+  if (!el || !S.selfSignup) return;
+  const ck = el.getAttribute("data-ss-chk");
+  if (ck) { S.selfSignup[ck] = !!el.checked; return; }
+  const k = el.getAttribute("data-ss");
+  if (k && el.tagName === "SELECT") { S.selfSignup[k] = el.value; }
+});
+
+A("ssClose", () => { S.linkPanel = null; });
+A("ssBack", () => {
+  const D = S.selfSignup; if (!D) return;
+  D.error = "";
+  if (D.step === "business") D.step = "personal";
+  else if (D.step === "deposit") D.step = "business";
+  else if (D.step === "pricing") D.step = "deposit";
+  else if (D.step === "reauth") D.step = "status";
+});
+A("ssAddTax", () => { const D = S.selfSignup; if (!D) return; D.taxes.push({ name: "", rate: "" }); });
+A("ssDelTax", ({ i }) => { const D = S.selfSignup; if (!D || D.taxes.length <= 1) return; D.taxes.splice(+i, 1); });
+A("ssPickPricing", ({ plan }) => { const D = S.selfSignup; if (!D) return; D.pricing = plan === "standard" ? "standard" : "dual"; });
+
+A("ssSendCode", async () => {
+  const D = S.selfSignup; if (!D) return;
+  D.error = ""; D.info = "";
+  if (!D.fullName.trim() || !D.email.trim() || !D.phone.trim()) { D.error = "Enter your full name, email, and mobile phone."; render(); return; }
+  if ((D.password || "").length < 8) { D.error = "Password must be at least 8 characters."; render(); return; }
+  if (!/^\d{4,6}$/.test(D.ownerPin || "")) { D.error = "Choose a 4 to 6 digit owner PIN."; render(); return; }
+  if (!D.termsAccepted) { D.error = "Please agree to the Runner Terms of Service."; render(); return; }
+  D.busy = true; render();
+  try {
+    const r = await ssFetch("POST", "/v1/signup/send-code", { email: D.email.trim() });
+    if (r.status !== 200) { D.error = (r.body && r.body.message) || "Could not send verification code."; }
+    else { D.codeSent = true; D.info = "We emailed a 6-digit code to " + D.email.trim() + "."; }
+  } catch (e) { D.error = "Couldn't reach Runner Cloud. Check your connection."; }
+  D.busy = false; render();
+});
+
+A("ssVerifyCode", async () => {
+  const D = S.selfSignup; if (!D) return;
+  D.error = "";
+  const code = String(D.verifyCode || "").replace(/\D/g, "");
+  if (code.length !== 6) { D.error = "Enter the 6-digit verification code."; render(); return; }
+  D.busy = true; render();
+  try {
+    const r = await ssFetch("POST", "/v1/signup/verify-code", { email: D.email.trim(), code });
+    if (r.status !== 200) { D.error = (r.body && r.body.message) || "Invalid or expired code."; }
+    else {
+      D.codeVerified = true;
+      D.verificationId = r.body && r.body.verification_id;
+      D.verifiedEmail = D.email.trim().toLowerCase();
+      D.step = "business";
+    }
+  } catch (e) { D.error = "Couldn't reach Runner Cloud."; }
+  D.busy = false; render();
+});
+
+A("ssComplete", async () => {
+  const D = S.selfSignup; if (!D || D.busy) return;
+  D.error = "";
+  const taxes = (D.taxes || []).map(t => ({ name: String(t.name || "").trim(), rate_bps: Math.round((parseFloat(t.rate) || 0) * 100) })).filter(t => t.name && t.rate_bps > 0);
+  if (!D.businessName.trim() || !D.addressLine1.trim() || !D.city.trim() || !D.state.trim() || !D.postalCode.trim()) {
+    D.error = "Fill in your business name and full US address."; render(); return;
+  }
+  if (!taxes.length) { D.error = "Add at least one tax rate."; render(); return; }
+  if (!D.verificationId || D.verifiedEmail !== D.email.trim().toLowerCase()) {
+    D.step = "personal"; D.codeVerified = false;
+    if (D.verifiedEmail !== D.email.trim().toLowerCase()) { D.codeSent = false; D.verifyCode = ""; }
+    D.error = "Verify your email before creating your account."; render(); return;
+  }
+  D.busy = true; render();
+  try {
+    const RL = window.RP_LINK;
+    if (!RL || typeof RL.prepareSignupDevice !== "function") {
+      D.error = "This device can't link to Runner Cloud. Use the Runner app on your handheld.";
+      D.busy = false; render(); return;
+    }
+    const current = RL.status();
+    if (current.paired && !current.signedOut) {
+      D.error = "This device is already linked to a store. Sign out of Runner Cloud before creating a new business.";
+      D.busy = false; render(); return;
+    }
+    const prepared = await RL.prepareSignupDevice();
+    if (!prepared.ok) {
+      D.error = "This device can't link to Runner Cloud. Use the Runner app on your handheld.";
+      D.busy = false; render(); return;
+    }
+    const cloud = ssBaseUrl();
+    const r = await ssFetch("POST", "/v1/signup/complete", {
+      full_name: D.fullName.trim(),
+      email: D.email.trim(),
+      phone: D.phone.trim(),
+      password: D.password,
+      owner_pin: D.ownerPin,
+      verification_id: D.verificationId,
+      terms_accepted: true,
+      business_name: D.businessName.trim(),
+      business_type: D.businessType === "quick_service" ? "other" : D.businessType,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York",
+      address: { line1: D.addressLine1.trim(), city: D.city.trim(), state: D.state.trim().toUpperCase(), postal_code: D.postalCode.trim(), country: "US" },
+      taxes: taxes.map(t => ({ name: t.name, rate_percent: t.rate_bps / 100 })),
+      ...(D.referralCode.trim() ? { referral_code: D.referralCode.trim() } : {}),
+      device: prepared.body,
+    }, undefined, prepared.headers);
+    if (r.status !== 201) {
+      D.error = (r.body && r.body.message) || "Could not create your account.";
+    } else {
+      D.ownerToken = r.body.owner_token || null;
+      D.password = ""; D.ownerPin = ""; D.verifyCode = "";
+      if (S.catalog && S.catalog.restaurant) {
+        S.catalog.restaurant.name = D.businessName.trim();
+        S.catalog.restaurant.address = D.addressLine1.trim() + ", " + D.city.trim() + ", " + D.state.trim().toUpperCase() + " " + D.postalCode.trim();
+      }
+      if (S.catalog) {
+        S.catalog.taxes = taxes.map((t, i) => ({ id: "tx" + (i + 1), name: t.name, bp: t.rate_bps, def: true }));
+      }
+      D.step = "deposit";
+      // Enrolling moves this handheld to the new merchant. If the page restarts to clear another merchant's data,
+      // reopen the wizard at Deposit info. Only this tab keeps the owner session, and only across that restart.
+      try {
+        sessionStorage.setItem("rp.signupResume", JSON.stringify({
+          at: Date.now(), merchantId: r.body.merchant_id, ownerToken: D.ownerToken, businessName: D.businessName.trim(),
+        }));
+      } catch (e) { /* the wizard continues on this page */ }
+      let adopted;
+      try { adopted = RL.adoptSignupDevice(cloud, r.body.device); }
+      catch (e) { adopted = { ok: false }; }
+      if (window.__RP_SCOPE_SWITCHING && adopted && adopted.ok) return;
+      try { sessionStorage.removeItem("rp.signupResume"); } catch (e) {}
+      if (!adopted || !adopted.ok) {
+        D.error = "Your business was created, but this handheld couldn't link to it. Sign in to Runner Cloud to link it.";
+      } else {
+        try { RL.continueWithoutHub(); } catch (e) { /* the link pulls config on its next tick */ }
+        audit("Runner Cloud: handheld linked during signup");
+      }
+    }
+  } catch (e) { D.error = "Couldn't reach Runner Cloud."; }
+  D.busy = false; render();
+});
+
+async function ssRefreshStatus() {
+  const D = S.selfSignup; if (!D || !D.ownerToken) return;
+  D.busy = true; D.error = ""; render();
+  try {
+    const r = await ssFetch("GET", "/v1/signup/status?refresh=1", undefined, D.ownerToken);
+    if (r.status === 200 && r.body) {
+      const received = r.body.onboarding_status || r.body.status || "onboarding";
+      D.status = received === "onboarding" || received === "not_started" ? "needs_more_info" : received;
+      D.hold = r.body.payout_hold || D.hold;
+      const req = r.body.due || r.body.requirements;
+      D.due = Array.isArray(req) ? req : [];
+      window.__RP_PAYOUT_HOLD = r.body.payout_hold || null;
+      D.step = D.step === "deposit" ? "pricing" : "status";
+    } else {
+      D.error = (r.body && r.body.message) || "Could not refresh status.";
+    }
+  } catch (e) { D.error = "Couldn't reach Runner Cloud."; }
+  D.busy = false; render();
+}
+
+window.RP_ONBOARDING_CLOSED = function () {
+  if (S.selfSignup && S.linkPanel === "signup") ssRefreshStatus();
+};
+
+A("ssOpenDeposit", async () => {
+  const D = S.selfSignup; if (!D) return;
+  if (!D.ownerToken) { D.step = "reauth"; render(); return; }
+  D.busy = true; D.error = ""; render();
+  try {
+    const r = await ssFetch("POST", "/v1/signup/onboarding-session", { theme: themeNow(S.settings && S.settings.theme) === "light" ? "light" : "dark" }, D.ownerToken);
+    if (r.status !== 200 || !r.body) {
+      D.error = (r.body && r.body.message) || "Could not start verification.";
+    } else {
+      const targetUrl = r.body.embed_url
+        ? (r.body.embed_url.startsWith("http") ? r.body.embed_url : ssBaseUrl() + r.body.embed_url)
+        : r.body.fallback_url;
+      if (window.RunnerNative && typeof window.RunnerNative.openOnboardingPage === "function" && targetUrl) {
+        window.RunnerNative.openOnboardingPage(targetUrl, "Verify your business");
+      } else if (targetUrl) {
+        window.open(targetUrl, "_blank", "noopener");
+      }
+    }
+  } catch (e) { D.error = "Couldn't reach Runner Cloud."; }
+  D.busy = false; render();
+});
+
+A("ssFinishLater", () => { const D = S.selfSignup; if (!D) return; D.error = ""; D.step = "pricing"; });
+
+A("ssSavePricing", async () => {
+  const D = S.selfSignup; if (!D) return;
+  if (!D.ownerToken) { D.step = "reauth"; render(); return; }
+  D.busy = true; D.error = ""; render();
+  try {
+    const r = await ssFetch("POST", "/v1/signup/pricing", { plan: D.pricing === "dual" ? "dual_pricing" : "standard" }, D.ownerToken);
+    if (r.status !== 200) {
+      D.error = (r.body && r.body.message) || "Could not save pricing.";
+    } else {
+      if (S.settings && S.settings.gateway) {
+        S.settings.gateway.auto_fee = D.pricing === "dual"
+          ? { enabled: true, name: "Service fee", rate_bps: 400, base: "post_tax", taxable: false, runner_fee: "adjustment", fee_on_tips: false, keep_fee_on_refund: false }
+          : { enabled: false, name: "Service fee", rate_bps: 0, base: "post_tax", taxable: false };
+      }
+      if (S.catalog) {
+        const gateway = S.catalog.gateway || (S.catalog.gateway = {});
+        gateway.auto_fee = D.pricing === "dual"
+          ? { enabled: true, name: "Service fee", percent_bp: 400, percent_mbps: 4000, base: "after_tax", taxable: false, runner_fee: "adjustment" }
+          : { enabled: false, name: "Service fee", percent_bp: 400, percent_mbps: 4000, base: "after_tax", taxable: false, runner_fee: "pricing" };
+      }
+      await ssRefreshStatus();
+      D.step = "status";
+      try { if (window.RP_LINK) window.RP_LINK.syncNow(); } catch (e) { /* next sync tick */ }
+    }
+  } catch (e) { D.error = "Couldn't reach Runner Cloud."; }
+  D.busy = false; render();
+});
+
+A("ssRefreshStatus", () => { ssRefreshStatus(); });
+
+A("ssOwnerReauth", async () => {
+  const D = S.selfSignup; if (!D) return;
+  D.busy = true; D.error = ""; render();
+  try {
+    const r = await ssFetch("POST", "/v1/signup/owner-session", { email: D.reauthEmail.trim(), password: D.reauthPass });
+    D.reauthPass = "";
+    if (r.status !== 200 || !r.body || !r.body.owner_token) {
+      D.error = (r.body && r.body.message) || "Invalid owner login.";
+    } else {
+      D.ownerToken = r.body.owner_token;
+      D.step = "deposit";
+    }
+  } catch (e) { D.error = "Couldn't reach Runner Cloud."; }
+  D.busy = false; render();
+});
+
+function ssSignupStore() { return KIND === "handheld" && !!(S.catalog && S.catalog._c && S.catalog._c.selfSignup); }
+function ssEmptyMenu() { return ssSignupStore() && !(S.catalog.items || []).length; }
+function ssEmptyKeypad() { return ssEmptyMenu() && !!S.user && can("ORDER"); }
+function ssOpenKeypad() {
+  S.kp = null;
+  if (S.user && !S.locked) { go("keypad"); }
+  else {
+    S.screen = "lock";
+    S.ssKeypadAfterPin = ssSignupStore() ? "yes" : null;
+  }
+  render();
+}
+A("ssStartSale", () => {
+  if (S.train) trainExit("signup");
+  S.linkPanel = null;
+  ssOpenKeypad();
+});
+A("ssPracticeSale", () => {
+  S.linkPanel = null;
+  if (!S.train) trainEnter(null);
+  ssOpenKeypad();
+});
+
+window.__RP_OPEN_SELF_SIGNUP = function (step, patch) {
+  if (!isTerminalApp()) return;
+  ssInit(step, patch);
+  S.linkPanel = "signup";
+  render();
+};
 /* ---------- v10c: the offline-cap prompt, declined offline cards, and the read-only menu ---------- */
 
 /** On the pay screen's "failed" card state, under p.msg (which already names the cap and the amounts). */
@@ -30953,6 +31639,11 @@ function hhItemKey(catId) {
 }
 function hOrder() {
   const o = curOrder(), c = curCheck();
+  if (ssEmptyKeypad() && o && (S.h.menu || !(o.checks || []).some(ch => (ch.lines || []).length || (ch.payments || []).length)) && !S.cur.mod && !S.cur.sel) {
+    S.screen = "keypad";
+    S.h.menu = false;
+    return hKeypad();
+  }
   if (S.cur.mod || S.cur.sel) { const p = itemPanel(); return hTop(p.title.replace(/&amp;/g, "&"), p.sub.replace(/<[^>]+>/g, "")) + `<div class="h-body">${p.qty ? `<div class="row"><span class="grow muted">Quantity</span>${p.qty}</div>` : ""}${p.body}</div><div class="h-acts">${p.foot}</div>`; }
   if (S.h.menu) {
     fixOpenMenu();
@@ -37739,7 +38430,7 @@ A("xferCheck", ({ to }) => {
   snack(`${orderLabel(o)} now belongs to ${emp(to).name}.`);
   if (to !== S.user && !can("VIEW_OTHERS")) { S.orderAccess = null; leaveOrder(o); }
 });
-A("hMenu", ({ open, search }) => { if (open && !S.h.menu) S.h.sheetIn = "open"; S.h.menu = !!open; S.cur.mod = null; if (!open) S.form.hq = ""; if (open && search) S.focus = "hq"; });   // v1.20 bug 5: Search opens the menu with the search field focused
+A("hMenu", ({ open, search }) => { if (open && ssOpenEmptyKeypad(curOrder(), true)) return; if (open && !S.h.menu) S.h.sheetIn = "open"; S.h.menu = !!open; S.cur.mod = null; if (!open) S.form.hq = ""; if (open && search) S.focus = "hq"; });   // v1.20 bug 5: Search opens the menu with the search field focused
 A("hClearSearch", () => { S.form.hq = ""; });
 A("hBackTables", () => { leaveOrder(curOrder()); });
 A("hSheet", ({ s }) => { S.h.sheet = s || null; });
@@ -37860,7 +38551,7 @@ function loadDevSettings() { try { return JSON.parse(localStorage.getItem(DEV_SE
 function saveDevSettings() { try { localStorage.setItem(DEV_SET_KEY, JSON.stringify(S.settings)); } catch (e) { /* storage off */ } }
 
 /* ---------- navigation: one Back for the on-screen button and the Android back key ---------- */
-function rootScreen() { return KIND === "handheld" ? (kpStandalone() ? "keypad" : can("ORDER") ? "tables" : can("VIEW_KDS") ? "kds" : "home") : "home"; }
+function rootScreen() { return KIND === "handheld" ? ((kpStandalone() || ssEmptyKeypad()) ? "keypad" : can("ORDER") ? "tables" : can("VIEW_KDS") ? "kds" : "home") : "home"; }
 /* vc147 (Tyler pt737u): this device was set up as a Kitchen display (Device status › Set up › This device › Mode, or the first-launch picker). */
 function kdsDev() { try { return KIND === "station" && !!window.RP_APP && window.RP_APP.choice() === "kds"; } catch (e) { return false; } }
 function canGoBack() {
@@ -40971,7 +41662,7 @@ window.RP_KP_MATH = KP_MATH;
 const KP_SET_KEYS = ["kpOpen", "kpTtp", "kpTip", "kpTips", "kpShort", "kpShortList", "kpNoteReq", "kpFee", "kpTax", "kpTaxAuto"];
 const KP_TIP_SETS = ["15,18,20", "18,20,22", "20,22,25"];
 function kpS() { if (!S.kp || typeof S.kp !== "object") S.kp = { entry: "", adds: [], names: [], note: "", sc: null, tip: null }; return S.kp; }
-function kpStandalone() { return KIND === "handheld" && !!S.settings && S.settings.kpOpen === true && can("ORDER"); }
+function kpStandalone() { return KIND === "handheld" && (isTerminalApp() || (!!S.settings && S.settings.kpOpen === true)) && can("ORDER"); }
 function kpFeeOn() { return !S.settings || S.settings.kpFee !== false; }   // b222 (t1170u): default ON, today's behavior
 function kpOrderOf(c) { return (S.orders || []).find(o => o && o.checks && o.checks.includes(c)); }
 function kpSkipAutoFee(c) {   // keypad sales skip the automatic fee when the device setting is off or this sale opted out
@@ -40982,11 +41673,19 @@ function kpShowNoFee() {   // the home-screen skip button: only when an automati
 }
 function kpTaxChoices() { const m = typeof taxM === "function" ? taxM() : { rates: [] }; return (m.rates || []).filter(r => r && r.bp > 0); }
 function kpTaxRate() { const id = S.settings && S.settings.kpTax; return id ? (kpTaxChoices().find(r => r.id === id) || null) : null; }
+function ssKpDefaultTaxes() {
+  if (!ssSignupStore() || !S.settings || S.settings.kpTaxAuto !== undefined) return null;
+  const c = S.catalog;
+  if (!Array.isArray(c.taxRates)) return [];
+  return defTaxSnap().filter(r => r && r.bp > 0);
+}
 function kpTaxAuto() { return !!(S.settings && S.settings.kpTaxAuto) && !!kpTaxRate(); }   // default off: today's keypad sales stay untaxed
 function kpTaxCents(base) {   // same rounding as taxOf on one rate, one line, no discounts
+  const defaults = ssKpDefaultTaxes();
+  if (defaults) return base > 0 ? defaults.reduce((n, r) => n + Math.round(base * r.bp / 10000), 0) : 0;
   const r = kpTaxAuto() && kpTaxRate(); return r && base > 0 && r.bp > 0 ? Math.round(base * r.bp / 10000) : 0;
 }
-function kpTaxIds() { const r = kpTaxAuto() && kpTaxRate(); return r ? [r.id] : []; }
+function kpTaxIds() { const defaults = ssKpDefaultTaxes(); if (defaults) return defaults.map(r => r.id); const r = kpTaxAuto() && kpTaxRate(); return r ? [r.id] : []; }
 function kpChargeCents(base) { return base + kpTaxCents(base); }
 function kpNoFeeBtn() {
   if (!kpShowNoFee()) return "<span></span>";
@@ -41158,11 +41857,11 @@ function hKeypad() {
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "00", "0"].map(n => B(n, "kpKey", { k: n }, "kp-key")).join("") + B(KI.backspace, "kpKey", { k: "<" }, "kp-key kp-bs", { title: "Backspace" });
   return top + `<div class="h-body kp-scr kp-body" data-kp="keypad">${today}<div class="kp-amtblock">${note}${chips}<div class="kp-amt${tot ? "" : " zero"}" data-kp-total="${tot}"><span class="cur">$</span>${kpDollars(tot)}</div></div>${sc}
     <div class="kp-plusrow">${kpNoFeeBtn()}<span></span>${B("+", "kpPlus", {}, "kp-key kp-plus", { title: "Add another amount" })}</div><div class="kp-keys">${keys}</div>
-    <div class="kp-charge">${B("Cash", "kpCash", {}, "kp-cash")}${B(tot ? `Charge ${money(kpChargeCents(tot))}` : "Charge", "kpCharge", {}, "kp-go", { dis: !tot })}</div></div>`;
+    <div class="kp-charge">${B("Cash", "kpCash", {}, "kp-cash")}${B(tot ? `Charge ${money(kpFullChargeCents(tot))}` : "Charge", "kpCharge", {}, "kp-go", { dis: !tot })}</div></div>`;
 }
 function kpTipCents(k, base) { const t = k.tip; if (!t) return null; if (t.none) return 0; if (t.pct) return KP_MATH.tip(base, t.pct); return Number.isInteger(t.cents) ? t.cents : null; }
 function hKpTip() {
-  const k = kpS(), base = KP_MATH.total(k.adds, k.entry), tip = kpTipCents(k, base), due = kpChargeCents(base) + (tip || 0), t = k.tip || {};
+  const k = kpS(), base = KP_MATH.total(k.adds, k.entry), tip = kpTipCents(k, base), due = kpFullChargeCents(base) + (tip || 0), t = k.tip || {};
   const tile = (inner, act, arg, on) => B(inner, act, arg, "kp-tipb" + (on ? " on" : ""));
   return hTop("Add a tip", "Optional · you can skip this") + `<div class="h-body kp-scr kp-panel" data-kp="tip"><div class="kp-kicker">Sale ${money(base)}</div><h2>Would the customer like to leave a tip?</h2>
     <div class="kp-tipgrid">${kpTipList().map(q => tile(`<span class="pct">${q}%</span><span class="dol">${money(KP_MATH.tip(base, q))}</span>`, "kpTipPick", { pct: q }, t.pct === q)).join("")}</div>
@@ -41182,17 +41881,17 @@ function hKpSettings() {
   const t = (k, on) => [tog(on), "kpSetting", { k, v: !on }, on ? "on" : "off"];
   const sc = kpShortList(), reader = kpReaderLine();
   return hTop("Keypad settings", kpStandalone() ? "Standalone mode" : "This handheld") + `<div class="h-body kp-scr kp-set" data-kp="settings">
-    <div class="kp-grp"><h3>This device</h3><div class="kp-card kp-rows">${row("Open the app to Keypad", "Skip the modules grid on this device", ...t("kpOpen", st.kpOpen === true))}
+    <div class="kp-grp"><h3>This device</h3><div class="kp-card kp-rows">${isTerminalApp() ? "" : row("Open the app to Keypad", "Skip the modules grid on this device", ...t("kpOpen", st.kpOpen === true))}
       ${row("Card reader", "Used for tap, insert, and swipe", `<span class="r">${esc(reader)}</span>`, "kpReader", {})}
       ${row("Tap to Pay on this phone", "Charge on the phone if the reader is away", ...t("kpTtp", kpTtpOk()))}</div></div>
     <div class="kp-grp"><h3>Checkout</h3><div class="kp-card kp-rows">${row("Apply service fee to keypad sales", "Added to the amount you type on this device", ...t("kpFee", kpFeeOn()))}
-      ${row("Default tax", "Used when auto apply is on", `<span class="r">${(() => { const r = kpTaxRate(); return r ? `${esc(r.name)} · ${formatPctRate(r)}%` : "None"; })()}</span>`, "kpTaxPick", {})}
-      ${row("Apply tax automatically", "Added to the amount you type on this device", ...t("kpTaxAuto", !!st.kpTaxAuto))}${row("Ask for a tip", payTipOnTerminal() ? "The card terminal asks for the tip" : "Shown after the amount, before the card", ...t("kpTip", st.kpTip !== false))}
+      ${row("Default tax", "Used when auto apply is on", `<span class="r">${(() => { const defaults = ssKpDefaultTaxes(); if (defaults) return defaults.length ? esc(defaults.map(r => r.name + " · " + formatPctRate(r) + "%").join(", ")) : "None"; const r = kpTaxRate(); return r ? `${esc(r.name)} · ${formatPctRate(r)}%` : "None"; })()}</span>`, "kpTaxPick", {})}
+      ${row("Apply tax automatically", "Added to the amount you type on this device", ...t("kpTaxAuto", ssKpDefaultTaxes() ? ssKpDefaultTaxes().length > 0 : !!st.kpTaxAuto))}${row("Ask for a tip", payTipOnTerminal() ? "The card terminal asks for the tip" : "Shown after the amount, before the card", ...t("kpTip", st.kpTip !== false))}
       ${row("Tip presets", "", `<span class="r">${kpTipList().map(q => q + "%").join(" · ")}</span>`, "kpTipPresets", {})}
       ${row("Shortcuts", sc.length ? `${esc(sc.map(s => s.n).join(", "))} on the keypad` : "Up to 3 one-tap amounts on the keypad", ...t("kpShort", kpShortOn()))}
       ${kpShortOn() ? row("Edit shortcuts", "", `<span class="r">${sc.length} of 3</span>`, "kpShortEdit", {}) : ""}
       ${row("Require a note", "", ...t("kpNoteReq", kpNoteReq()))}</div></div>
-    <div class="kp-grp"><div class="kp-card kp-rows">${row("Today’s sales", "", `<span class="r">›</span>`, "kpGo", { to: "kpSales" })}${row("Full modules grid", "Every module on this handheld", `<span class="r">›</span>`, "open", { to: "home" })}${row("Switch user", "", `<span class="r">›</span>`, "lock", {})}</div></div></div>`;
+    <div class="kp-grp"><div class="kp-card kp-rows">${row("Today’s sales", "", `<span class="r">›</span>`, "kpGo", { to: "kpSales" })}${isTerminalApp() ? "" : row("Full modules grid", "Every module on this handheld", `<span class="r">›</span>`, "open", { to: "home" })}${row("Switch user", "", `<span class="r">›</span>`, "lock", {})}</div></div></div>`;
 }
 function kpReaderLine() {
   const st = kpSt();
@@ -41333,6 +42032,8 @@ A("kpReader", () => {
 A("kpSetting", ({ k, v }) => {
   if (![...KP_SET_KEYS, "useM2"].includes(k)) return;
   run("setting", { k, v });
+  // An explicit tax choice on a self-signup handheld replaces the combined taxes chosen at signup.
+  if (k === "kpTax" && ssSignupStore()) run("setting", { k: "kpTaxAuto", v: !!v });
   if (k === "kpOpen" && v === true && S.settings.kpOpen === true) { S.settings.kpWelcomed = false; saveDevSettings(); go("kpWelcome"); }
 });
 A("kpFeeSkip", ({ _ok } = {}) => {   // pre-charge flag for this sale; Charge then stamps feeDone and skips ensureAutoFee
@@ -42023,7 +42724,7 @@ const handheld = createDevice("handheld", { root: $("#hh-col"), app: $("#hh-app"
 const activeDev = () => PAGE.view === "handheld" ? handheld : station;
 function detectMode() { const W = window.innerWidth || 1600, H = window.innerHeight || 900; return W < 700 || (H > W && W < 1000) ? "handheld" : "station"; }
 if (CHOICES.includes(QS.get("mode"))) devStore.set("rp-mode", QS.get("mode"));   // ?mode= on the address picks the mode for this window
-const choice = () => { const c = devStore.get("rp-mode"); return CHOICES.includes(c) ? c : null; };
+const choice = () => { if (typeof window !== "undefined" && window.RUNNER_APP_KIND === "terminal") return "handheld"; const c = devStore.get("rp-mode"); return CHOICES.includes(c) ? c : null; };
 const wantedMode = () => SERVED ? "backoffice" : choice() === "kds" ? "station" : choice() || detectMode();
 function fit() {
   const W = window.innerWidth || 1600, H = window.innerHeight || 900, st = $("#stage"), hh = $("#hh-col");
@@ -42105,7 +42806,7 @@ function renderPicker() {
     ${opt("auto", "Automatic (recommended)", `This screen looks like a ${detectMode() === "handheld" ? "handheld" : "station"}`)}${opt("station", "Station", "15.6\" terminal or tablet: tables, checks, kitchen display, payments")}${opt("handheld", "Handheld", "PAX A6630 or phone: order and pay at the table")}${opt("backoffice", "Back office", "Menus, staff, tables, reports and settings")}${opt("kds", "Kitchen display", "A kitchen screen: tickets from every station, bump and recall")}${opt("cfd", "Customer display", "Faces the guest: the order, tip and rewards from one paired station")}${opt("kiosk", "Table kiosk", "On a table: guests see the menu, order, call the server and pay by QR code")}
     <button type="button" class="btn primary lg" data-go="1">Continue</button></div>`;
 }
-function showPicker() { PICK.sel = choice() || "auto"; renderPicker(); $("#rp-mode").style.display = "flex"; fit(); }
+function showPicker() { if (typeof window !== "undefined" && window.RUNNER_APP_KIND === "terminal") return; PICK.sel = choice() || "auto"; renderPicker(); $("#rp-mode").style.display = "flex"; fit(); }
 function hidePicker() { $("#rp-mode").style.display = "none"; }
 $("#rp-mode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.pick) { PICK.sel = b.dataset.pick; renderPicker(); } else if (b.dataset.go) setMode(PICK.sel); });
 /* ---------- Back: the on-screen Back, Escape, the Android back key and the browser's Back all do the same (M3) ---------- */
@@ -43606,6 +44307,8 @@ window.RP_LINK = {
   storage: LINK_DURABLE ? linkStorage : null,
   /** 10b: owner sign-in (see Link.login). */
   login: opts => LINK ? LINK.login(opts) : Promise.resolve({ ok: false, status: 0, error: "unavailable" }),
+  prepareSignupDevice: () => LINK ? LINK.prepareSignupDevice() : Promise.resolve({ ok: false, error: "unavailable" }),
+  adoptSignupDevice: (cloud, b) => LINK ? LINK.adoptSignupDevice(cloud, b) : { ok: false, error: "unavailable" },
   pair: (cloud, code, label) => LINK ? LINK.pair({ cloud, code, label }) : Promise.resolve({ ok: false, error: "unavailable", message: LINK_UNAVAILABLE }),
   signOut: () => LINK ? LINK.signOut() : Promise.resolve({ ok: true }),
   signOutVerified: account => LINK ? LINK.signOutVerified(account) : Promise.resolve({ ok: false, status: 0, error: "unavailable" }),
@@ -43964,6 +44667,7 @@ window.RP_ORDERNO = (() => {
         const cachedStripe = !!(payLayer && payLayer.config && !payLayer.config() && payLayer.lastProvider && payLayer.lastProvider() === "stripe");
         if (!n || !payLayer || !payLayer.stripeMode || !(payLayer.stripeMode() || cachedStripe)) return;
         const r = await payCloud("GET", "/v1/payments/stripe/config", cachedStripe ? { timeoutMs: 8000 } : undefined).catch(() => null);   // b186: offline restart answers in 8 s
+        if (r && r.status === 200 && r.body && typeof window !== "undefined") window.__RP_PAYOUT_HOLD = r.body.payout_hold || null;
         if (!r || r.status !== 200 || !r.body || !r.body.ready) {
           // offline-m2: started while the internet is down: connect the M2 with the last good setup (Stripe connects a reader
           // offline at a location it connected to online in the last 30 days), so offline card payments can still be taken.
@@ -44286,6 +44990,14 @@ if (nativeApp() && rnHas("hubRunning")) {
     scopeSet("rp.afterSignout", null);
     const dev = PAGE.view === "handheld" ? handheld : station;
     dev.S.linkLogin = { step: "signin" }; dev.S.linkPanel = "signin"; dev.render();
+  } }
+/* Resume mobile self-signup after the restart that separates merchants. */
+{ let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem("rp.signupResume") || "null"); sessionStorage.removeItem("rp.signupResume"); } catch (e) { saved = null; }
+  const st = saved && window.RP_LINK ? window.RP_LINK.status() : null;
+  if (saved && st && st.paired && !st.signedOut && st.device && String(st.device.merchantId) === String(saved.merchantId) && Date.now() - saved.at < 120000) {
+    window.__RP_OPEN_SELF_SIGNUP("deposit", { ownerToken: saved.ownerToken, businessName: saved.businessName, codeVerified: true, termsAccepted: true });
+    try { window.RP_LINK.continueWithoutHub(); } catch (e) { /* the link pulls config on its next tick */ }
   } }
 /* ---------- resume sync on start ---------- */
 cloudLoad(); if (CLOUD.token) cloudStart();
